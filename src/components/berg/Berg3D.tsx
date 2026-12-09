@@ -37,7 +37,7 @@ type Props = {
 
 export function Berg3D(props: Props) {
   return (
-    <Canvas shadows dpr={[1, 2]} camera={{ position: [30, 21, 30], fov: 38, far: 900 }}>
+    <Canvas shadows dpr={[1, 1.5]} camera={{ position: [30, 21, 30], fov: 38, far: 900 }}>
       <BergScene {...props} />
     </Canvas>
   );
@@ -60,7 +60,7 @@ function BergScene({ vragenPerLaag, gehaald, beklommen, pionIndex, gekozenLaag, 
         color={SFEER.lichtKleur}
         intensity={SFEER.licht}
         castShadow
-        shadow-mapSize={[4096, 4096]}
+        shadow-mapSize={[3072, 3072]}
         shadow-camera-left={-24}
         shadow-camera-right={24}
         shadow-camera-top={24}
@@ -81,6 +81,7 @@ function BergScene({ vragenPerLaag, gehaald, beklommen, pionIndex, gekozenLaag, 
       <Vuurtoren gekozen={gekozenLaag === "top"} onKies={onKiesTop} />
 
       <CameraAfstand />
+      <SchaduwEenKeer opnieuw={`${pionIndex}-${gekozenLaag}`} />
 
       {/* Met de muis of vinger draaien en zoomen */}
       <OrbitControls
@@ -94,6 +95,18 @@ function BergScene({ vragenPerLaag, gehaald, beklommen, pionIndex, gekozenLaag, 
       />
     </>
   );
+}
+
+// Schaduwen hoeven niet elk beeld opnieuw: zon en berg staan stil. We rekenen ze alleen
+// opnieuw uit als er iets verandert (de pion verplaatst of je kiest een hoofdstuk).
+function SchaduwEenKeer({ opnieuw }: { opnieuw: string }) {
+  const haal = useThree((s) => s.get);
+  useEffect(() => {
+    const schaduw = haal().gl.shadowMap;
+    schaduw.autoUpdate = false;
+    schaduw.needsUpdate = true;
+  }, [haal, opnieuw]);
+  return null;
 }
 
 // Op een smal scherm (telefoon) zetten we de camera verder weg, zodat het hele eiland past
@@ -119,7 +132,7 @@ float vruis(vec2 p) {
 }
 float fbm(vec2 p) {
   float s = 0.0; float a = 0.5;
-  for (int i = 0; i < 5; i++) { s += a * vruis(p); p = p * 2.03 + vec2(17.3, -9.1); a *= 0.5; }
+  for (int i = 0; i < 4; i++) { s += a * vruis(p); p = p * 2.03 + vec2(17.3, -9.1); a *= 0.5; }
   return s;
 }
 vec3 lin(vec3 c) { return pow(c, vec3(2.2)); }
@@ -150,6 +163,7 @@ vec3 hobbel(vec3 plek, vec3 n, vec2 dHdxy) {
 }
 float tRotsBobbel;
 float tRotsMasker;
+float tGrasBobbel;
 void terrein(out vec3 kleur, out float ruw, out vec3 nW) {
   vec2 p = vWPos.xz;
   float h = vWPos.y;
@@ -166,21 +180,25 @@ void terrein(out vec3 kleur, out float ruw, out vec3 nW) {
   gras = mix(gras, lin(vec3(0.52, 0.53, 0.34)), smoothstep(7.5, 10.5, h + n1 * 1.5));
   gras *= 0.82 + 0.36 * (n3 * 0.5 + 0.5);
 
-  // rots met laagjes (zoals kalksteen)
-  float laagjes = sin(h * 6.0 + n1 * 4.0 + n2 * 1.5) * 0.5 + 0.5;
-  vec3 w = pow(abs(N), vec3(4.0));
-  w /= (w.x + w.y + w.z);
-  float r2 = drieKant(vWPos, w, 2.3) * 0.6 + drieKant(vWPos, w, 5.1) * 0.4;
-  float r3 = drieKant(vWPos, w, 11.0) * 0.6 + drieKant(vWPos, w, 27.0) * 0.4;
-  vec3 rots = mix(lin(vec3(0.36, 0.34, 0.31)), lin(vec3(0.62, 0.60, 0.55)), clamp(smoothstep(-0.3, 0.5, r2) * 0.7 + laagjes * 0.3, 0.0, 1.0));
-  rots *= 0.78 + 0.44 * (r3 * 0.5 + 0.5);
-  // scheuren: smalle lijnen waar de ruis door nul gaat
-  float scheur = clamp(1.0 - abs(drieKant(vWPos + 3.1, w, 2.5)) * 14.0, 0.0, 1.0) * smoothstep(0.0, 0.4, drieKant(vWPos + 11.0, w, 0.8));
-  float streep = smoothstep(0.1, 0.7, strepen(vWPos, w));
-  rots *= (1.0 - 0.4 * scheur) * (1.0 - 0.3 * streep);
-  tRotsBobbel = r3 * 0.35 + r2 * 0.3 - scheur * 0.3 + laagjes * 0.2 - streep * 0.15;
+  // rots met laagjes (zoals kalksteen). Alleen uitrekenen waar echt rots is: dat scheelt veel rekenwerk.
   float rotsMasker = smoothstep(0.36, 0.5, helling + n2 * 0.14);
   tRotsMasker = rotsMasker * (1.0 - smoothstep(0.2, 0.6, vPad));
+  vec3 rots = vec3(0.0);
+  tRotsBobbel = 0.0;
+  if (rotsMasker > 0.001) {
+    float laagjes = sin(h * 6.0 + n1 * 4.0 + n2 * 1.5) * 0.5 + 0.5;
+    vec3 w = pow(abs(N), vec3(4.0));
+    w /= (w.x + w.y + w.z);
+    float r2 = drieKant(vWPos, w, 2.3) * 0.6 + drieKant(vWPos, w, 5.1) * 0.4;
+    float r3 = drieKant(vWPos, w, 11.0) * 0.6 + drieKant(vWPos, w, 27.0) * 0.4;
+    rots = mix(lin(vec3(0.36, 0.34, 0.31)), lin(vec3(0.62, 0.60, 0.55)), clamp(smoothstep(-0.3, 0.5, r2) * 0.7 + laagjes * 0.3, 0.0, 1.0));
+    rots *= 0.78 + 0.44 * (r3 * 0.5 + 0.5);
+    // scheuren: smalle lijnen waar de ruis door nul gaat
+    float scheur = clamp(1.0 - abs(drieKant(vWPos + 3.1, w, 2.5)) * 14.0, 0.0, 1.0) * smoothstep(0.0, 0.4, drieKant(vWPos + 11.0, w, 0.8));
+    float streep = smoothstep(0.1, 0.7, strepen(vWPos, w));
+    rots *= (1.0 - 0.4 * scheur) * (1.0 - 0.3 * streep);
+    tRotsBobbel = r3 * 0.35 + r2 * 0.3 - scheur * 0.3 + laagjes * 0.2 - streep * 0.15;
+  }
 
   // zand: nat en donker bij het water, droog en licht hoger op het strand
   vec3 zand = mix(lin(vec3(0.55, 0.48, 0.36)), lin(vec3(0.80, 0.73, 0.58)), smoothstep(0.3, 0.75, h + n2 * 0.08));
@@ -202,11 +220,10 @@ void terrein(out vec3 kleur, out float ruw, out vec3 nW) {
   ruw = mix(0.55, ruw, smoothstep(0.15, 0.5, h)); // nat zand glimt een beetje
 
   // bobbels in het licht
+  // (één hoogte per pixel; de videokaart rekent zelf uit hoe die verandert naar de buurpixels)
   float sterkte = 0.35 * (1.0 - rotsMasker) * (1.0 - padMasker * 0.6);
-  float e = 0.04;
-  float b0 = bobbel(p);
-  vec3 g = vec3(bobbel(p + vec2(e, 0.0)) - b0, 0.0, bobbel(p + vec2(0.0, e)) - b0) / e;
-  nW = normalize(N - g * sterkte * 0.08);
+  tGrasBobbel = bobbel(p) * sterkte * 0.08;
+  nW = N;
 }
 `;
 
@@ -223,7 +240,7 @@ function maakTerreinMateriaal() {
       .replace("#include <common>", "#include <common>\n" + TERREIN_FUNCTIE)
       .replace("#include <color_fragment>", "#include <color_fragment>\nvec3 tKleur; float tRuw; vec3 tNormaal;\nterrein(tKleur, tRuw, tNormaal);\ndiffuseColor.rgb = tKleur;")
       .replace("#include <roughnessmap_fragment>", "#include <roughnessmap_fragment>\nroughnessFactor = tRuw;")
-      .replace("#include <normal_fragment_maps>", "#include <normal_fragment_maps>\nnormal = normalize((viewMatrix * vec4(tNormaal, 0.0)).xyz);\nnormal = hobbel(-vViewPosition, normal, vec2(dFdx(tRotsBobbel), dFdy(tRotsBobbel)) * 2.2 * tRotsMasker);");
+      .replace("#include <normal_fragment_maps>", "#include <normal_fragment_maps>\nnormal = normalize((viewMatrix * vec4(tNormaal, 0.0)).xyz);\nnormal = hobbel(-vViewPosition, normal, vec2(dFdx(tRotsBobbel * 2.2 * tRotsMasker + tGrasBobbel), dFdy(tRotsBobbel * 2.2 * tRotsMasker + tGrasBobbel)));");
   };
   return m;
 }
@@ -314,13 +331,14 @@ function Water() {
   const { binnen, buiten, materiaal } = useMemo(() => {
     const e = eiland();
     const n = EILAND.punten;
-    // Het stuk rond het eiland: zelfde meetpunten als de grond, zodat we de diepte weten
-    const binnen = new THREE.PlaneGeometry(EILAND.grootte, EILAND.grootte, n - 1, n - 1);
+    // Het stuk rond het eiland: elk tweede meetpunt van de grond (water hoeft minder fijn), zodat we de diepte weten
+    const w = (n - 1) / 2 + 1;
+    const binnen = new THREE.PlaneGeometry(EILAND.grootte, EILAND.grootte, w - 1, w - 1);
     binnen.rotateX(-Math.PI / 2);
-    const diepte = new Float32Array(n * n);
-    for (let i = 0; i < diepte.length; i++) diepte[i] = -e.hoogtes[i];
+    const diepte = new Float32Array(w * w);
+    for (let rij = 0; rij < w; rij++) for (let kol = 0; kol < w; kol++) diepte[rij * w + kol] = -e.hoogtes[rij * 2 * n + kol * 2];
     binnen.setAttribute("diepte", new THREE.BufferAttribute(diepte, 1));
-    binnen.setAttribute("zee", new THREE.BufferAttribute(new Float32Array(n * n).fill(1), 1));
+    binnen.setAttribute("zee", new THREE.BufferAttribute(new Float32Array(w * w).fill(1), 1));
 
     // De open zee eromheen: een groot vlak met een gat waar het eiland ligt
     const h = EILAND.grootte / 2;
@@ -1110,7 +1128,7 @@ function maakDen() {
     const r = 0.42 * (1 - t * 0.75);
     const h = 0.55 * (1 - t * 0.3);
     const y0 = 0.3 + i * 0.27;
-    const kegel = new THREE.ConeGeometry(r, h, 10, 2).translate(0, y0 + h / 2, 0);
+    const kegel = new THREE.ConeGeometry(r, h, 8, 1).translate(0, y0 + h / 2, 0);
     bobbelVorm(kegel, new THREE.Vector3(0, y0 + h * 0.2, 0), 0.05, i * 3.1);
     delen.push(kleurGeometrie(kegel, (y) => donker.clone().lerp(licht, Math.min(1, Math.max(0, (y - y0) / h)) * 0.7 + t * 0.3)));
   }
@@ -1131,7 +1149,8 @@ function maakLoofboom() {
     [-0.05, 0.7, 0.24, 0.28],
   ];
   bollen.forEach(([x, y, z, r], i) => {
-    const bol = new THREE.IcosahedronGeometry(r, 2).translate(x, y, z);
+    // alleen de grote middelste bol fijn, de kleine bollen grof (scheelt veel rekenwerk; van een afstand zie je het niet)
+    const bol = new THREE.IcosahedronGeometry(r, i === 0 ? 1 : 0).translate(x, y, z);
     bobbelVorm(bol, new THREE.Vector3(x, y, z), 0.06, i * 7.7);
     delen.push(kleurGeometrie(bol, (yy) => donker.clone().lerp(licht, Math.min(1, Math.max(0, (yy - 0.5) / 0.75)))));
   });
