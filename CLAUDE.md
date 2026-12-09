@@ -19,6 +19,16 @@ Een gratis oefensite waarop studenten (eerst mijn opleiding, later misschien and
   - High effort alleen als iets na een paar pogingen niet lukt, of om vragen op juistheid te controleren.
 - Vraag het me als een keuze echt aan mij is; kies anders zelf een verstandige standaard en zeg welke.
 
+## Leerproces (ik wil zelf ook leren programmeren)
+- Geef me af en toe een **"🧑‍💻 Jouw beurt"-opdracht**: een klein, haalbaar stukje dat ik zelf doe (eerst heel simpel, zoals een tekst of kleur aanpassen; later moeilijker).
+- Zeg precies **welk bestand**, **waar ongeveer** en **wat** ik moet doen, en hoe ik het resultaat zie. Geef niet meteen het hele antwoord; geef een hint als ik vastloop.
+- **Controleer daarna mijn werk**, zeg wat goed ging en leg fouten vriendelijk uit.
+- Grote of lastige stukken bouw jij, maar **leg kort uit hoe het werkt** zodat ik het kan volgen.
+- Houd onderaan dit bestand bij wat ik al geleerd heb (sectie "Wat Rik al kan"), zodat de opdrachten steeds een stapje moeilijker worden.
+
+## Wat Rik al kan
+- (nog leeg)
+
 ## Wat de site moet doen
 - **Niet live**: iedereen speelt wanneer hij wil; wedstrijd via scoreborden (per toets, per klas).
 - **Officiële toetsen** maak ik samen met Claude, zodat de stof klopt en op niveau is. Andere gebruikers kunnen **geen openbare toetsen** toevoegen.
