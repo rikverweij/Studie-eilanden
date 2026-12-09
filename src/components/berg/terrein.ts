@@ -92,7 +92,7 @@ export const MEER = {
   plateauY: 3.0, // hoogte van de hoogvlakte rond het meer
   waterY: 2.85, // hoogte van het wateroppervlak
   meerStraal: 1.7,
-  plateauStraal: 3.0,
+  plateauStraal: 4.0,
 };
 export const MEER_MIDDEN = { x: Math.cos(MEER.hoek) * MEER.straal, z: Math.sin(MEER.hoek) * MEER.straal };
 export const MEER_RICHTING = { x: Math.cos(MEER.hoek), z: Math.sin(MEER.hoek) }; // waar het beekje heen stroomt

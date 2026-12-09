@@ -8,6 +8,7 @@ import { Environment, OrbitControls, RoundedBox, Sky } from "@react-three/drei";
 import * as THREE from "three";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import { EILAND, MEER, MEER_MIDDEN, MEER_RICHTING, eiland, lagenRuis, meerAfstand, vakjesPad, willekeurig, zacht, type Vakje } from "./terrein";
+import { DAKKLEUREN, MUURKLEUREN, bijGebouw, dorp } from "./dorp";
 
 // Eén kleur per hoofdstuk (laag)
 export const LAAGKLEUREN = ["#c9a227", "#d9822b", "#c4553f", "#9b4f8f", "#5a6fbf", "#2f8f9d", "#4f9a5b"];
@@ -72,6 +73,7 @@ function BergScene({ vragenPerLaag, gehaald, beklommen, pionIndex, gekozenLaag, 
       <Terrein />
       <Water />
       <Meer />
+      <Dorp />
       <Bomen />
       <Pad vakjes={vakjes} gehaald={gehaald} beklommen={beklommen} pionIndex={pionIndex} gekozenLaag={gekozenLaag} onKiesVakje={onKiesVakje} />
       <Verkeerstoren gekozen={gekozenLaag === "top"} onKies={onKiesTop} />
@@ -461,6 +463,198 @@ function Meer() {
   );
 }
 
+// ---------- Het dorp ----------
+// Muren: de shader tekent zelf ramen met groene luiken, passend bij de echte maat van elk huis.
+const MUUR_FUNCTIE = /* glsl */ `
+varying vec3 vLokaal;
+varying vec3 vLokaalNormaal;
+varying vec3 vSchaal;
+varying float vSoort;
+${GLSL_RUIS}
+`;
+
+function maakMuurMateriaal() {
+  const m = new THREE.MeshStandardMaterial({ roughness: 0.9 });
+  m.customProgramCacheKey = () => "muur";
+  m.onBeforeCompile = (shader) => {
+    shader.vertexShader = shader.vertexShader
+      .replace("#include <common>", "#include <common>\nattribute float soort;\nvarying float vSoort;\nvarying vec3 vLokaal;\nvarying vec3 vLokaalNormaal;\nvarying vec3 vSchaal;")
+      .replace(
+        "#include <begin_vertex>",
+        `#include <begin_vertex>
+        vSchaal = vec3(length(instanceMatrix[0].xyz), length(instanceMatrix[1].xyz), length(instanceMatrix[2].xyz));
+        vLokaal = position * vSchaal;
+        vLokaalNormaal = normal;
+        vSoort = soort;`,
+      );
+    shader.fragmentShader = shader.fragmentShader
+      .replace("#include <common>", "#include <common>\n" + MUUR_FUNCTIE)
+      .replace(
+        "#include <color_fragment>",
+        `#include <color_fragment>
+        bool zij = abs(vLokaalNormaal.x) > 0.5;
+        float u = zij ? vLokaal.z : vLokaal.x;
+        float breedte = zij ? vSchaal.z : vSchaal.x;
+        float v = vLokaal.y;
+        float muurVlak = 1.0 - step(0.5, abs(vLokaalNormaal.y));
+        float raam = 0.0;
+        float luik = 0.0;
+        if (vSoort < 0.5) {
+          // woonhuis: per verdieping ramen met groene luiken
+          float kolommen = max(1.0, floor(breedte / 0.36));
+          float fu = fract((u / breedte + 0.5) * kolommen);
+          float fv = fract((v - 0.1) / 0.32);
+          float hoogteOk = step(0.12, v) * step(v, vSchaal.y - 0.1) * muurVlak;
+          float rij = step(0.3, fv) * step(fv, 0.72);
+          raam = step(0.4, fu) * step(fu, 0.6) * rij * hoogteOk;
+          luik = (step(0.29, fu) * step(fu, 0.39) + step(0.61, fu) * step(fu, 0.71)) * rij * hoogteOk;
+        } else if (vSoort < 1.5) {
+          // kerk: hoge smalle ramen
+          float kolommen = max(1.0, floor(breedte / 0.42));
+          float fu = fract((u / breedte + 0.5) * kolommen);
+          raam = step(0.43, fu) * step(fu, 0.57) * step(0.32, v) * step(v, vSchaal.y - 0.22) * muurVlak;
+        } else {
+          // klokkentoren: één klein raampje halverwege
+          raam = step(abs(u), 0.04) * step(abs(v - vSchaal.y * 0.55), 0.09) * muurVlak;
+        }
+        vec3 k = diffuseColor.rgb * (0.9 + 0.14 * (vruis(vLokaal.xy * 18.0 + vLokaal.z * 7.0) * 0.5 + 0.5));
+        k = mix(k, lin(vec3(0.30, 0.40, 0.28)), luik);
+        k = mix(k, lin(vec3(0.09, 0.10, 0.11)), raam);
+        k *= mix(1.0, 0.62, 1.0 - step(0.1, v)); // plint
+        diffuseColor.rgb = k;
+        float tGlas = raam;`,
+      )
+      .replace("#include <roughnessmap_fragment>", "#include <roughnessmap_fragment>\nroughnessFactor = mix(0.9, 0.2, tGlas);");
+  };
+  return m;
+}
+
+// Dak met pannen: rijen die je ziet als lichte en donkere strepen
+function maakDakMateriaal() {
+  const m = new THREE.MeshStandardMaterial({ roughness: 0.8 });
+  m.customProgramCacheKey = () => "dak";
+  m.onBeforeCompile = (shader) => {
+    shader.vertexShader = shader.vertexShader
+      .replace("#include <common>", "#include <common>\nvarying vec3 vWPos;")
+      .replace("#include <begin_vertex>", "#include <begin_vertex>\nvWPos = (modelMatrix * instanceMatrix * vec4(transformed, 1.0)).xyz;");
+    shader.fragmentShader = shader.fragmentShader
+      .replace("#include <common>", "#include <common>\nvarying vec3 vWPos;\n" + GLSL_RUIS)
+      .replace(
+        "#include <color_fragment>",
+        `#include <color_fragment>
+        float rij = smoothstep(0.0, 0.3, fract(vWPos.y * 26.0));
+        float pan = vruis(vWPos.xz * 14.0 + floor(vWPos.y * 26.0) * 3.1) * 0.5 + 0.5;
+        diffuseColor.rgb *= (0.72 + 0.28 * rij) * (0.85 + 0.3 * pan);`,
+      );
+  };
+  return m;
+}
+
+// Schilddak: loopt aan alle vier de kanten schuin af (vorm van 1x1, hoogte 1)
+function maakSchilddak() {
+  const A = [-0.5, 0, -0.5];
+  const B = [0.5, 0, -0.5];
+  const C = [0.5, 0, 0.5];
+  const D = [-0.5, 0, 0.5];
+  const R1 = [-0.25, 1, 0];
+  const R2 = [0.25, 1, 0];
+  const driehoeken = [D, C, R2, D, R2, R1, B, A, R1, B, R1, R2, C, B, R2, A, D, R1];
+  const g = new THREE.BufferGeometry();
+  g.setAttribute("position", new THREE.Float32BufferAttribute(driehoeken.flat(), 3));
+  g.computeVertexNormals();
+  return g;
+}
+
+function Dorp() {
+  const delen = useMemo(() => {
+    const { huizen, kerk } = dorp();
+    const muurGeo = new THREE.BoxGeometry(1, 1, 1).translate(0, 0.5, 0);
+    type Blok = { x: number; y: number; z: number; breed: number; hoog: number; diep: number; draai: number; muur: string; dak?: string; dakHoog?: number; soort: number };
+    const blokken: Blok[] = huizen.map((h) => ({
+      ...h,
+      muur: MUURKLEUREN[h.muur],
+      dak: DAKKLEUREN[h.dak],
+      dakHoog: 0.26 + h.diep * 0.08,
+      soort: 0,
+    }));
+
+    // De kerk: een schip en een klokkentoren
+    let toren: { x: number; y: number; z: number; draai: number } | null = null;
+    if (kerk) {
+      blokken.push({ x: kerk.x, y: kerk.y, z: kerk.z, breed: 0.95, diep: 1.7, hoog: 1.0, draai: kerk.draai, muur: "#efe6d2", dak: "#9a4c2e", dakHoog: 0.45, soort: 1 });
+      const c = Math.cos(kerk.draai);
+      const s = Math.sin(kerk.draai);
+      const lx = 0.72;
+      const lz = -0.55;
+      toren = { x: kerk.x + lx * c + lz * s, y: kerk.y, z: kerk.z - lx * s + lz * c, draai: kerk.draai };
+      blokken.push({ ...toren, breed: 0.42, diep: 0.42, hoog: 2.1, muur: "#e9dcc0", soort: 2 });
+    }
+
+    muurGeo.setAttribute("soort", new THREE.InstancedBufferAttribute(new Float32Array(blokken.map((b) => b.soort)), 1));
+    const muren = new THREE.InstancedMesh(muurGeo, maakMuurMateriaal(), blokken.length);
+    const metDak = blokken.filter((b) => b.dak);
+    const daken = new THREE.InstancedMesh(maakSchilddak(), maakDakMateriaal(), metDak.length);
+    const m = new THREE.Matrix4();
+    const q = new THREE.Quaternion();
+    const as = new THREE.Vector3(0, 1, 0);
+    const c = new THREE.Color();
+    blokken.forEach((b, i) => {
+      q.setFromAxisAngle(as, b.draai);
+      m.compose(new THREE.Vector3(b.x, b.y, b.z), q, new THREE.Vector3(b.breed, b.hoog, b.diep));
+      muren.setMatrixAt(i, m);
+      muren.setColorAt(i, c.set(b.muur));
+    });
+    metDak.forEach((b, i) => {
+      q.setFromAxisAngle(as, b.draai);
+      // dak iets groter dan het huis (dakrand) en met de lange kant langs de breedte
+      m.compose(new THREE.Vector3(b.x, b.y + b.hoog, b.z), q, new THREE.Vector3(b.breed * 1.14, b.dakHoog!, b.diep * 1.18));
+      daken.setMatrixAt(i, m);
+      daken.setColorAt(i, c.set(b.dak!));
+    });
+    for (const mesh of [muren, daken]) {
+      mesh.castShadow = true;
+      mesh.receiveShadow = true;
+    }
+    return { muren, daken, toren };
+  }, []);
+
+  const t = delen.toren;
+  return (
+    <group>
+      <primitive object={delen.muren} />
+      <primitive object={delen.daken} />
+      {t && (
+        <group position={[t.x, t.y + 2.1, t.z]} rotation-y={t.draai}>
+          {/* open klokkenkamer: donker binnenin, met vier hoekpijlers */}
+          <mesh position-y={0.2}>
+            <boxGeometry args={[0.36, 0.4, 0.36]} />
+            <meshStandardMaterial color="#2a2622" roughness={1} />
+          </mesh>
+          {[
+            [-1, -1],
+            [1, -1],
+            [-1, 1],
+            [1, 1],
+          ].map(([a, b], i) => (
+            <mesh key={i} position={[a * 0.17, 0.2, b * 0.17]} castShadow>
+              <boxGeometry args={[0.09, 0.4, 0.09]} />
+              <meshStandardMaterial color="#e9dcc0" roughness={0.9} />
+            </mesh>
+          ))}
+          <mesh position-y={0.43}>
+            <boxGeometry args={[0.48, 0.06, 0.48]} />
+            <meshStandardMaterial color="#d8cbb0" roughness={0.9} />
+          </mesh>
+          <mesh position-y={0.71} rotation-y={Math.PI / 4} castShadow>
+            <coneGeometry args={[0.33, 0.5, 4]} />
+            <meshStandardMaterial color="#8e4a2d" roughness={0.8} />
+          </mesh>
+        </group>
+      )}
+    </group>
+  );
+}
+
 // ---------- Het pad met vakjes (stenen tegels) ----------
 function Pad({
   vakjes,
@@ -673,7 +867,8 @@ function Bomen() {
       const helling = Math.hypot(e.hoogte(x + st, z) - e.hoogte(x - st, z), e.hoogte(x, z + st) - e.hoogte(x, z - st)) / (2 * st);
       if (helling > 0.75) continue; // niet op steile rots
       if (e.afstandTotPad(x, z) < 1.0) continue; // niet op het pad
-      if (meerAfstand(x, z) < MEER.plateauStraal + 0.4) continue; // plateau vrij voor meer en dorp
+      if (meerAfstand(x, z) < MEER.meerStraal + 0.6) continue; // niet in het meer
+      if (bijGebouw(x, z, 0.45)) continue; // geen boom door een huis
       const dicht = zacht(-0.25, 0.3, lagenRuis(x * 0.13, z * 0.13, 3)); // bos of open weide
       if (rnd() > 0.12 + 0.88 * dicht) continue;
       const den = rnd() < 0.1 + 0.8 * zacht(2, 7, y);
