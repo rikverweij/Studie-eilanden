@@ -41,13 +41,17 @@ Een gratis oefensite waarop studenten (eerst mijn opleiding, later misschien and
 - Zo weinig mogelijk persoonsgegevens (gebruikersnaam is genoeg).
 
 ## Thema
-- Een **eigen, origineel** eilandenthema: een zeekaart met eilanden, levels die je vrijspeelt (geen kopie van een bestaand spel).
-- **Universeel**, niet gericht op één richting (dus géén nautisch/zeevaartthema voor de hele site).
-- Elk vak of elke toets krijgt een **eigen eiland** waarvan de uitstraling **subtiel bij de stof past** (bijv. economie = marktplaats, kwaliteit/ISO = vuurtoren en borden, Duits = vakwerkhuisjes).
-- Hoofdstukken zijn stops op het pad over het eiland; per toets 1–3 sterren en punten.
+- **Berg beklimmen** (gekozen 9-12-2026): elk vak is een **berg-eiland** in **echte 3D** (draaibaar). Een pad van vakjes kronkelt als een bordspel van het strand naar de top. Idee geïnspireerd op bordspel-eilanden, maar **eigen, origineel ontwerp** (geen kopie van Wii Party of een ander spel).
+- **Doelgroep 19–23 jaar**: **realistisch en professioneel**, niet kinderachtig (geen cartoon-stijl).
+- Lagen van de berg = **hoofdstukken** (elk een eigen kleur); vakje = kort rondje oefenvragen; **top = tentamenmodus**. Pin laat zien waar je bent.
+- Startscherm: zee met meerdere bergen (één per vak) waarop je voortgang zichtbaar is.
+- **Realistisch thema per vak** op/rond de berg (bijv. FMA = beursgebouw, KWA = vuurtoren, International Business = haven met kranen, OPS = fabriek, Duits = kasteel tussen dennen, Accountmanagement = kantoorgebouw).
+- **Universeel**: geen nautisch thema voor de hele site.
+- Scorebord: wie staat het hoogst op de berg.
 
 ## Techniek
 - Next.js (App Router, TypeScript, Tailwind) — **deze Next.js-versie is nieuwer dan je trainingsdata: lees eerst de docs in `node_modules/next/dist/docs/`**.
+- **3D**: Three.js via React Three Fiber (`@react-three/fiber`, `@react-three/drei`). Let op prestaties op telefoons.
 - Later: Supabase (database + accounts, gratis plan) en Vercel (hosting, gratis).
 - Windows, PowerShell: gebruik `npx.cmd` en `npm.cmd` (npx.ps1 is geblokkeerd).
 - Starten: `npm run dev` → http://localhost:3000
