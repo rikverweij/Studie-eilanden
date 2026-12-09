@@ -39,12 +39,14 @@ Een gratis oefensite waarop studenten (eerst mijn opleiding, later misschien and
 - **Officiële toetsen** maak ik samen met Claude, zodat de stof klopt en op niveau is. Andere gebruikers kunnen **geen openbare toetsen** toevoegen.
 - Gebruikers kunnen wel een **privétoets** voor zichzelf maken (alleen zij zien die).
 - **Meerdere oefenvormen** met dezelfde vragen: snelle quiz, flitskaarten (ook in tabelvorm), koppelen, en een tentamenmodus met casus en tijd.
-- **Gratis** te maken en te hosten, en **makkelijk** te spelen: weinig klikken, meteen oefenen, werkt goed op telefoon.
+- **Gratis** te maken en te hosten, en **makkelijk** te spelen: weinig klikken, meteen oefenen. **Laptop eerst** (daar leren studenten); telefoon komt later.
 - Zo weinig mogelijk persoonsgegevens (gebruikersnaam is genoeg).
 
 ## Thema
 - **Berg beklimmen** (gekozen 9-12-2026): elk vak is een **berg-eiland** in **echte 3D** (draaibaar). Een pad van vakjes kronkelt als een bordspel van het strand naar de top. Idee geïnspireerd op bordspel-eilanden, maar **eigen, origineel ontwerp** (geen kopie van Wii Party of een ander spel).
 - **Doelgroep 19–23 jaar**: **realistisch en professioneel**, niet kinderachtig (geen cartoon-stijl).
+- **Realisme is topprioriteit** (Rik, 9-12-2026): de huidige berg ziet er nog te nep uit (blokkerig, speelgoed-achtig). Doel: zo echt mogelijk, als een mooie 3D-landschapsweergave (echte rots-, gras- en zandstructuren, mooi water, natuurlijk licht, echte bomen, gebouwen met detail). **Neem hiervoor de tijd**, werk in stappen en laat Rik schermafbeeldingen zien om te kiezen.
+- **Laptop eerst**: mooi beeld op de laptop gaat vóór snelheid op de telefoon. Telefoon optimaliseren we later pas, als het in de weg staat.
 - Lagen van de berg = **hoofdstukken** (elk een eigen kleur); vakje = kort rondje oefenvragen; **top = tentamenmodus**. Pin laat zien waar je bent.
 - Startscherm: zee met meerdere bergen (één per vak) waarop je voortgang zichtbaar is.
 - **Realistisch thema per vak** op/rond de berg (bijv. FMA = beursgebouw, KWA = vuurtoren, International Business = haven met kranen, OPS = fabriek, Duits = kasteel tussen dennen, Accountmanagement = kantoorgebouw).
@@ -53,7 +55,7 @@ Een gratis oefensite waarop studenten (eerst mijn opleiding, later misschien and
 
 ## Techniek
 - Next.js (App Router, TypeScript, Tailwind) — **deze Next.js-versie is nieuwer dan je trainingsdata: lees eerst de docs in `node_modules/next/dist/docs/`**.
-- **3D**: Three.js via React Three Fiber (`@react-three/fiber`, `@react-three/drei`). Let op prestaties op telefoons.
+- **3D**: Three.js via React Three Fiber (`@react-three/fiber`, `@react-three/drei`). Ontwerp voor de laptop; prestaties op telefoons komen later.
 - Later: Supabase (database + accounts, gratis plan) en Vercel (hosting, gratis).
 - Windows, PowerShell: gebruik `npx.cmd` en `npm.cmd` (npx.ps1 is geblokkeerd).
 - Starten: `npm run dev` → http://localhost:3000
