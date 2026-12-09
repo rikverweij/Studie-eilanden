@@ -190,7 +190,7 @@ void terrein(out vec3 kleur, out float ruw, out vec3 nW) {
   float zandMasker = 1.0 - smoothstep(0.8, 1.05, h + n1 * 0.25);
 
   // wandelpad van aangestampte aarde en grind
-  vec3 padKleur = lin(vec3(0.58, 0.50, 0.39)) * (0.85 + 0.3 * (vruis(p * 18.0) * 0.5 + 0.5));
+  vec3 padKleur = lin(vec3(0.72, 0.64, 0.51)) * (0.85 + 0.3 * (vruis(p * 18.0) * 0.5 + 0.5));
   float padMasker = smoothstep(0.2, 0.6, vPad + n2 * 0.15);
 
   vec3 k = gras;

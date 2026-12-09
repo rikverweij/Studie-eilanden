@@ -33,6 +33,7 @@ Een gratis oefensite waarop studenten (eerst mijn opleiding, later misschien and
 - Meerdere regels selecteren met Shift + pijltjes, vervangen door eigen tekst, en snappen dat een tag (`<p>`, `<h1>`) een begin en een eind heeft (9-12-2026).
 - Een schermafbeelding maken (Win+Shift+S) en in de chat plakken om hulp te vragen.
 - Knippen en plakken (Ctrl+X / Ctrl+V) en een blok `{ }` op de goede plek in een JSON-lijst zetten, met komma's ertussen (9-12-2026).
+- Met Ctrl+F een plek in de code zoeken en een kleur als RGB-getallen (0–1) in een shader aanpassen: het wandelpad lichter gemaakt in `Berg3D.tsx` (9-12-2026).
 
 ## Wat de site moet doen
 - **Niet live**: iedereen speelt wanneer hij wil; wedstrijd via scoreborden (per toets, per klas).
