@@ -29,6 +29,8 @@ Een gratis oefensite waarop studenten (eerst mijn opleiding, later misschien and
 
 ## Wat Rik al kan
 - Een bestand openen, tekst aanpassen in `page.tsx`, opslaan (Ctrl+S) en het resultaat zien via hot reload (9-12-2026).
+- Meerdere regels selecteren met Shift + pijltjes, vervangen door eigen tekst, en snappen dat een tag (`<p>`, `<h1>`) een begin en een eind heeft (9-12-2026).
+- Een schermafbeelding maken (Win+Shift+S) en in de chat plakken om hulp te vragen.
 
 ## Wat de site moet doen
 - **Niet live**: iedereen speelt wanneer hij wil; wedstrijd via scoreborden (per toets, per klas).
