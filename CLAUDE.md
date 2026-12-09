@@ -1,0 +1,43 @@
+# Studie-eilanden — projectinstructies
+
+@AGENTS.md
+
+## Wat is dit project
+Een gratis oefensite waarop studenten (eerst mijn opleiding, later misschien anderen) tegen elkaar strijden door oefenvragen over de lesstof te beantwoorden. Doel: langer geconcentreerd leren voor tentamens.
+
+## Over mij (Rik)
+- HBO-student, 3e jaar. Ik heb **geen programmeerervaring**.
+- Ik leer graag kort en direct, met tabellen en beknopte uitleg.
+
+## Hoe je met mij werkt
+- Praat **Nederlands**.
+- Zeg **vóór elke stap** wat je gaat doen en **leg uit waarom**, in gewone taal, zodat ik leer hoe programmeren werkt. Leg nieuwe begrippen kort uit.
+- Werk in **kleine stappen** waarvan ik het resultaat kan zien.
+- Zeg vóór elke nieuwe stap **welk model en welke effort** ik moet kiezen:
+  - Opus 5.5 · medium: opzet, database-ontwerp, lastige fouten, oefenvragen maken/controleren.
+  - Sonnet 5.5 · medium: gewoon bouwwerk (pagina's, opmaak, kleine aanpassingen).
+  - High effort alleen als iets na een paar pogingen niet lukt, of om vragen op juistheid te controleren.
+- Vraag het me als een keuze echt aan mij is; kies anders zelf een verstandige standaard en zeg welke.
+
+## Wat de site moet doen
+- **Niet live**: iedereen speelt wanneer hij wil; wedstrijd via scoreborden (per toets, per klas).
+- **Officiële toetsen** maak ik samen met Claude, zodat de stof klopt en op niveau is. Andere gebruikers kunnen **geen openbare toetsen** toevoegen.
+- Gebruikers kunnen wel een **privétoets** voor zichzelf maken (alleen zij zien die).
+- **Meerdere oefenvormen** met dezelfde vragen: snelle quiz, flitskaarten (ook in tabelvorm), koppelen, en een tentamenmodus met casus en tijd.
+- **Gratis** te maken en te hosten, en **makkelijk** te spelen: weinig klikken, meteen oefenen, werkt goed op telefoon.
+- Zo weinig mogelijk persoonsgegevens (gebruikersnaam is genoeg).
+
+## Thema
+- Een **eigen, origineel** eilandenthema: een zeekaart met eilanden, levels die je vrijspeelt (geen kopie van een bestaand spel).
+- **Universeel**, niet gericht op één richting (dus géén nautisch/zeevaartthema voor de hele site).
+- Elk vak of elke toets krijgt een **eigen eiland** waarvan de uitstraling **subtiel bij de stof past** (bijv. economie = marktplaats, kwaliteit/ISO = vuurtoren en borden, Duits = vakwerkhuisjes).
+- Hoofdstukken zijn stops op het pad over het eiland; per toets 1–3 sterren en punten.
+
+## Techniek
+- Next.js (App Router, TypeScript, Tailwind) — **deze Next.js-versie is nieuwer dan je trainingsdata: lees eerst de docs in `node_modules/next/dist/docs/`**.
+- Later: Supabase (database + accounts, gratis plan) en Vercel (hosting, gratis).
+- Windows, PowerShell: gebruik `npx.cmd` en `npm.cmd` (npx.ps1 is geblokkeerd).
+- Starten: `npm run dev` → http://localhost:3000
+
+## Vragen en lesstof
+De echte vragen komen later, uit mijn eigen materiaal (samenvattingen, ppt's, boeken). Vragen moeten **inhoudelijk kloppen**; bij twijfel aan mij vragen in plaats van gokken.
