@@ -14,6 +14,7 @@ export const LAAGKLEUREN = ["#c9a227", "#d9822b", "#c4553f", "#9b4f8f", "#5a6fbf
 type Props = {
   vragenPerLaag: number[];
   gehaald: boolean[]; // per vakje: al goed beantwoord?
+  beklommen: boolean[]; // per hoofdstuk: beklommen (op meerdere dagen goed)?
   pionIndex: number; // op welk vakje de pion staat
   gekozenLaag: number | "top" | null; // welke laag oplicht
   onKiesVakje: (index: number) => void;
@@ -28,7 +29,7 @@ export function Berg3D(props: Props) {
   );
 }
 
-function BergScene({ vragenPerLaag, gehaald, pionIndex, gekozenLaag, onKiesVakje, onKiesTop }: Props) {
+function BergScene({ vragenPerLaag, gehaald, beklommen, pionIndex, gekozenLaag, onKiesVakje, onKiesTop }: Props) {
   const aantalLagen = vragenPerLaag.length;
   const vakjes = useMemo(() => vakjesPad(vragenPerLaag), [vragenPerLaag]);
   const zon: [number, number, number] = [18, 26, 10];
@@ -54,7 +55,7 @@ function BergScene({ vragenPerLaag, gehaald, pionIndex, gekozenLaag, onKiesVakje
       <Terrein aantalLagen={aantalLagen} />
       <Water />
       <Bomen aantalLagen={aantalLagen} vakjes={vakjes} />
-      <Pad vakjes={vakjes} gehaald={gehaald} pionIndex={pionIndex} gekozenLaag={gekozenLaag} onKiesVakje={onKiesVakje} />
+      <Pad vakjes={vakjes} gehaald={gehaald} beklommen={beklommen} pionIndex={pionIndex} gekozenLaag={gekozenLaag} onKiesVakje={onKiesVakje} />
       <Verkeerstoren aantalLagen={aantalLagen} gekozen={gekozenLaag === "top"} onKies={onKiesTop} />
       <Containers />
 
@@ -159,12 +160,14 @@ function Water() {
 function Pad({
   vakjes,
   gehaald: gehaaldLijst,
+  beklommen,
   pionIndex,
   gekozenLaag,
   onKiesVakje,
 }: {
   vakjes: Vakje[];
   gehaald: boolean[];
+  beklommen: boolean[];
   pionIndex: number;
   gekozenLaag: number | "top" | null;
   onKiesVakje: (index: number) => void;
@@ -209,7 +212,7 @@ function Pad({
             </mesh>
             {/* label "H1", "H2", ... bij het eerste vakje van elke laag */}
             {v.nummer === 0 && (
-              <Label tekst={`H${v.laag + 1}`} kleur={kleur} hoogte={1.0} />
+              <Label tekst={`H${v.laag + 1}${beklommen[v.laag] ? " ✓" : ""}`} kleur={kleur} hoogte={1.0} />
             )}
           </group>
         );
@@ -223,18 +226,19 @@ function Pad({
 function Label({ tekst, kleur, hoogte: y }: { tekst: string; kleur: string; hoogte: number }) {
   const textuur = useMemo(() => {
     const canvas = document.createElement("canvas");
-    canvas.width = 128;
+    const breed = tekst.length > 2;
+    canvas.width = breed ? 192 : 128;
     canvas.height = 72;
     const ctx = canvas.getContext("2d")!;
     ctx.fillStyle = kleur;
     ctx.beginPath();
-    ctx.roundRect(4, 4, 120, 64, 14);
+    ctx.roundRect(4, 4, canvas.width - 8, 64, 14);
     ctx.fill();
     ctx.fillStyle = "#ffffff";
     ctx.font = "600 40px Arial, sans-serif";
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
-    ctx.fillText(tekst, 64, 38);
+    ctx.fillText(tekst, canvas.width / 2, 38);
     const t = new THREE.CanvasTexture(canvas);
     t.colorSpace = THREE.SRGBColorSpace;
     t.anisotropy = 4;
@@ -242,7 +246,7 @@ function Label({ tekst, kleur, hoogte: y }: { tekst: string; kleur: string; hoog
   }, [tekst, kleur]);
 
   return (
-    <sprite position-y={y} scale={[1.4, 0.79, 1]}>
+    <sprite position-y={y} scale={[tekst.length > 2 ? 2.1 : 1.4, 0.79, 1]}>
       <spriteMaterial map={textuur} depthWrite={false} />
     </sprite>
   );

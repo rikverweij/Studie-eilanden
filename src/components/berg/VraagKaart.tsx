@@ -14,6 +14,7 @@ export type VraagProps = {
   kleur: string;
   onGoed: () => void; // vraag goed: pion mag verder
   onSluit: () => void;
+  goedTekst?: string; // tekst bij een goed antwoord (standaard: "je pion klimt een vakje")
 };
 
 export function VraagKaart(props: VraagProps) {
@@ -74,6 +75,7 @@ export const knopLicht = "rounded-xl border border-slate-300 px-4 py-2.5 text-sm
 export function Uitslag({
   goed,
   kop,
+  goedTekst,
   uitleg,
   onGoed,
   onOpnieuw,
@@ -81,6 +83,7 @@ export function Uitslag({
 }: {
   goed: boolean;
   kop?: string;
+  goedTekst?: string;
   uitleg: string;
   onGoed: () => void;
   onOpnieuw: () => void;
@@ -89,7 +92,7 @@ export function Uitslag({
   return (
     <>
       <div className={`mt-4 rounded-xl px-4 py-3 text-sm ${goed ? "bg-emerald-50 text-emerald-900" : "bg-rose-50 text-rose-900"}`}>
-        <p className="font-semibold">{kop ?? (goed ? "Goed! Je pion klimt een vakje." : "Helaas, dat is niet goed.")}</p>
+        <p className="font-semibold">{kop ?? (goed ? (goedTekst ?? "Goed! Je pion klimt een vakje.") : "Helaas, dat is niet goed.")}</p>
         <p className="mt-1 whitespace-pre-line leading-relaxed">{uitleg}</p>
       </div>
       <div className="mt-4 flex flex-wrap gap-2">
@@ -114,7 +117,7 @@ export function Uitslag({
 
 // ---------- Meerkeuze ----------
 
-function Meerkeuze({ vraag, onGoed, onSluit }: VraagProps & { vraag: MeerkeuzeVraag }) {
+function Meerkeuze({ vraag, onGoed, onSluit, goedTekst }: VraagProps & { vraag: MeerkeuzeVraag }) {
   const [gekozen, setGekozen] = useState<number | null>(null);
   const klaar = gekozen !== null;
   const goed = gekozen === vraag.antwoord;
@@ -140,14 +143,14 @@ function Meerkeuze({ vraag, onGoed, onSluit }: VraagProps & { vraag: MeerkeuzeVr
           );
         })}
       </div>
-      {klaar && <Uitslag goed={goed} uitleg={vraag.uitleg} onGoed={onGoed} onOpnieuw={() => setGekozen(null)} onSluit={onSluit} />}
+      {klaar && <Uitslag goed={goed} goedTekst={goedTekst} uitleg={vraag.uitleg} onGoed={onGoed} onOpnieuw={() => setGekozen(null)} onSluit={onSluit} />}
     </div>
   );
 }
 
 // ---------- Open vraag (casus) met checklist ----------
 
-function Casus({ vraag, onGoed, onSluit }: VraagProps & { vraag: CasusVraag }) {
+function Casus({ vraag, onGoed, onSluit, goedTekst }: VraagProps & { vraag: CasusVraag }) {
   const [antwoord, setAntwoord] = useState("");
   const [fout, setFout] = useState("");
   const [toonModel, setToonModel] = useState(false);
@@ -233,7 +236,7 @@ function Casus({ vraag, onGoed, onSluit }: VraagProps & { vraag: CasusVraag }) {
               goed={gehaald}
               kop={
                 gehaald
-                  ? `${aantal}/${vraag.checklist.length} punten: je pion klimt een vakje!`
+                  ? `${aantal}/${vraag.checklist.length} punten. ${goedTekst ?? "Je pion klimt een vakje!"}`
                   : `${aantal}/${vraag.checklist.length} punten: nog niet genoeg (nodig: ${vraag.nodig}).`
               }
               uitleg={gehaald ? "Lees de valkuilen hieronder nog even door." : "Lees het modelantwoord nog eens rustig en probeer het later opnieuw."}

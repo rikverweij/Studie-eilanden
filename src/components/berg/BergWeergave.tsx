@@ -1,18 +1,32 @@
 "use client";
 // De berg met alles eromheen: titel, voortgang, de vraagkaart en het infopaneel van de top.
 
-import { useMemo, useState } from "react";
+import { useMemo, useState, useSyncExternalStore } from "react";
 import type { Vak, Vraag } from "@/data/vakken/types";
 import { useVoortgang } from "@/lib/voortgang";
+import { isBeklommen, moetHerhalen, vandaag } from "@/lib/herhaling";
 import { Berg3D, LAAGKLEUREN } from "./Berg3D";
 import { VraagKaart } from "./VraagKaart";
 
-// Wat er geopend is: een vakje (vraag), de top, of een melding
-type Gekozen = { soort: "vakje"; index: number } | { soort: "top" } | { soort: "slot"; index: number } | null;
+const geenAbonnement = () => () => {};
+
+// Na hoeveel nieuwe vakjes er (als het kan) een herhaalvraag tussendoor komt
+const HERHAAL_ELKE = 2;
+
+// Wat er geopend is: een nieuw vakje, een herhaalvraag, de top, of een melding
+type Gekozen =
+  | { soort: "vakje"; index: number }
+  | { soort: "herhaal"; index: number }
+  | { soort: "top" }
+  | { soort: "slot"; index: number }
+  | null;
 
 export function BergWeergave({ vak }: { vak: Vak }) {
   const [gekozen, setGekozen] = useState<Gekozen>(null);
-  const { gehaald, markeerGehaald, reset } = useVoortgang(vak.afkorting.toLowerCase());
+  const { gehaald, dagen, markeerGehaald, markeerHerhaald, reset } = useVoortgang(vak.afkorting.toLowerCase());
+  const [teller, setTeller] = useState(0); // nieuwe vakjes sinds de laatste herhaling
+  // De datum van vandaag pas in de browser lezen (op de server is er nog geen "vandaag" van de bezoeker)
+  const nu = useSyncExternalStore(geenAbonnement, vandaag, () => null);
 
   // Alle vragen achter elkaar, in de volgorde van het pad (laag 1, laag 2, ...).
   // Binnen een laag: eerst basis (niveau 1), dan toepassen (2), dan analyseren (3).
@@ -34,6 +48,12 @@ export function BergWeergave({ vak }: { vak: Vak }) {
   const aantalGehaald = gehaaldLijst.filter(Boolean).length;
   const alles = eersteOpen === -1;
 
+  // Welke vragen die je al had, zijn vandaag weer aan de beurt? (laagste hoofdstuk eerst)
+  const teHerhalen = pad.flatMap((p, i) => (nu && gehaaldLijst[i] && moetHerhalen(dagen[p.vraag.id], nu) ? [i] : []));
+  // Een hoofdstuk is beklommen als je elke vraag op meerdere dagen goed had
+  const beklommen = vak.lagen.map((_, l) => pad.filter((p) => p.laag === l).every((p) => isBeklommen(dagen[p.vraag.id])));
+  const aantalBeklommen = beklommen.filter(Boolean).length;
+
   function kiesVakje(index: number) {
     // Je mag vakjes opnieuw spelen die je al had, en het vakje waar je pion staat.
     // Verder vooruit springen mag niet: eerst klimmen!
@@ -41,21 +61,42 @@ export function BergWeergave({ vak }: { vak: Vak }) {
     else setGekozen({ soort: "slot", index });
   }
 
-  function volgende() {
-    if (gekozen?.soort !== "vakje") return;
-    markeerGehaald(pad[gekozen.index].vraag.id);
-    // Na een goed antwoord meteen door naar het volgende open vakje
-    const volgendeOpen = gehaaldLijst.findIndex((g, i) => !g && i > gekozen.index);
-    setGekozen(volgendeOpen === -1 ? null : { soort: "vakje", index: volgendeOpen });
+  // Kies wat er na een goed antwoord komt: een herhaalvraag of het volgende nieuwe vakje.
+  // "net" = de vraag die je net goed had (die slaan we over).
+  function gaVerder(nieuweTeller: number, net?: string) {
+    const herhaal = teHerhalen.filter((i) => pad[i].vraag.id !== net);
+    const open = gehaaldLijst.findIndex((g, i) => !g && pad[i].vraag.id !== net);
+    if (herhaal.length > 0 && (nieuweTeller >= HERHAAL_ELKE || open === -1)) {
+      setTeller(0);
+      setGekozen({ soort: "herhaal", index: herhaal[0] });
+    } else {
+      setTeller(nieuweTeller);
+      setGekozen(open === -1 ? null : { soort: "vakje", index: open });
+    }
   }
 
-  const gekozenLaag = gekozen?.soort === "vakje" ? pad[gekozen.index].laag : gekozen?.soort === "top" ? "top" : null;
+  function volgende() {
+    if (gekozen?.soort === "vakje") {
+      const id = pad[gekozen.index].vraag.id;
+      markeerGehaald(id);
+      gaVerder(teller + 1, id);
+    } else if (gekozen?.soort === "herhaal") {
+      const id = pad[gekozen.index].vraag.id;
+      markeerHerhaald(id);
+      gaVerder(0, id);
+    }
+  }
+
+  const gekozenLaag =
+    gekozen?.soort === "vakje" || gekozen?.soort === "herhaal"
+      ? pad[gekozen.index].laag : gekozen?.soort === "top" ? "top" : null;
 
   return (
     <div className="relative h-full w-full">
       <Berg3D
         vragenPerLaag={vragenPerLaag}
         gehaald={gehaaldLijst}
+        beklommen={beklommen}
         pionIndex={pionIndex}
         gekozenLaag={gekozenLaag}
         onKiesVakje={kiesVakje}
@@ -72,6 +113,10 @@ export function BergWeergave({ vak }: { vak: Vak }) {
         <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-white/15">
           <div className="h-full rounded-full bg-emerald-400 transition-all" style={{ width: `${(aantalGehaald / pad.length) * 100}%` }} />
         </div>
+        <p className="mt-1.5 text-xs text-slate-300">
+          {aantalBeklommen}/{vak.lagen.length} beklommen
+          {teHerhalen.length > 0 && <span className="text-amber-200"> · {teHerhalen.length} te herhalen</span>}
+        </p>
         {aantalGehaald > 0 && (
           <button
             onClick={() => window.confirm("Weet je zeker dat je opnieuw wilt beginnen? Je voortgang wordt gewist.") && reset()}
@@ -85,12 +130,32 @@ export function BergWeergave({ vak }: { vak: Vak }) {
       {/* Knop om verder te spelen */}
       {gekozen === null && (
         <div className="absolute bottom-4 left-1/2 flex -translate-x-1/2 flex-col items-center gap-2">
-          <button
-            onClick={() => (alles ? setGekozen({ soort: "top" }) : kiesVakje(pionIndex))}
-            className="rounded-full bg-white px-6 py-3 text-base font-semibold text-slate-900 shadow-lg hover:bg-slate-100"
-          >
-            {alles ? "Naar de top" : aantalGehaald === 0 ? "Begin met klimmen" : "Verder klimmen"}
-          </button>
+          <div className="flex gap-2">
+            {!alles && (
+              <button
+                onClick={() => gaVerder(teller)}
+                className="rounded-full bg-white px-6 py-3 text-base font-semibold text-slate-900 shadow-lg hover:bg-slate-100"
+              >
+                {aantalGehaald === 0 ? "Begin met klimmen" : "Verder klimmen"}
+              </button>
+            )}
+            {alles && teHerhalen.length > 0 && (
+              <button
+                onClick={() => setGekozen({ soort: "herhaal", index: teHerhalen[0] })}
+                className="rounded-full bg-amber-300 px-6 py-3 text-base font-semibold text-slate-900 shadow-lg hover:bg-amber-200"
+              >
+                Herhalen ({teHerhalen.length})
+              </button>
+            )}
+            {alles && (
+              <button
+                onClick={() => setGekozen({ soort: "top" })}
+                className="rounded-full bg-white px-6 py-3 text-base font-semibold text-slate-900 shadow-lg hover:bg-slate-100"
+              >
+                Naar de top
+              </button>
+            )}
+          </div>
           <p className="pointer-events-none rounded-full bg-slate-900/60 px-3 py-1 text-xs text-white">
             Sleep om te draaien · tik op een vakje
           </p>
@@ -102,6 +167,17 @@ export function BergWeergave({ vak }: { vak: Vak }) {
           vraag={pad[gekozen.index].vraag}
           kop={`H${pad[gekozen.index].laag + 1} · ${vak.lagen[pad[gekozen.index].laag].titel}`}
           kleur={LAAGKLEUREN[pad[gekozen.index].laag % LAAGKLEUREN.length]}
+          onGoed={volgende}
+          onSluit={() => setGekozen(null)}
+        />
+      )}
+
+      {gekozen?.soort === "herhaal" && (
+        <VraagKaart
+          vraag={pad[gekozen.index].vraag}
+          kop={`Herhaling · H${pad[gekozen.index].laag + 1} · ${vak.lagen[pad[gekozen.index].laag].titel}`}
+          kleur={LAAGKLEUREN[pad[gekozen.index].laag % LAAGKLEUREN.length]}
+          goedTekst="Goed, dit weet je nog! Deze vraag komt later nog eens terug."
           onGoed={volgende}
           onSluit={() => setGekozen(null)}
         />

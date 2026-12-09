@@ -3,7 +3,7 @@
 
 import { useState } from "react";
 import type { KoppelVraag, MeerdereVraag, VolgordeVraag } from "@/data/vakken/types";
-import { Uitslag, knopDonker, knopLicht, type VraagProps } from "./VraagKaart";
+import { Uitslag, knopDonker, type VraagProps } from "./VraagKaart";
 
 // Husselt een lijst altijd op dezelfde manier (op basis van de vraag-id),
 // en zorgt dat de gehusselde volgorde niet toevallig al goed is.
@@ -21,7 +21,7 @@ function hussel<T>(lijst: T[], zaad: string): T[] {
 
 // ---------- Koppelen ----------
 
-export function Koppelen({ vraag, onGoed, onSluit }: VraagProps & { vraag: KoppelVraag }) {
+export function Koppelen({ vraag, onGoed, onSluit, goedTekst }: VraagProps & { vraag: KoppelVraag }) {
   const [volgorde] = useState(() => hussel(vraag.items.map((_, i) => i), vraag.id));
   const [keuzes, setKeuzes] = useState<(number | null)[]>(() => vraag.items.map(() => null));
   const [klaar, setKlaar] = useState(false);
@@ -79,6 +79,7 @@ export function Koppelen({ vraag, onGoed, onSluit }: VraagProps & { vraag: Koppe
       ) : (
         <Uitslag
           goed={allesGoed}
+          goedTekst={goedTekst}
           uitleg={vraag.uitleg}
           onGoed={onGoed}
           onOpnieuw={() => {
@@ -94,7 +95,7 @@ export function Koppelen({ vraag, onGoed, onSluit }: VraagProps & { vraag: Koppe
 
 // ---------- Volgorde ----------
 
-export function Volgorde({ vraag, onGoed, onSluit }: VraagProps & { vraag: VolgordeVraag }) {
+export function Volgorde({ vraag, onGoed, onSluit, goedTekst }: VraagProps & { vraag: VolgordeVraag }) {
   const [lijst, setLijst] = useState(() => hussel(vraag.stappen, vraag.id));
   const [klaar, setKlaar] = useState(false);
   const allesGoed = lijst.every((s, i) => s === vraag.stappen[i]);
@@ -141,6 +142,7 @@ export function Volgorde({ vraag, onGoed, onSluit }: VraagProps & { vraag: Volgo
       ) : (
         <Uitslag
           goed={allesGoed}
+          goedTekst={goedTekst}
           uitleg={allesGoed ? vraag.uitleg : `De goede volgorde is:\n${vraag.stappen.map((s, i) => `${i + 1}. ${s}`).join("\n")}\n\n${vraag.uitleg}`}
           onGoed={onGoed}
           onOpnieuw={() => setKlaar(false)}
@@ -153,7 +155,7 @@ export function Volgorde({ vraag, onGoed, onSluit }: VraagProps & { vraag: Volgo
 
 // ---------- Meerdere goed ----------
 
-export function MeerdereGoed({ vraag, onGoed, onSluit }: VraagProps & { vraag: MeerdereVraag }) {
+export function MeerdereGoed({ vraag, onGoed, onSluit, goedTekst }: VraagProps & { vraag: MeerdereVraag }) {
   const [aan, setAan] = useState<boolean[]>(() => vraag.opties.map(() => false));
   const [klaar, setKlaar] = useState(false);
   const [fout, setFout] = useState("");
@@ -200,6 +202,7 @@ export function MeerdereGoed({ vraag, onGoed, onSluit }: VraagProps & { vraag: M
       ) : (
         <Uitslag
           goed={allesGoed}
+          goedTekst={goedTekst}
           uitleg={vraag.uitleg}
           onGoed={onGoed}
           onOpnieuw={() => {
@@ -213,4 +216,3 @@ export function MeerdereGoed({ vraag, onGoed, onSluit }: VraagProps & { vraag: M
   );
 }
 
-export { knopLicht };
