@@ -19,6 +19,7 @@ export const metadata: Metadata = {
   title: "Studie-eilanden: oefen je tentamens door een berg te beklimmen",
   description:
     "Gratis oefensite voor hbo-tentamens. Beklim per vak een 3D-berg met oefenvragen, flitskaarten, quizzen en een oefententamen met casussen. Begint met Kwaliteitsmanagement (KWA).",
+  verification: { google: "PmTzrXbvhp66L3lbcr1iv0Ak4O7e7zK_vD7iTlbbjhc" },
   openGraph: {
     title: "Studie-eilanden",
     description: "Oefen je tentamenstof door een berg te beklimmen. Gratis, zonder account.",
