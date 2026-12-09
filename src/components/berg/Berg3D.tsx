@@ -75,9 +75,10 @@ function BergScene({ vragenPerLaag, gehaald, beklommen, pionIndex, gekozenLaag, 
       <Meer />
       <Dorp />
       <Haven />
+      <Wegwijzers vakjes={vakjes} />
       <Bomen />
       <Pad vakjes={vakjes} gehaald={gehaald} beklommen={beklommen} pionIndex={pionIndex} gekozenLaag={gekozenLaag} onKiesVakje={onKiesVakje} />
-      <Verkeerstoren gekozen={gekozenLaag === "top"} onKies={onKiesTop} />
+      <Vuurtoren gekozen={gekozenLaag === "top"} onKies={onKiesTop} />
 
       <CameraAfstand />
 
@@ -865,6 +866,87 @@ function Haven() {
   );
 }
 
+// ---------- Wegwijzers: houten paal met een pijlbordje ----------
+function maakBordTextuur(tekst: string, kleur: string) {
+  const canvas = document.createElement("canvas");
+  canvas.width = 256;
+  canvas.height = 64;
+  const ctx = canvas.getContext("2d")!;
+  ctx.fillStyle = "#7a5a3c";
+  ctx.fillRect(0, 0, 256, 64);
+  // houtnerf
+  const rnd = willekeurig(tekst.length * 31 + 7);
+  for (let i = 0; i < 14; i++) {
+    ctx.strokeStyle = `rgba(40, 25, 12, ${0.15 + rnd() * 0.2})`;
+    ctx.lineWidth = 1 + rnd() * 2;
+    ctx.beginPath();
+    const y = rnd() * 64;
+    ctx.moveTo(0, y);
+    ctx.bezierCurveTo(80, y + (rnd() - 0.5) * 8, 170, y + (rnd() - 0.5) * 8, 256, y + (rnd() - 0.5) * 6);
+    ctx.stroke();
+  }
+  ctx.fillStyle = kleur;
+  ctx.fillRect(10, 10, 14, 44);
+  ctx.fillStyle = "#f6efe2";
+  ctx.font = `600 ${tekst.length > 6 ? 26 : 36}px Arial, sans-serif`;
+  ctx.textBaseline = "middle";
+  ctx.fillText(tekst, 36, 34);
+  const t = new THREE.CanvasTexture(canvas);
+  t.colorSpace = THREE.SRGBColorSpace;
+  t.anisotropy = 4;
+  return t;
+}
+
+function Wegwijzer({ x, z, richting, tekst, kleur, breed = 0.62 }: { x: number; z: number; richting: number; tekst: string; kleur: string; breed?: number }) {
+  const y = eiland().hoogte(x, z);
+  const textuur = useMemo(() => maakBordTextuur(tekst, kleur), [tekst, kleur]);
+  return (
+    <group position={[x, y - 0.05, z]} rotation-y={-richting} scale={1.5}>
+      <mesh position-y={0.48} castShadow>
+        <cylinderGeometry args={[0.035, 0.045, 0.96, 8]} />
+        <meshStandardMaterial color="#5a4330" roughness={0.9} />
+      </mesh>
+      {/* bordje, met de punt in de looprichting */}
+      <group position={[breed / 2 - 0.05, 0.78, 0]}>
+        <mesh castShadow>
+          <boxGeometry args={[breed, 0.16, 0.03]} />
+          <meshStandardMaterial map={textuur} roughness={0.85} />
+        </mesh>
+        <mesh position-x={breed / 2 + 0.055} rotation={[Math.PI / 2, 0, -Math.PI / 2]} castShadow>
+          <cylinderGeometry args={[0.093, 0.093, 0.03, 3]} />
+          <meshStandardMaterial color="#7a5a3c" roughness={0.85} />
+        </mesh>
+      </group>
+    </group>
+  );
+}
+
+function Wegwijzers({ vakjes }: { vakjes: Vakje[] }) {
+  const borden = vakjes
+    .filter((v) => v.nummer === 0)
+    .map((v) => {
+      // iets voor het eerste vakje, links naast het pad
+      const terug = 0.8;
+      const opzij = 0.95;
+      const x = v.x - Math.cos(v.hoek) * terug - Math.sin(v.hoek) * opzij;
+      const z = v.z - Math.sin(v.hoek) * terug + Math.cos(v.hoek) * opzij;
+      return { x, z, richting: v.hoek, tekst: `H${v.laag + 1}`, kleur: LAAGKLEUREN[v.laag % LAAGKLEUREN.length] };
+    });
+  // bord op de kade: naar het pad
+  const eerste = vakjes[0];
+  const kadeX = HAVEN_KADE.x - HAVEN_RICHTING.x * 0.6 - HAVEN_DWARS.x * 2.0;
+  const kadeZ = HAVEN_KADE.z - HAVEN_RICHTING.z * 0.6 - HAVEN_DWARS.z * 2.0;
+  const naarPad = eerste ? Math.atan2(eerste.z - kadeZ, eerste.x - kadeX) : 0;
+  return (
+    <group>
+      {borden.map((b, i) => (
+        <Wegwijzer key={i} {...b} />
+      ))}
+      <Wegwijzer x={kadeX} z={kadeZ} richting={naarPad} tekst="Pad naar de top" kleur={LAAGKLEUREN[0]} breed={0.95} />
+    </group>
+  );
+}
+
 // ---------- Het pad met vakjes (stenen tegels) ----------
 function Pad({
   vakjes,
@@ -1117,10 +1199,23 @@ function Bomen() {
   );
 }
 
-// ---------- De top: verkeerstoren (wordt later een vuurtoren voor KWA) ----------
-function Verkeerstoren({ gekozen, onKies }: { gekozen: boolean; onKies: () => void }) {
+// ---------- De top: vuurtoren (KWA) ----------
+// Rood-witte toren met omloop, glazen lantaarnkamer, draaiende lichtbundel en een wachtershuisje.
+function Vuurtoren({ gekozen, onKies }: { gekozen: boolean; onKies: () => void }) {
   const y = eiland().hoogte(0, 0);
-  const beton = <meshStandardMaterial color="#d3cec4" roughness={0.85} />;
+  const bundel = useRef<THREE.Group>(null);
+  useFrame((_, delta) => {
+    if (bundel.current) bundel.current.rotation.y += delta * 0.8;
+  });
+
+  // toren in banden: van onder (breed) naar boven (smal)
+  const banden = 7;
+  const torenHoog = 3.6;
+  const onder = 0.62;
+  const boven = 0.42;
+  const straalOp = (h: number) => onder + (boven - onder) * (h / torenHoog);
+  const top = 0.3 + torenHoog;
+
   return (
     <group
       position={[0, y - 0.05, 0]}
@@ -1134,26 +1229,96 @@ function Verkeerstoren({ gekozen, onKies }: { gekozen: boolean; onKies: () => vo
       }}
       onPointerOut={() => (document.body.style.cursor = "auto")}
     >
-      <mesh position-y={0.2} castShadow receiveShadow>
-        <cylinderGeometry args={[0.95, 1.1, 0.4, 32]} />
-        {beton}
+      {/* stenen voet */}
+      <mesh position-y={0.15} castShadow receiveShadow>
+        <cylinderGeometry args={[1.0, 1.15, 0.3, 32]} />
+        <meshStandardMaterial color="#a89f90" roughness={0.95} />
       </mesh>
-      <mesh position-y={2.0} castShadow>
-        <cylinderGeometry args={[0.42, 0.55, 3.4, 32]} />
-        {beton}
+      {/* toren met banden */}
+      {Array.from({ length: banden }, (_, i) => {
+        const h0 = (i / banden) * torenHoog;
+        const h1 = ((i + 1) / banden) * torenHoog;
+        return (
+          <mesh key={i} position-y={0.3 + (h0 + h1) / 2} castShadow receiveShadow>
+            <cylinderGeometry args={[straalOp(h1), straalOp(h0), h1 - h0, 40]} />
+            <meshStandardMaterial color={i % 2 === 0 ? "#f1eee8" : "#b3302a"} roughness={0.6} />
+          </mesh>
+        );
+      })}
+      {/* kleine raampjes */}
+      {[0.9, 1.9, 2.9].map((h, i) => {
+        const r = straalOp(h) + 0.005;
+        const hoek = i * 2.1;
+        return (
+          <mesh key={i} position={[Math.cos(hoek) * r, 0.3 + h, Math.sin(hoek) * r]} rotation-y={-hoek + Math.PI / 2}>
+            <boxGeometry args={[0.12, 0.2, 0.02]} />
+            <meshStandardMaterial color="#1d242b" roughness={0.2} />
+          </mesh>
+        );
+      })}
+      {/* omloop met reling */}
+      <mesh position-y={top + 0.04} castShadow>
+        <cylinderGeometry args={[0.66, 0.6, 0.1, 40]} />
+        <meshStandardMaterial color="#2f3337" roughness={0.6} />
       </mesh>
-      <mesh position-y={3.95} castShadow>
-        <cylinderGeometry args={[1.15, 0.85, 0.85, 8]} />
-        <meshStandardMaterial color={gekozen ? "#9fd8f5" : "#6fa7c8"} metalness={0.6} roughness={0.12} />
+      <mesh position-y={top + 0.32} rotation-x={Math.PI / 2}>
+        <torusGeometry args={[0.63, 0.012, 6, 48]} />
+        <meshStandardMaterial color="#2f3337" metalness={0.6} roughness={0.4} />
       </mesh>
-      <mesh position-y={3.5}>
-        <cylinderGeometry args={[0.9, 0.9, 0.08, 8]} />
-        <meshStandardMaterial color="#3c4650" />
+      {Array.from({ length: 20 }, (_, i) => {
+        const hoek = (i / 20) * Math.PI * 2;
+        return (
+          <mesh key={i} position={[Math.cos(hoek) * 0.63, top + 0.2, Math.sin(hoek) * 0.63]}>
+            <cylinderGeometry args={[0.008, 0.008, 0.26, 4]} />
+            <meshStandardMaterial color="#2f3337" metalness={0.6} roughness={0.4} />
+          </mesh>
+        );
+      })}
+      {/* lantaarnkamer: glas met een gloeiende lamp */}
+      <mesh position-y={top + 0.38}>
+        <cylinderGeometry args={[0.36, 0.36, 0.56, 24, 1, true]} />
+        <meshStandardMaterial color={gekozen ? "#cfe9ff" : "#9fc4d8"} transparent opacity={0.35} roughness={0.05} metalness={0.3} side={THREE.DoubleSide} />
       </mesh>
-      <mesh position-y={4.45} castShadow>
-        <cylinderGeometry args={[1.25, 1.25, 0.15, 8]} />
-        <meshStandardMaterial color="#3c4650" />
+      <mesh position-y={top + 0.38}>
+        <sphereGeometry args={[0.15, 20, 20]} />
+        <meshStandardMaterial color="#fff2c4" emissive="#ffd77a" emissiveIntensity={gekozen ? 6 : 3} />
       </mesh>
+      {/* koepel */}
+      <mesh position-y={top + 0.66} castShadow>
+        <sphereGeometry args={[0.4, 28, 14, 0, Math.PI * 2, 0, Math.PI / 2]} />
+        <meshStandardMaterial color="#3a2d2a" roughness={0.5} metalness={0.3} />
+      </mesh>
+      <mesh position-y={top + 1.12}>
+        <sphereGeometry args={[0.06, 12, 12]} />
+        <meshStandardMaterial color="#3a2d2a" roughness={0.5} metalness={0.3} />
+      </mesh>
+      <mesh position-y={top + 1.0}>
+        <cylinderGeometry args={[0.02, 0.02, 0.3, 6]} />
+        <meshStandardMaterial color="#3a2d2a" />
+      </mesh>
+      {/* draaiende lichtbundel (licht doorzichtig, je ziet hem vooral als de top gekozen is) */}
+      <group ref={bundel} position-y={top + 0.38}>
+        {/* raycast uit: klikken gaan door de bundel heen (anders vangt hij klikken op vakjes) */}
+        <mesh position-x={2.2} rotation-z={Math.PI / 2} raycast={() => null}>
+          <coneGeometry args={[0.55, 4.4, 24, 1, true]} />
+          <meshBasicMaterial color="#fff3c9" transparent opacity={gekozen ? 0.1 : 0.03} depthWrite={false} blending={THREE.AdditiveBlending} side={THREE.DoubleSide} />
+        </mesh>
+      </group>
+      {/* wachtershuisje aan de voet */}
+      <group position={[0.95, 0.3, 0.55]} rotation-y={-0.5}>
+        <mesh position-y={0.3} castShadow receiveShadow>
+          <boxGeometry args={[0.9, 0.6, 0.65]} />
+          <meshStandardMaterial color="#f1eee8" roughness={0.8} />
+        </mesh>
+        <mesh position-y={0.75} rotation-y={Math.PI / 4} castShadow>
+          <coneGeometry args={[0.6, 0.32, 4]} />
+          <meshStandardMaterial color="#9a3a2c" roughness={0.7} />
+        </mesh>
+        <mesh position={[0, 0.22, 0.33]}>
+          <boxGeometry args={[0.16, 0.3, 0.02]} />
+          <meshStandardMaterial color="#3b4a3a" roughness={0.6} />
+        </mesh>
+      </group>
     </group>
   );
 }
