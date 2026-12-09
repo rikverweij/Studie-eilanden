@@ -17,6 +17,7 @@ Een gratis oefensite waarop studenten (eerst mijn opleiding, later misschien and
   - Opus 5.5 · medium: opzet, database-ontwerp, lastige fouten, oefenvragen maken/controleren.
   - Sonnet 5.5 · medium: gewoon bouwwerk (pagina's, opmaak, kleine aanpassingen).
   - High effort alleen als iets na een paar pogingen niet lukt, of om vragen op juistheid te controleren.
+  - **Wissel niet midden in een lang gesprek** (dan moet het nieuwe model alles opnieuw lezen). Adviseer in plaats daarvan een **nieuw gesprek** met het juiste model, plus een korte startzin.
 - Vraag het me als een keuze echt aan mij is; kies anders zelf een verstandige standaard en zeg welke.
 
 ## Leerproces (ik wil zelf ook leren programmeren)
