@@ -18,9 +18,12 @@ export function VraagKaart(props: Props) {
   return (
     <div className="absolute inset-x-3 bottom-3 max-h-[75%] overflow-y-auto rounded-2xl bg-white p-5 shadow-2xl sm:inset-x-auto sm:bottom-5 sm:right-5 sm:w-[440px]">
       <div className="flex items-start justify-between gap-3">
-        <span className="rounded-md px-2 py-0.5 text-sm font-semibold text-white" style={{ background: props.kleur }}>
-          {props.kop}
-        </span>
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="rounded-md px-2 py-0.5 text-sm font-semibold text-white" style={{ background: props.kleur }}>
+            {props.kop}
+          </span>
+          {props.vraag.niveau && <NiveauLabel niveau={props.vraag.niveau} />}
+        </div>
         <button onClick={props.onSluit} className="rounded-md px-2 text-slate-500 hover:bg-slate-100" aria-label="Sluiten">
           ✕
         </button>
@@ -33,6 +36,23 @@ export function VraagKaart(props: Props) {
         <Casus key={props.vraag.id} {...props} vraag={props.vraag} />
       )}
     </div>
+  );
+}
+
+// Laat zien hoe moeilijk een vraag is: 1 = basis, 2 = toepassen, 3 = analyseren
+const NIVEAUS = {
+  1: { naam: "Basis", stijl: "bg-slate-100 text-slate-700" },
+  2: { naam: "Toepassen", stijl: "bg-sky-100 text-sky-800" },
+  3: { naam: "Analyseren", stijl: "bg-violet-100 text-violet-800" },
+} as const;
+
+function NiveauLabel({ niveau }: { niveau: 1 | 2 | 3 }) {
+  const n = NIVEAUS[niveau];
+  return (
+    <span className={`rounded-md px-2 py-0.5 text-xs font-semibold ${n.stijl}`}>
+      {"●".repeat(niveau)}
+      {"○".repeat(3 - niveau)} {n.naam}
+    </span>
   );
 }
 

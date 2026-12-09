@@ -14,9 +14,15 @@ export function BergWeergave({ vak }: { vak: Vak }) {
   const [gekozen, setGekozen] = useState<Gekozen>(null);
   const { gehaald, markeerGehaald, reset } = useVoortgang(vak.afkorting.toLowerCase());
 
-  // Alle vragen achter elkaar, in de volgorde van het pad (laag 1, laag 2, ...)
+  // Alle vragen achter elkaar, in de volgorde van het pad (laag 1, laag 2, ...).
+  // Binnen een laag: eerst basis (niveau 1), dan toepassen (2), dan analyseren (3).
   const pad = useMemo(
-    () => vak.lagen.flatMap((laag, l) => laag.vragen.map((vraag, n) => ({ vraag, laag: l, nummer: n }))),
+    () =>
+      vak.lagen.flatMap((laag, l) =>
+        [...laag.vragen]
+          .sort((a, b) => (a.niveau ?? 2) - (b.niveau ?? 2))
+          .map((vraag, n) => ({ vraag, laag: l, nummer: n })),
+      ),
     [vak],
   );
   const vragenPerLaag = useMemo(() => vak.lagen.map((l) => l.vragen.length), [vak]);

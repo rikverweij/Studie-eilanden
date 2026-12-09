@@ -63,4 +63,6 @@ De echte vragen komen later, uit mijn eigen materiaal (samenvattingen, ppt's, bo
 - **Inhoud en code gescheiden**: elk vak is één JSON-bestand in `src/data/vakken/` (vorm: zie `types.ts`; voorbeeld `kwa.json`). Nieuw vak = nieuw bestand + in `index.ts` zetten.
 - `kwa.json` is nu een **proefversie** om te testen of alles werkt; de echte tentameninformatie volgt later.
 - Altijd ook **casusvragen met modelantwoord** (mijn tentamens zijn casus-gebaseerd), niet alleen meerkeuze.
+- **Niveau: HBO jaar 3.** Elke vraag krijgt `"niveau"`: 1 = basis (wat is het?), 2 = toepassen (herken het in een situatie), 3 = analyseren (hoe en waarom werkt het, adviseer, wees kritisch). Binnen een laag gaat het pad van makkelijk naar moeilijk. Houd basisvragen om feiten in je hoofd te krijgen, maar **elke laag eindigt met minstens één niveau-3-casus**.
+- **Maatstaf voor niveau 3 = Riks eigen vragen** (`h3-5` aanrijding magazijn, `h6-6` audit Rederij Noordzee): realistische casus, modelantwoord in stappen, theorie benoemen, kritische conclusie, en `valkuilen` (goed/fout-voorbeelden met waarom). De student moet uitleggen **hoe iets in elkaar zit en waarom**, niet alleen wat het is.
 - Een laag telt pas als **beklommen** na meerdere sessies goed, en oudere lagen komen af en toe terug (herhaling), zodat de berg geen kortetermijngeheugen meet.
