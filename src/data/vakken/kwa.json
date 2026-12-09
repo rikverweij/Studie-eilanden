@@ -156,6 +156,44 @@
           "type": "casus",
           "vraag": "Een jachtwerf met 18 medewerkers heeft nooit iets aan Arbo gedaan. Wat moet de eigenaar wettelijk minimaal regelen?",
           "modelantwoord": "Een RI&E met plan van aanpak (risico's zoals werken met antifouling/oplosmiddelen, tillen, werken op hoogte). Een preventiemedewerker; met 18 medewerkers mag de eigenaar dat zelf zijn. Een contract met een arbodienst of bedrijfsarts voor verzuim en arbeidsgezondheid. Voorlichting en instructie aan medewerkers. Controleer of er een Arbocatalogus voor de branche is."
+        },
+        {
+          "id": "h3-5",
+          "type": "casus",
+          "vraag": "Een vrachtwagenchauffeur van een transportbedrijf loopt door het magazijn van Distributiecentrum Botlek om papieren op te halen. Hij wordt aangereden door een medewerker op een elektrische pompwagen en raakt gewond aan zijn enkel. De Arbeidsinspectie vraagt het bedrijf aan te tonen dat het er alles aan heeft gedaan om dit te voorkomen. Beschrijf hoe het bedrijf dat kan aantonen.",
+          "modelantwoord": "Stap 1 – Zorgplicht: ook voor de chauffeur. Hij werkt niet bij het DC, maar artikel 10 Arbowet verplicht de werkgever gevaar voor derden te voorkomen; volgens de Hoge Raad vallen werknemers van een andere werkgever daar ook onder.\n\nStap 2 – Was het risico bekend? Het bedrijf laat zien dat 'voetgangers en intern transport' in de RI&E staat, met een plan van aanpak. Staat het er niet in, dan is dat het eerste gat.\n\nStap 3 – Juiste maatregelen in de juiste volgorde (arbeidshygiënische strategie):\n1. Bron: chauffeurs komen het magazijn niet in; papieren via afhaalbalie of digitaal (bewijs: werkinstructie, foto balie).\n2. Collectief: gescheiden looppaden met markering en hekwerk, spiegels, snelheidsbeperking (bewijs: verkeersplan, foto's, onderhoudslog).\n3. Individueel: alleen opgeleide, bevoegde pompwagenbestuurders; bezoekersinstructie bij de poort (bewijs: certificaten, aftekenlijsten, bezoekersregistratie).\n4. PBM: signaalhesje en veiligheidsschoenen (bewijs: uitgifteregistratie, bordjes).\nEen lager niveau mag pas als een hoger niveau niet mogelijk is.\n\nStap 4 – Werkt het in de praktijk? Drie soorten bewijs naast elkaar:\n• Documenten (RI&E, verkeersplan, werkinstructie): het is geregeld.\n• Registraties (aanwezigheid toolboxen, aftekenlijsten, getekende huisregels): de regels zijn echt met mensen doorgenomen.\n• Interviews en waarneming (kennen bestuurder en chauffeur de regels, liggen de looppaden er, wordt er gehandhaafd?): het systeem werkt.\n\nStap 5 – Na het ongeval: melden bij de Nederlandse Arbeidsinspectie als het letsel ernstig is (bijv. ziekenhuisopname of blijvend letsel), de oorzaak onderzoeken en via PDCA de maatregelen aanpassen.\n\nTheorie: art. 10 Arbowet (zorgplicht derden), RI&E met plan van aanpak, arbeidshygiënische strategie, Swiss Cheese (aanrijding = actieve fout; geen gescheiden routes en geen handhaving = latente fouten).\n\nConclusie: dat de chauffeur door het magazijn liep, wijst erop dat er óf geen regel was, óf dat die niet werd gehandhaafd. Het bedrijf kan dus waarschijnlijk niet volledig aantonen dat het alles heeft gedaan. Dat kritisch benoemen laat analytisch vermogen zien.",
+          "valkuilen": [
+            {
+              "antwoord": "De chauffeur werkt niet bij ons, dus wij zijn niet verantwoordelijk.",
+              "goed": false,
+              "waarom": "Artikel 10 geldt juist voor derden. Een ongeval op jouw terrein, door jouw werk, valt onder jouw zorgplicht."
+            },
+            {
+              "antwoord": "De chauffeur had een hesje aan moeten doen.",
+              "goed": false,
+              "waarom": "Een PBM is het laatste niveau. Je slaat bron- en collectieve maatregelen over en legt de schuld bij het slachtoffer."
+            },
+            {
+              "antwoord": "We hebben een veiligheidsprocedure.",
+              "goed": false,
+              "waarom": "Onvoldoende: een procedure in een la bewijst niet dat mensen hem kennen en volgen. Registraties en praktijkbewijs ontbreken."
+            },
+            {
+              "antwoord": "In de RI&E staat het risico, met looppaden als maatregel, en de chauffeur tekende bij de poort voor de huisregels.",
+              "goed": true,
+              "waarom": "Bekend risico, juiste maatregel en aantoonbaar gecommuniceerd."
+            },
+            {
+              "antwoord": "Uit interviews blijkt dat chauffeurs vaker het magazijn in lopen en niemand ze tegenhoudt.",
+              "goed": true,
+              "waarom": "Goed als analyse: een eerlijke vaststelling van een latente fout (geen handhaving). Je laat zien waar het systeem faalde."
+            },
+            {
+              "antwoord": "We geven de pompwagenbestuurder een waarschuwing en dan is het opgelost.",
+              "goed": false,
+              "waarom": "Je pakt alleen de actieve fout aan. De latente gaten (geen gescheiden routes, geen handhaving) blijven open."
+            }
+          ]
         }
       ]
     },
@@ -295,6 +333,59 @@
           "type": "casus",
           "vraag": "Een sleepdienst wil een contract binnenhalen bij een grote oliemaatschappij, die eist dat leveranciers aantoonbaar veilig en milieubewust werken. Welke normen adviseer je en waarom?",
           "modelantwoord": "ISO 45001 om veilig en gezond werken aan te tonen, en ISO 14001 voor milieuzorg (olie, brandstof, emissies). Eventueel een trede op de Safety Culture Ladder als de opdrachtgever die eist. Combineer ze in één geïntegreerd systeem met ISO 9001 als basis, om dubbel werk te voorkomen."
+        },
+        {
+          "id": "h6-6",
+          "type": "casus",
+          "vraag": "Je werkt als auditor bij een certificatie-instelling en voert een ISO 9001-audit uit bij Rederij Noordzee. Na de audit twijfelt de directie aan je bevindingen: 'Hoe weten wij dat jij eerlijk en juist hebt gekeurd?' Beschrijf hoe je als auditor aantoont dat je audit betrouwbaar is, en waarom het bedrijf je oordeel kan vertrouwen.",
+          "modelantwoord": "Stap 1 – Ben ik onafhankelijk? Ik heb geen belang bij de uitkomst. Ik heb het bedrijf niet geadviseerd of geholpen met het opzetten van het systeem, ik heb er geen familie, aandelen of andere banden mee, en ik word niet betaald per goedgekeurde audit. Anders zou ik mijn eigen werk keuren of belang hebben bij een positief oordeel.\n\nStap 2 – Ben ik deskundig? Ik ben opgeleid en gekwalificeerd als auditor voor deze norm en heb kennis van de sector. Wie de norm of de scheepvaart niet kent, kan niet goed beoordelen wat hij ziet.\n\nStap 3 – Is elke bevinding te herleiden tot bewijs? Een oordeel zonder bewijs is een mening. Daarom drie soorten bewijs naast elkaar:\n• Documenten (kwaliteitshandboek, procedures, werkinstructies): het bedrijf heeft het op papier geregeld.\n• Registraties (aanwezigheidslogs, aftekenlijsten van instructies, onderhoudslogboeken): de procedures zijn echt met werknemers doorgenomen en uitgevoerd.\n• Interviews en waarneming (kennen medewerkers de procedure en werken ze er zo? zelf kijken op de werkvloer of aan boord): het systeem werkt in de praktijk.\nIk leg elke bevinding vast met datum, naam, document en vindplaats, en noteer welke steekproef ik nam. Zo kan iedereen achteraf nagaan waar mijn oordeel op berust.\n\nStap 4 – Wordt mijn werk zelf gecontroleerd? Ja, op twee manieren:\n• Een andere persoon dan ik neemt het certificatiebesluit op basis van mijn rapport. Ik beslis dus niet alleen.\n• Mijn certificatie-instelling is geaccrediteerd door de Raad voor Accreditatie (RvA), die nagaat of keurende instanties onafhankelijk, onpartijdig en deskundig zijn. Voor certificatie van managementsystemen gebeurt dat op basis van ISO/IEC 17021-1.\n\nStap 5 – Is het proces transparant? Vooraf krijgt het bedrijf een auditplan en is er een openingsgesprek. Aan het eind bespreek ik in een slotgesprek alle bevindingen. Het bedrijf mag reageren, fouten in het rapport aanwijzen en bezwaar of een klacht indienen bij de certificatie-instelling.\n\nTheorie: ISO 19011, de richtlijn voor het auditen van managementsystemen, met zeven principes, waaronder integriteit, onafhankelijkheid en een op bewijs gebaseerde aanpak. Gebruik de formulering uit jouw boek.\n\nConclusie: het bedrijf hoeft mij niet op mijn woord te geloven. Elke bevinding is na te gaan via het vastgelegde bewijs, en boven mij staan een aparte beslisser en een externe toezichthouder. Vertrouwen komt dus niet uit mijn persoon, maar uit een systeem dat controleerbaar is.",
+          "valkuilen": [
+            {
+              "antwoord": "Ik ben eerlijk, dus het klopt.",
+              "goed": false,
+              "waarom": "Je eigen woord is geen bewijs. Iemand die oneerlijk is, zegt precies hetzelfde."
+            },
+            {
+              "antwoord": "Ik heb het gecontroleerd. (zonder vastlegging)",
+              "goed": false,
+              "waarom": "Niemand kan het nagaan. Een bevinding zonder bron is een mening."
+            },
+            {
+              "antwoord": "Het onderhoudslogboek van MV Zeester ontbrak over maart–mei (interview technische dienst, 12-03).",
+              "goed": true,
+              "waarom": "Specifiek, herleidbaar en door iedereen na te gaan."
+            },
+            {
+              "antwoord": "Ik heb met werknemers gesproken en de aanwezigheidslogs van de safety briefings bekeken.",
+              "goed": true,
+              "waarom": "Goed als voorbeeld van bewijs, maar alleen dit is niet genoeg: het zegt niets over jouw onafhankelijkheid of het toezicht op jou."
+            },
+            {
+              "antwoord": "De auditor heeft het bedrijf vorig jaar geholpen met het kwaliteitssysteem.",
+              "goed": false,
+              "waarom": "Dan keurt hij zijn eigen werk. Dat is belangenverstrengeling."
+            },
+            {
+              "antwoord": "De auditor neemt een cadeau of etentje aan van het bedrijf.",
+              "goed": false,
+              "waarom": "Dat wekt de schijn van omkoping, ook als zijn oordeel niet verandert."
+            },
+            {
+              "antwoord": "Ik heb alles 100% gecontroleerd.",
+              "goed": false,
+              "waarom": "Onrealistisch in de beschikbare tijd. Een goede audit werkt met een steekproef en legt vast welke."
+            },
+            {
+              "antwoord": "De auditor beslist zelf of het certificaat wordt verleend.",
+              "goed": false,
+              "waarom": "Dan is er geen tweede controle. Auditen en besluiten worden juist gescheiden."
+            },
+            {
+              "antwoord": "De certificatie-instelling is geaccrediteerd door de RvA.",
+              "goed": true,
+              "waarom": "Het sterkste argument: er is externe controle op de controleur."
+            }
+          ]
         }
       ]
     },

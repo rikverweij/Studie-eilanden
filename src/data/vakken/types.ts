@@ -14,7 +14,9 @@ export type CasusVraag = {
   id: string;
   type: "casus";
   vraag: string;
-  modelantwoord: string;
+  modelantwoord: string; // een nieuwe regel maak je met \n
+  // Optioneel: voorbeeldantwoorden met of ze goed of fout zijn, en waarom
+  valkuilen?: { antwoord: string; goed: boolean; waarom: string }[];
 };
 
 export type Vraag = MeerkeuzeVraag | CasusVraag;

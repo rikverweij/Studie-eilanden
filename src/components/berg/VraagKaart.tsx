@@ -129,8 +129,27 @@ function Casus({ vraag, onGoed, onSluit }: Props & { vraag: CasusVraag }) {
         <>
           <div className="mt-4 rounded-xl bg-sky-50 px-4 py-3 text-sm text-sky-950">
             <p className="font-semibold">Modelantwoord</p>
-            <p className="mt-1 leading-relaxed">{vraag.modelantwoord}</p>
+            {/* whitespace-pre-line: een \n in de tekst wordt een nieuwe regel */}
+            <p className="mt-1 whitespace-pre-line leading-relaxed">{vraag.modelantwoord}</p>
           </div>
+          {vraag.valkuilen && (
+            <div className="mt-3">
+              <p className="text-sm font-semibold text-slate-800">Goed of fout?</p>
+              <ul className="mt-2 flex flex-col gap-2">
+                {vraag.valkuilen.map((v, i) => (
+                  <li
+                    key={i}
+                    className={`rounded-lg border-l-4 px-3 py-2 text-sm ${v.goed ? "border-emerald-500 bg-emerald-50" : "border-rose-500 bg-rose-50"}`}
+                  >
+                    <p className="font-medium text-slate-900">
+                      {v.goed ? "✅" : "❌"} &ldquo;{v.antwoord}&rdquo;
+                    </p>
+                    <p className="mt-0.5 text-slate-700">{v.waarom}</p>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
           <p className="mt-4 text-sm font-medium text-slate-800">Hoe ging het? Wees eerlijk tegen jezelf:</p>
           <div className="mt-2 flex flex-wrap gap-2">
             <button onClick={onGoed} className="rounded-xl bg-emerald-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-emerald-500">
