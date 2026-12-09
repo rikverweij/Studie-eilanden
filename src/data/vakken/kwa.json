@@ -58,15 +58,33 @@
           "id": "h1-3",
           "niveau": 2,
           "type": "casus",
-          "vraag": "Een rederij heeft aparte afdelingen voor kwaliteit, veiligheid en milieu, elk met eigen procedures en audits. Noem één voordeel en één risico van samenvoegen tot één SHEQ-afdeling.",
-          "modelantwoord": "Voordeel: minder dubbel werk en tegenstrijdige procedures; één auditcyclus en één plek waar medewerkers terechtkunnen. Risico: specialistische kennis (bijv. milieuwetgeving) kan ondersneeuwen, en één gebied (vaak kwaliteit of veiligheid) kan de aandacht gaan domineren."
+          "casus": "Rederij Waddenlijn (4 veerboten, 300 medewerkers) heeft drie aparte afdelingen: Kwaliteit (klachten, ISO 9001), Veiligheid (incidenten, oefeningen aan boord) en Milieu (brandstof, afval). Elke afdeling heeft eigen procedures en een eigen jaarlijkse audit. Kapiteins klagen dat ze drie keer per jaar een audit aan boord krijgen, en dat het formulier voor een incident anders is dan dat voor een klacht. De directie overweegt één SHEQ-afdeling.",
+          "vraag": "Noem twee voordelen en twee risico's van samenvoegen tot één SHEQ-afdeling. Koppel minstens één punt aan een feit uit de casus.",
+          "modelantwoord": "Voordelen:\n• Eén auditcyclus: kapiteins krijgen één gecombineerde audit aan boord in plaats van drie.\n• Eén meldsysteem en gezamenlijke procedures: geen verschillende formulieren voor incidenten en klachten, minder dubbel werk en minder tegenstrijdige regels.\n\nRisico's:\n• Specialistische kennis (bijv. milieuwetgeving rond brandstof en afval) kan ondersneeuwen.\n• Eén gebied kan de aandacht gaan domineren, vaak kwaliteit (klanten) of veiligheid (incidenten), waardoor de andere gebieden achterblijven.",
+          "checklist": [
+            "Voordeel: één auditcyclus in plaats van drie audits aan boord",
+            "Voordeel: één meldsysteem of gezamenlijke procedures, minder dubbel werk",
+            "Risico: specialistische kennis (bijv. milieu) kan ondersneeuwen",
+            "Risico: één gebied gaat de aandacht domineren",
+            "Minstens één punt gekoppeld aan een feit uit de casus"
+          ],
+          "nodig": 4
         },
         {
           "id": "h1-4",
           "niveau": 3,
           "type": "casus",
-          "vraag": "Containerterminal Westhaven heeft drie losse certificaten: ISO 9001, ISO 14001 en ISO 45001, elk met een eigen manager, eigen handboek en eigen auditteam. De directie wil één SHEQ-systeem en zegt: 'We plakken de drie handboeken gewoon aan elkaar.' Leg uit waarom integratie technisch goed mogelijk is, waarom 'aan elkaar plakken' niet werkt, en waar de echte spanning zit.",
-          "modelantwoord": "Stap 1 – Waarom kan het? De ISO-managementsysteemnormen hebben dezelfde basisopbouw (de Harmonized Structure, voorheen High Level Structure / Annex SL): context, leiderschap, planning met risico's, ondersteuning, uitvoering, evaluatie en verbetering. Dezelfde hoofdstukken betekenen: één beleid, één risicoaanpak, één interne audit en één directiebeoordeling zijn mogelijk.\n\nStap 2 – Waarom werkt plakken niet? Dan houd je drie procedures voor hetzelfde proces (bijv. drie manieren van incidenten melden), drie auditrondes en drie sets doelen. Medewerkers krijgen tegenstrijdige instructies en zien het systeem als papierwerk. Integreren betekent het proces centraal zetten: per proces (bijv. laden en lossen) één beschrijving waarin kwaliteit, veiligheid en milieu samen geregeld zijn.\n\nStap 3 – Waar zit de echte spanning? Niet in de documenten, maar in de doelen en de cultuur. Kwaliteit en productie willen snelheid (schip op tijd weg), veiligheid wil soms juist stoppen (wind boven de kraanlimiet). In één systeem moet de directie expliciet kiezen hoe die afweging gaat, anders wint altijd de productie en wordt veiligheid een latente fout.\n\nStap 4 – Risico van integratie: specialistische kennis (bijv. milieuwetgeving) kan ondersneeuwen en één gebied kan gaan domineren. Oplossing: één systeem, maar specialisten blijven eigenaar van hun inhoud.\n\nConclusie: integratie is meer dan documenten samenvoegen; het vraagt een procesgerichte opbouw én een bewuste keuze van de directie over hoe conflicterende doelen worden afgewogen.",
+          "casus": "Containerterminal Westhaven heeft drie losse certificaten: ISO 9001, ISO 14001 en ISO 45001, elk met een eigen manager, eigen handboek en eigen auditteam. Vorige maand legde de veiligheidskundige het laden stil bij windkracht 7; het schip vertrok twee uur te laat en de commercieel manager was woedend. De directie wil nu één SHEQ-systeem en zegt: 'We plakken de drie handboeken gewoon aan elkaar.'",
+          "vraag": "Beantwoord drie deelvragen. (a) Waarom kunnen deze drie normen technisch goed samen? (b) Waarom werkt 'aan elkaar plakken' niet? Noem twee gevolgen. (c) Welk conflict tussen doelen moet de directie oplossen? Gebruik het voorbeeld uit de casus.",
+          "modelantwoord": "(a) De ISO-managementsysteemnormen hebben dezelfde basisopbouw (Harmonized Structure, voorheen High Level Structure / Annex SL): context, leiderschap, planning met risico's, ondersteuning, uitvoering, evaluatie en verbetering. Daardoor kunnen beleid, risicoaanpak, interne audit en directiebeoordeling gezamenlijk.\n\n(b) Plakken is stapelen, niet integreren. Gevolgen: er blijven drie procedures voor hetzelfde proces en drie auditrondes bestaan, en medewerkers krijgen tegenstrijdige instructies en zien het systeem als papierwerk. Integreren betekent per proces (bijv. laden en lossen) één beschrijving waarin kwaliteit, veiligheid en milieu samen geregeld zijn.\n\n(c) Het conflict tussen productie (schip op tijd weg) en veiligheid (stoppen bij windkracht 7). In één systeem moet de directie vastleggen hoe die afweging gaat, bijv. een harde windgrens die altijd voorgaat. Anders wint de druk van productie en wordt veiligheid een latente fout.",
+          "checklist": [
+            "(a) De normen hebben dezelfde hoofdstukstructuur (Harmonized Structure / HLS / Annex SL)",
+            "(a) Daardoor kunnen beleid, risicoaanpak, interne audit of directiebeoordeling gezamenlijk",
+            "(b) Plakken laat dubbele procedures en audits bestaan",
+            "(b) Medewerkers krijgen tegenstrijdige instructies of zien het als papierwerk",
+            "(c) Conflict productie tegenover veiligheid (windkracht 7), en de directie moet de afweging vastleggen"
+          ],
+          "nodig": 4,
           "valkuilen": [
             {
               "antwoord": "Integratie is verplicht volgens de ISO-normen.",
@@ -158,15 +176,51 @@
           "id": "h2-5",
           "niveau": 3,
           "type": "casus",
-          "vraag": "Op een containerterminal zwaait een container bijna tegen een medewerker aan. Analyseer dit bijna-ongeval met het Swiss Cheese-model: noem per laag een mogelijk 'gat'.",
-          "modelantwoord": "1) Organisatie: bezuinigd op training, planning gaat voor veiligheid (latent). 2) Toezicht: ploegleider controleert niet of de hijsprocedure wordt gevolgd (latent). 3) Voorwaarden: vermoeidheid na dubbele dienst, slecht zicht door regen (latent). 4) Onveilig handelen: medewerker loopt onder de last door, machinist hijst zonder vrij signaal (actief). Conclusie: niet alleen de medewerker aanspreken, maar ook de latente lagen verbeteren."
+          "casus": "Terminal Oosthaven, nachtdienst, het regent. Kraanmachinist Jan draait zijn tweede dienst achter elkaar, omdat de planning een collega tekortkwam. De ploegleider zit in de kantine aan de administratie. Medewerker Sara loopt onder een hangende container door om een sjorstang te pakken, en Jan hijst zonder vrij-signaal van de seinman. De container zwaait op een meter langs haar. Vorige maand is de toolbox over veilig hijsen geschrapt wegens drukte.",
+          "vraag": "Het Swiss Cheese-model heeft vier lagen: organisatie, toezicht, randvoorwaarden en onveilig handelen. Wijs per laag één gat uit de casus aan en zeg of het een actieve of latente fout is. Sluit af met één zin: wat leert het bedrijf hiervan?",
+          "modelantwoord": "• Organisatie: de toolbox over veilig hijsen is geschrapt wegens drukte; productie gaat voor veiligheid (latent).\n• Toezicht: de ploegleider zit in de kantine en ziet niet of de hijsprocedure wordt gevolgd (latent).\n• Randvoorwaarden: Jan is vermoeid na een dubbele dienst, en het is nacht en regenachtig met slecht zicht (latent).\n• Onveilig handelen: Sara loopt onder de hangende last en Jan hijst zonder vrij-signaal (actief).\n\nConclusie: als het bedrijf alleen Sara of Jan aanspreekt, blijven de latente gaten open en gebeurt het opnieuw. De echte verbeteringen zitten in planning, toezicht en training.",
+          "checklist": [
+            "Organisatie: toolbox geschrapt wegens drukte (latent)",
+            "Toezicht: ploegleider niet op de kade (latent)",
+            "Randvoorwaarden: vermoeidheid door dubbele dienst, nacht of regen (latent)",
+            "Onveilig handelen: Sara onder de last of Jan hijst zonder signaal (actief)",
+            "Conclusie: alleen de uitvoerders aanspreken lost het niet op"
+          ],
+          "nodig": 4,
+          "valkuilen": [
+            {
+              "antwoord": "Sara had niet onder de last moeten lopen, dus het is haar schuld.",
+              "goed": false,
+              "waarom": "Dat is alleen de actieve fout. Het model laat juist zien dat er meerdere lagen faalden."
+            },
+            {
+              "antwoord": "De ploegleider zat binnen: een latente fout in het toezicht.",
+              "goed": true,
+              "waarom": "Goed gekoppeld: de fout zat al in de organisatie vóórdat het incident gebeurde."
+            },
+            {
+              "antwoord": "Het regende, dus het was overmacht.",
+              "goed": false,
+              "waarom": "Slecht weer is een randvoorwaarde die je kunt beheersen (stoppen, extra verlichting), geen overmacht."
+            }
+          ]
         },
         {
           "id": "h2-6",
           "niveau": 3,
           "type": "casus",
-          "vraag": "Na een ernstig incident met een hijslast schrijft het management van een terminal drie nieuwe procedures en laat iedereen tekenen dat hij ze gelezen heeft. Een half jaar later blijken medewerkers de procedures nauwelijks te volgen. Leg met de Safety Culture Ladder uit waarom deze aanpak niet werkt, en wat het bedrijf wél moet doen om van trede 3 (calculatief) naar trede 4 (proactief) te komen.",
-          "modelantwoord": "Stap 1 – Diagnose: meer procedures en handtekeningen zijn typisch calculatief gedrag. Veiligheid wordt geregeld via systemen en papier, vanuit externe druk (incident, auditor). Het gedrag van medewerkers verandert niet, omdat zij de regels zien als iets van 'boven'.\n\nStap 2 – Waarom werkt het niet? Een handtekening bewijst dat iemand het papier heeft gezien, niet dat hij het begrijpt of ermee eens is. Als de werkdruk hoog blijft en niemand doorvraagt, wint de snelste werkwijze. Het latente gat (planning, toezicht, cultuur) blijft open.\n\nStap 3 – Wat kenmerkt proactief (trede 4)? Medewerkers en leidinggevenden zoeken zelf risico's op vóórdat er iets gebeurt; veiligheid is een eigen waarde in plaats van een opgelegde regel. Bijna-ongevallen worden gemeld omdat men ervan wil leren.\n\nStap 4 – Wat moet het bedrijf doen?\n• Leiderschap: leidinggevenden lopen de werkvloer op, stellen vragen en stoppen zelf onveilig werk (voorbeeldgedrag).\n• Betrekken: medewerkers denken mee over de werkwijze (bijv. samen een Bow Tie of taakrisicoanalyse maken), zodat regels van hen worden.\n• Melden zonder schuld: een laagdrempelig meldsysteem, en elke melding krijgt terugkoppeling.\n• Leren in plaats van straffen: incidenten onderzoeken op latente oorzaken (Swiss Cheese), niet alleen de uitvoerder aanspreken.\n\nConclusie: cultuur verander je niet met documenten maar met gedrag, betrokkenheid en vertrouwen. Procedures zijn nodig, maar pas effectief als mensen ze begrijpen en zelf willen volgen.",
+          "casus": "Na een incident met een hijslast schreef het management van Terminal Noordkade drie nieuwe procedures; alle 120 medewerkers tekenden voor 'gelezen'. Een half jaar later is het aantal meldingen van bijna-ongevallen gedaald van 14 naar 3 per kwartaal. Bij een rondgang lopen 6 van de 10 medewerkers onder hangende lasten. Leidinggevenden komen zelden op de kade. De safety manager zegt: 'We hebben alles op papier, dus we zijn goed bezig.'",
+          "vraag": "(a) Op welke trede van de Safety Culture Ladder staat Noordkade? Onderbouw met twee feiten. (b) Leg uit waarom het dalende aantal meldingen géén goed nieuws is. (c) Noem drie concrete maatregelen om naar trede 4 (proactief) te komen.",
+          "modelantwoord": "(a) Trede 3, calculatief. Veiligheid wordt geregeld met systemen en papier (procedures, handtekeningen, 'alles op papier'), maar het gedrag op de kade verandert niet: 6 van de 10 lopen onder hangende lasten.\n\n(b) Minder meldingen betekent hier waarschijnlijk minder melden, niet minder gevaar: de rondgang laat zien dat het onveilige gedrag er nog is. Medewerkers melden niet meer, bijvoorbeeld omdat ze geen terugkoppeling krijgen of bang zijn voor gevolgen.\n\n(c) Maatregelen:\n• Leiderschap: leidinggevenden lopen dagelijks op de kade, stellen vragen en stoppen zelf onveilig werk (voorbeeldgedrag).\n• Betrekken: medewerkers maken samen met hun leidinggevende een taakrisicoanalyse of Bow Tie van hun eigen werk, zodat regels van hen worden.\n• Melden zonder schuld: laagdrempelig melden en op elke melding terugkoppelen wat ermee gebeurt.\n\nConclusie: cultuur verander je niet met papier maar met gedrag, betrokkenheid en vertrouwen.",
+          "checklist": [
+            "(a) Trede 3: calculatief",
+            "(a) Twee feiten: alles op papier of handtekeningen, terwijl het gedrag niet verandert",
+            "(b) Minder meldingen betekent minder melden, niet minder gevaar (zie de rondgang)",
+            "(c) Leiderschap op de werkvloer of voorbeeldgedrag",
+            "(c) Medewerkers betrekken bij de risicoanalyse van hun eigen werk",
+            "(c) Melden zonder schuld, met terugkoppeling"
+          ],
+          "nodig": 5,
           "valkuilen": [
             {
               "antwoord": "Strengere straffen bij overtreding zorgen dat iedereen de procedure volgt.",
@@ -189,6 +243,37 @@
               "waarom": "Je pakt de latente fouten aan (Swiss Cheese) en laat zien dat het bedrijf wil leren."
             }
           ]
+        },
+        {
+          "id": "h2-7",
+          "niveau": 2,
+          "type": "koppel",
+          "vraag": "Bij een tankopslag opent een operator de verkeerde afsluiter. Koppel elk feit aan de juiste laag van het Swiss Cheese-model.",
+          "groepen": [
+            "Organisatie",
+            "Toezicht",
+            "Randvoorwaarden",
+            "Onveilig handelen"
+          ],
+          "items": [
+            {
+              "tekst": "De onderhoudsplanning wordt al maanden uitgesteld om kosten te besparen",
+              "groep": 0
+            },
+            {
+              "tekst": "De shiftleider controleert nooit of de checklist wordt gebruikt",
+              "groep": 1
+            },
+            {
+              "tekst": "De labels op de afsluiters zijn vervaagd en onleesbaar",
+              "groep": 2
+            },
+            {
+              "tekst": "De operator opent de verkeerde afsluiter",
+              "groep": 3
+            }
+          ],
+          "uitleg": "Alleen het openen van de verkeerde afsluiter is een actieve fout. De andere drie zijn latente fouten: ze zaten al lang in de organisatie, voordat er iets misging."
         }
       ]
     },
@@ -244,15 +329,32 @@
           "id": "h3-4",
           "niveau": 2,
           "type": "casus",
-          "vraag": "Een jachtwerf met 18 medewerkers heeft nooit iets aan Arbo gedaan. Wat moet de eigenaar wettelijk minimaal regelen?",
-          "modelantwoord": "Een RI&E met plan van aanpak (risico's zoals werken met antifouling/oplosmiddelen, tillen, werken op hoogte). Een preventiemedewerker; met 18 medewerkers mag de eigenaar dat zelf zijn. Een contract met een arbodienst of bedrijfsarts voor verzuim en arbeidsgezondheid. Voorlichting en instructie aan medewerkers. Controleer of er een Arbocatalogus voor de branche is."
+          "casus": "Jachtwerf De Kaag heeft 18 medewerkers. Ze schuren rompen en brengen antifouling aan (oplosmiddelen), werken op boten die op bokken staan (werken op hoogte) en takelen masten. Eigenaar Pieter heeft nooit iets aan Arbo gedaan. Vorig jaar waren twee medewerkers maandenlang ziek met rugklachten.",
+          "vraag": "Noem vier dingen die Pieter wettelijk minimaal moet regelen. Geef bij de RI&E twee risico's uit deze casus.",
+          "modelantwoord": "1. Een RI&E met plan van aanpak. Risico's uit de casus: werken met oplosmiddelen en antifouling, werken op hoogte op boten op bokken, en tillen of takelen (rugklachten).\n2. Een preventiemedewerker. Met 18 medewerkers (25 of minder) mag Pieter die rol zelf vervullen.\n3. Een contract met een arbodienst of bedrijfsarts, onder meer voor verzuimbegeleiding: relevant door de langdurig zieke medewerkers.\n4. Voorlichting en instructie aan medewerkers over de risico's en hoe ze veilig werken.\nControleer daarnaast of er een Arbocatalogus voor de branche is.",
+          "checklist": [
+            "RI&E met plan van aanpak",
+            "Twee risico's uit de casus (oplosmiddelen, werken op hoogte, tillen of takelen)",
+            "Preventiemedewerker (Pieter mag dat zelf zijn bij 25 of minder medewerkers)",
+            "Contract met een arbodienst of bedrijfsarts",
+            "Voorlichting en instructie aan medewerkers"
+          ],
+          "nodig": 4
         },
         {
           "id": "h3-5",
           "niveau": 3,
           "type": "casus",
-          "vraag": "Een vrachtwagenchauffeur van een transportbedrijf loopt door het magazijn van Distributiecentrum Botlek om papieren op te halen. Hij wordt aangereden door een medewerker op een elektrische pompwagen en raakt gewond aan zijn enkel. De Arbeidsinspectie vraagt het bedrijf aan te tonen dat het er alles aan heeft gedaan om dit te voorkomen. Beschrijf hoe het bedrijf dat kan aantonen.",
+          "vraag": "Een vrachtwagenchauffeur van een transportbedrijf loopt door het magazijn van Distributiecentrum Botlek om papieren op te halen. Hij wordt aangereden door een medewerker op een elektrische pompwagen en raakt gewond aan zijn enkel. De Arbeidsinspectie vraagt het bedrijf aan te tonen dat het er alles aan heeft gedaan om dit te voorkomen. Beschrijf in stappen hoe het bedrijf dat kan aantonen. Behandel: de zorgplicht, de RI&E, de arbeidshygiënische strategie (met een maatregel per niveau) en bewijs dat het in de praktijk werkt. Sluit af met een kritische conclusie.",
           "modelantwoord": "Stap 1 – Zorgplicht: ook voor de chauffeur. Hij werkt niet bij het DC, maar artikel 10 Arbowet verplicht de werkgever gevaar voor derden te voorkomen; volgens de Hoge Raad vallen werknemers van een andere werkgever daar ook onder.\n\nStap 2 – Was het risico bekend? Het bedrijf laat zien dat 'voetgangers en intern transport' in de RI&E staat, met een plan van aanpak. Staat het er niet in, dan is dat het eerste gat.\n\nStap 3 – Juiste maatregelen in de juiste volgorde (arbeidshygiënische strategie):\n1. Bron: chauffeurs komen het magazijn niet in; papieren via afhaalbalie of digitaal (bewijs: werkinstructie, foto balie).\n2. Collectief: gescheiden looppaden met markering en hekwerk, spiegels, snelheidsbeperking (bewijs: verkeersplan, foto's, onderhoudslog).\n3. Individueel: alleen opgeleide, bevoegde pompwagenbestuurders; bezoekersinstructie bij de poort (bewijs: certificaten, aftekenlijsten, bezoekersregistratie).\n4. PBM: signaalhesje en veiligheidsschoenen (bewijs: uitgifteregistratie, bordjes).\nEen lager niveau mag pas als een hoger niveau niet mogelijk is.\n\nStap 4 – Werkt het in de praktijk? Drie soorten bewijs naast elkaar:\n• Documenten (RI&E, verkeersplan, werkinstructie): het is geregeld.\n• Registraties (aanwezigheid toolboxen, aftekenlijsten, getekende huisregels): de regels zijn echt met mensen doorgenomen.\n• Interviews en waarneming (kennen bestuurder en chauffeur de regels, liggen de looppaden er, wordt er gehandhaafd?): het systeem werkt.\n\nStap 5 – Na het ongeval: melden bij de Nederlandse Arbeidsinspectie als het letsel ernstig is (bijv. ziekenhuisopname of blijvend letsel), de oorzaak onderzoeken en via PDCA de maatregelen aanpassen.\n\nTheorie: art. 10 Arbowet (zorgplicht derden), RI&E met plan van aanpak, arbeidshygiënische strategie, Swiss Cheese (aanrijding = actieve fout; geen gescheiden routes en geen handhaving = latente fouten).\n\nConclusie: dat de chauffeur door het magazijn liep, wijst erop dat er óf geen regel was, óf dat die niet werd gehandhaafd. Het bedrijf kan dus waarschijnlijk niet volledig aantonen dat het alles heeft gedaan. Dat kritisch benoemen laat analytisch vermogen zien.",
+          "checklist": [
+            "Zorgplicht geldt ook voor de chauffeur (art. 10 Arbowet, derden)",
+            "Het risico intern transport / voetgangers staat in de RI&E met plan van aanpak",
+            "Arbeidshygiënische strategie in de goede volgorde, met maatregelen (bron vóór PBM)",
+            "Drie soorten bewijs: documenten, registraties en interviews of waarneming",
+            "Kritische conclusie: dat de chauffeur in het magazijn liep, wijst op een ontbrekende regel of handhaving"
+          ],
+          "nodig": 4,
           "valkuilen": [
             {
               "antwoord": "De chauffeur werkt niet bij ons, dus wij zijn niet verantwoordelijk.",
@@ -285,6 +387,19 @@
               "waarom": "Je pakt alleen de actieve fout aan. De latente gaten (geen gescheiden routes, geen handhaving) blijven open."
             }
           ]
+        },
+        {
+          "id": "h3-6",
+          "niveau": 1,
+          "type": "volgorde",
+          "vraag": "Zet de arbeidshygiënische strategie in de goede volgorde: bovenaan wat je als eerste moet proberen.",
+          "stappen": [
+            "Bronmaatregelen: het gevaar wegnemen of vervangen",
+            "Collectieve maatregelen: het gevaar afschermen voor iedereen",
+            "Individuele maatregelen: de blootstelling per persoon beperken",
+            "Persoonlijke beschermingsmiddelen (PBM)"
+          ],
+          "uitleg": "Eerst de bron aanpakken, dan collectief, dan individueel, en pas als laatste PBM. Een lager niveau mag alleen als een hoger niveau redelijkerwijs niet kan."
         }
       ]
     },
@@ -312,15 +427,33 @@
           "id": "h4-2",
           "niveau": 2,
           "type": "casus",
-          "vraag": "Een tankterminal wil omwonenden en de gemeente laten zien dat ze haar uitstoot serieus aanpakt. Adviseer: ISO 14001 of EMAS? Onderbouw.",
-          "modelantwoord": "EMAS, omdat de terminal juist naar buiten wil aantonen wat ze doet: EMAS verplicht een openbare, gevalideerde milieuverklaring. ISO 14001 regelt het systeem intern, maar geeft omwonenden geen inzicht in de prestaties. Kanttekening: EMAS kost meer werk; als het doel alleen klanteisen is, volstaat ISO 14001."
+          "casus": "Tankterminal Pernis Oost slaat chemicaliën op naast een woonwijk. Omwonenden klagen over stank en de gemeenteraad wil openheid over de uitstoot. De terminal heeft nog geen milieuzorgsysteem. Grote klanten vragen alleen om 'een gecertificeerd milieuzorgsysteem'.",
+          "vraag": "Adviseer: ISO 14001 of EMAS? Leg het verschil uit, kies, geef twee argumenten uit de casus en noem één nadeel van je keuze.",
+          "modelantwoord": "Verschil: beide zijn milieuzorgsystemen, maar EMAS vereist daarnaast een openbare milieuverklaring die door een externe milieuverificateur wordt gevalideerd. ISO 14001 verplicht geen publieke rapportage.\n\nKeuze: EMAS.\n• Omwonenden en de gemeenteraad willen openheid: EMAS dwingt de terminal haar prestaties openbaar te maken.\n• De klanten zijn ook tevreden: EMAS bevat de eisen van ISO 14001, dus het systeem voldoet ook aan hun vraag.\n\nNadeel: EMAS kost meer werk en geld (de milieuverklaring opstellen en laten valideren). Als het doel alleen klanteisen was, zou ISO 14001 volstaan.",
+          "checklist": [
+            "Verschil: EMAS vereist een openbare, extern gevalideerde milieuverklaring; ISO 14001 niet",
+            "Keuze EMAS (of: EMAS bovenop ISO 14001)",
+            "Argument: omwonenden en gemeenteraad willen openheid",
+            "Argument: EMAS bevat de ISO 14001-eisen, dus de klanten zijn ook tevreden",
+            "Nadeel: meer werk of kosten"
+          ],
+          "nodig": 4
         },
         {
           "id": "h4-3",
           "niveau": 3,
           "type": "casus",
-          "vraag": "Bunkerbedrijf Delta Fuel is ISO 14001-gecertificeerd. Toch loopt er bij het bunkeren van een zeeschip olie in de haven. De directeur zegt tegen de pers: 'Wij zijn ISO 14001-gecertificeerd, dus wij hebben alles goed geregeld.' Leg uit waarom dat argument niet klopt, en analyseer wat het milieuzorgsysteem had moeten regelen om dit te voorkomen of te beperken.",
-          "modelantwoord": "Stap 1 – Waarom klopt het argument niet? ISO 14001 eist een systeem om milieurisico's te beheersen en continu te verbeteren, geen garantie dat er nooit iets misgaat. Een certificaat zegt dat het systeem op het moment van de audit aan de norm voldeed, niet dat elke handeling in de praktijk goed gaat.\n\nStap 2 – Wat had het systeem moeten regelen?\n• Milieuaspecten: bunkeren is een significant milieuaspect (risico op olielekkage) en hoort in het aspectenregister.\n• Wettelijke verplichtingen: welke eisen gelden (vergunning, havenregels voor bunkeren) en worden die nageleefd?\n• Operationele beheersing: een werkinstructie voor bunkeren, bijv. checklist vóór start, continu toezicht, drip trays, communicatie met het schip.\n• Voorbereiding op noodsituaties: absorptiemateriaal en olieschermen klaar, en het noodplan regelmatig oefenen.\n\nStap 3 – Waar zat waarschijnlijk het gat? Als dit allemaal op papier stond, is het de vraag of het ook werd uitgevoerd en geoefend (Swiss Cheese: latente fout in toezicht of training). Stond het er niet in, dan was het systeem zelf onvolledig.\n\nStap 4 – Wat nu (PDCA)? Oorzaak onderzoeken, corrigerende maatregelen nemen, het aspectenregister en de werkinstructie aanpassen en de effectiviteit controleren bij de volgende interne audit.\n\nConclusie: een certificaat is bewijs van een systeem, geen bewijs van resultaat. De directeur had beter kunnen laten zien hoe het systeem nu leert van het incident.",
+          "casus": "Bunkerbedrijf Delta Fuel is ISO 14001-gecertificeerd. Bij het bunkeren van een zeeschip schiet de bunkerslang los en loopt er olie in de haven. De medewerker die toezicht moest houden, stond aan de andere kant van het schip te telefoneren. Het absorptiemateriaal lag in een afgesloten container en de sleutel was zoek. Het noodplan is in drie jaar niet geoefend. In het aspectenregister staat bunkeren wél als significant milieuaspect. De directeur zegt tegen de pers: 'Wij zijn gecertificeerd, dus wij hadden alles goed geregeld.'",
+          "vraag": "(a) Leg uit waarom 'wij zijn gecertificeerd' geen goed argument is. (b) Wijs drie gaten aan tussen wat het systeem op papier regelt en wat er in de praktijk gebeurde. (c) Wat moet Delta Fuel nu doen volgens PDCA?",
+          "modelantwoord": "(a) Een certificaat bewijst dat het systeem op het moment van de audit aan ISO 14001 voldeed, niet dat elke handeling in de praktijk goed gaat. De norm vraagt beheersing en verbetering, geen garantie op nul incidenten.\n\n(b) Papier tegenover praktijk:\n• Operationele beheersing: er hoort toezicht te zijn tijdens het bunkeren, maar de toezichthouder stond te telefoneren.\n• Voorbereiding op noodsituaties: absorptiemateriaal hoort direct bereikbaar te zijn, maar lag achter slot zonder sleutel.\n• Het noodplan bestaat, maar is in drie jaar niet geoefend.\nHet risico was dus bekend (aspectenregister), maar de beheersing werkte niet in de praktijk.\n\n(c) PDCA: de oorzaak onderzoeken (Plan), corrigerende maatregelen nemen zoals een bunkerchecklist met toezicht dat niet weg mag, materiaal open opslaan en het noodplan oefenen (Do), controleren of het werkt bij de volgende oefening en interne audit (Check), en vastleggen in de werkinstructie (Act).",
+          "checklist": [
+            "(a) Een certificaat bewijst een systeem op het moment van de audit, geen garantie op resultaat",
+            "(b) Toezicht tijdens het bunkeren werd niet uitgevoerd",
+            "(b) Absorptiemateriaal was niet bereikbaar",
+            "(b) Het noodplan is niet geoefend",
+            "(c) Oorzaak onderzoeken, maatregelen nemen, controleren of het werkt en vastleggen"
+          ],
+          "nodig": 4,
           "valkuilen": [
             {
               "antwoord": "Met ISO 14001 kan er geen milieu-incident meer gebeuren.",
@@ -343,6 +476,25 @@
               "waarom": "Kritische analyse: je onderscheidt papier van praktijk."
             }
           ]
+        },
+        {
+          "id": "h4-4",
+          "niveau": 2,
+          "type": "meerdere",
+          "vraag": "Welke uitspraken over EMAS kloppen? Kies alle juiste antwoorden.",
+          "opties": [
+            "EMAS vereist een openbare milieuverklaring",
+            "De milieuverklaring wordt gevalideerd door een externe milieuverificateur",
+            "EMAS is een Europese regeling",
+            "Met EMAS hoef je je niet meer aan de milieuwetgeving te houden",
+            "EMAS gaat vooral over arbeidsveiligheid"
+          ],
+          "goed": [
+            0,
+            1,
+            2
+          ],
+          "uitleg": "EMAS is Europees en draait om openheid: een openbare, extern gevalideerde milieuverklaring. Het ontslaat je nooit van de wet, en het gaat over milieu, niet over arbeidsveiligheid."
         }
       ]
     },
@@ -412,15 +564,33 @@
           "id": "h5-5",
           "niveau": 2,
           "type": "casus",
-          "vraag": "Een veerdienst vertrekt structureel te laat. Werk een verbetervoorstel uit volgens PDCA.",
-          "modelantwoord": "Plan: oorzaken analyseren (bijv. met een visgraatdiagram: laden van auto's, personeelsbezetting, kaartcontrole), doel stellen (90% op tijd binnen 3 maanden). Do: maatregel testen op één route, bijv. online inchecken en vaste laadvolgorde. Check: vertrektijden meten en vergelijken met het doel. Act: werkt het, dan vastleggen in de procedure en uitrollen naar alle routes; zo niet, terug naar Plan."
+          "casus": "Veerdienst Wadhaven: 62% van de afvaarten vertrekt op tijd (doel van de directie: 90%). Metingen laten zien: gemiddeld 6 minuten vertraging door het laden van auto's, 3 minuten door de kaartcontrole bij de slagboom, en op zaterdag extra vertraging omdat er te weinig dekpersoneel is.",
+          "vraag": "Werk een verbetervoorstel uit volgens PDCA. Noem per stap concreet wat je doet, en gebruik de getallen uit de casus.",
+          "modelantwoord": "Plan: de oorzaken uit de metingen aanpakken: laden (6 min), kaartcontrole (3 min) en bezetting op zaterdag. Doel: binnen drie maanden van 62% naar 90% op tijd.\nDo: maatregelen eerst klein testen, bijv. op één route: online inchecken zodat de slagboom sneller gaat, een vaste laadvolgorde, en extra dekpersoneel op zaterdag.\nCheck: de vertrektijden van de testroute meten en vergelijken met het doel van 90%.\nAct: werkt het, dan vastleggen in de werkinstructies en uitrollen naar alle routes. Werkt het niet, dan terug naar Plan en opnieuw de oorzaken analyseren.",
+          "checklist": [
+            "Plan: oorzaken uit de casus benoemd (laden, kaartcontrole, bezetting zaterdag)",
+            "Plan: een meetbaar doel (bijv. 90% op tijd binnen een termijn)",
+            "Do: maatregelen eerst kleinschalig testen",
+            "Check: vertrektijden meten en vergelijken met het doel",
+            "Act: bij succes vastleggen en uitrollen, anders terug naar Plan"
+          ],
+          "nodig": 4
         },
         {
           "id": "h5-6",
           "niveau": 3,
           "type": "casus",
-          "vraag": "Een veerdienst heeft de afgelopen twee jaar vijf verbeterprojecten gedaan om klachten over vertraging te verminderen. Elk project begon enthousiast, maar het aantal klachten is gelijk gebleven. Analyseer met de PDCA-cirkel en met IKZ (beleid, systeem, borging) waarom de verbeteringen niet beklijven, en adviseer wat er structureel moet veranderen.",
-          "modelantwoord": "Stap 1 – PDCA-analyse: waarschijnlijk wordt alleen Plan en Do gedaan. Er wordt een maatregel bedacht en ingevoerd, maar niet gemeten of hij werkt (Check) en de werkwijze wordt niet vastgelegd of bijgestuurd (Act). Zonder Check weet niemand welk project iets opleverde; zonder Act zakt iedereen terug in de oude werkwijze.\n\nStap 2 – IKZ-analyse:\n• Beleid: is 'op tijd vertrekken' een duidelijk, meetbaar doel van de directie? Zonder doel weet niemand wanneer het goed genoeg is.\n• Systeem: zijn er vaste meetpunten (vertrektijden, klachtenregistratie) en is iemand eigenaar van het proces?\n• Borging: worden verbeteringen vastgelegd in procedures en werkinstructies, en wordt er later gecontroleerd of ze nog worden gevolgd? Hier zit vaak het grootste gat.\n\nStap 3 – Waarom 'losse projecten' niet werken: projecten stoppen als het team ophoudt. Juran zou zeggen dat kwaliteit een structurele managementtaak is (Big Q), niet iets van één afdeling of één project. Kaizen vraagt continu kleine verbeteringen door iedereen, niet af en toe een groot project.\n\nStap 4 – Advies:\n• Eén meetbaar doel (bijv. 90% op tijd), maandelijks gemeten en besproken.\n• Een proceseigenaar die verantwoordelijk is voor het hele vertrekproces.\n• Na elke verbetering: meten, vastleggen in de werkinstructie, en na drie maanden controleren (interne audit).\n• Oorzaken eerst analyseren (bijv. visgraatdiagram) in plaats van meteen oplossingen bedenken.\n\nConclusie: het probleem zit niet in de ideeën maar in het ontbreken van Check, Act en borging. Pas als verbeteren een vast onderdeel van het systeem is, beklijft het.",
+          "casus": "Veerdienst Wadhaven deed in twee jaar vijf verbeterprojecten tegen vertraging, zoals een nieuwe laadvolgorde en een extra loket. Elk project begon met een enthousiaste kick-off, maar bij geen enkel project is achteraf gemeten wat het opleverde. De nieuwe laadvolgorde werkte drie maanden en verdween toen de projectleider vertrok. Niemand is eigenaar van het vertrekproces. Het doel van de directie is 'zo veel mogelijk op tijd'. Het aantal klachten is gelijk gebleven.",
+          "vraag": "(a) Welke stappen van PDCA ontbreken? Onderbouw met feiten. (b) Analyseer met beleid, systeem en borging (IKZ) wat er mist. (c) Geef drie concrete adviezen.",
+          "modelantwoord": "(a) Check ontbreekt: bij geen enkel project is achteraf gemeten. Act ontbreekt: de laadvolgorde is niet vastgelegd en verdween met de projectleider. Er wordt alleen Plan en Do gedaan.\n\n(b) IKZ:\n• Beleid: 'zo veel mogelijk op tijd' is geen meetbaar doel; niemand weet wanneer het goed genoeg is.\n• Systeem: er is geen proceseigenaar en geen vaste meting van vertrektijden.\n• Borging: verbeteringen worden niet vastgelegd in procedures of werkinstructies en niet later gecontroleerd.\n\n(c) Adviezen:\n• Een meetbaar doel, bijv. 90% op tijd, maandelijks gemeten en besproken.\n• Een proceseigenaar die verantwoordelijk is voor het hele vertrekproces.\n• Elke verbetering vastleggen in de werkinstructie en na drie maanden controleren met een interne audit.\n\nConclusie: het probleem zit niet in de ideeën, maar in het ontbreken van Check, Act en borging.",
+          "checklist": [
+            "(a) Check ontbreekt: er is achteraf niet gemeten",
+            "(a) Act ontbreekt: de laadvolgorde is niet vastgelegd en verdween",
+            "(b) Beleid: 'zo veel mogelijk op tijd' is niet meetbaar",
+            "(b) Systeem of borging: geen proceseigenaar, niets vastgelegd of gecontroleerd",
+            "(c) Drie concrete adviezen (bijv. meetbaar doel, proceseigenaar, vastleggen en auditen)"
+          ],
+          "nodig": 4,
           "valkuilen": [
             {
               "antwoord": "Er moet een zesde project komen met een betere oplossing.",
@@ -512,15 +682,32 @@
           "id": "h6-5",
           "niveau": 2,
           "type": "casus",
-          "vraag": "Een sleepdienst wil een contract binnenhalen bij een grote oliemaatschappij, die eist dat leveranciers aantoonbaar veilig en milieubewust werken. Welke normen adviseer je en waarom?",
-          "modelantwoord": "ISO 45001 om veilig en gezond werken aan te tonen, en ISO 14001 voor milieuzorg (olie, brandstof, emissies). Eventueel een trede op de Safety Culture Ladder als de opdrachtgever die eist. Combineer ze in één geïntegreerd systeem met ISO 9001 als basis, om dubbel werk te voorkomen."
+          "casus": "Sleepdienst Havenkracht (40 medewerkers, 6 sleepboten) heeft al jaren ISO 9001. Een oliemaatschappij wil Havenkracht een groot contract geven, maar eist van leveranciers: aantoonbaar veilig werken, aantoonbare milieuzorg (brandstof en olie aan boord) en minimaal trede 3 op de Safety Culture Ladder.",
+          "vraag": "Koppel elke eis van de oliemaatschappij aan een norm of certificaat, en leg uit hoe Havenkracht voorkomt dat er drie losse systemen ontstaan.",
+          "modelantwoord": "• Aantoonbaar veilig werken: ISO 45001 (gezond en veilig werken).\n• Aantoonbare milieuzorg: ISO 14001.\n• Trede 3 op de Safety Culture Ladder: een SCL-certificering, waarbij een auditor het veiligheidsgedrag en de cultuur beoordeelt.\n\nGeen losse systemen: bouw ISO 45001 en 14001 in het bestaande ISO 9001-systeem in. De normen hebben dezelfde structuur, dus beleid, risicoanalyse, interne audit en directiebeoordeling kunnen gezamenlijk.",
+          "checklist": [
+            "Veilig werken: ISO 45001",
+            "Milieuzorg: ISO 14001",
+            "Cultuureis: certificering op de Safety Culture Ladder (trede 3)",
+            "Integreren in het bestaande ISO 9001-systeem (zelfde structuur)"
+          ],
+          "nodig": 3
         },
         {
           "id": "h6-6",
           "niveau": 3,
           "type": "casus",
-          "vraag": "Je werkt als auditor bij een certificatie-instelling en voert een ISO 9001-audit uit bij Rederij Noordzee. Na de audit twijfelt de directie aan je bevindingen: 'Hoe weten wij dat jij eerlijk en juist hebt gekeurd?' Beschrijf hoe je als auditor aantoont dat je audit betrouwbaar is, en waarom het bedrijf je oordeel kan vertrouwen.",
+          "casus": "Je werkt als auditor bij een certificatie-instelling en voert een ISO 9001-audit uit bij Rederij Noordzee. Je bevindingen: het onderhoudslogboek van MV Zeester ontbreekt over maart tot en met mei, en twee stuurlieden kennen de procedure voor klachtenafhandeling niet. De directie twijfelt aan je bevindingen: 'Hoe weten wij dat jij eerlijk en juist hebt gekeurd?'",
+          "vraag": "Beschrijf hoe je als auditor aantoont dat je audit betrouwbaar is. Behandel: je onafhankelijkheid, je deskundigheid, hoe je bevindingen herleidbaar zijn, en wie er toezicht op jou houdt. Sluit af met een conclusie.",
           "modelantwoord": "Stap 1 – Ben ik onafhankelijk? Ik heb geen belang bij de uitkomst. Ik heb het bedrijf niet geadviseerd of geholpen met het opzetten van het systeem, ik heb er geen familie, aandelen of andere banden mee, en ik word niet betaald per goedgekeurde audit. Anders zou ik mijn eigen werk keuren of belang hebben bij een positief oordeel.\n\nStap 2 – Ben ik deskundig? Ik ben opgeleid en gekwalificeerd als auditor voor deze norm en heb kennis van de sector. Wie de norm of de scheepvaart niet kent, kan niet goed beoordelen wat hij ziet.\n\nStap 3 – Is elke bevinding te herleiden tot bewijs? Een oordeel zonder bewijs is een mening. Daarom drie soorten bewijs naast elkaar:\n• Documenten (kwaliteitshandboek, procedures, werkinstructies): het bedrijf heeft het op papier geregeld.\n• Registraties (aanwezigheidslogs, aftekenlijsten van instructies, onderhoudslogboeken): de procedures zijn echt met werknemers doorgenomen en uitgevoerd.\n• Interviews en waarneming (kennen medewerkers de procedure en werken ze er zo? zelf kijken op de werkvloer of aan boord): het systeem werkt in de praktijk.\nIk leg elke bevinding vast met datum, naam, document en vindplaats, en noteer welke steekproef ik nam. Zo kan iedereen achteraf nagaan waar mijn oordeel op berust.\n\nStap 4 – Wordt mijn werk zelf gecontroleerd? Ja, op twee manieren:\n• Een andere persoon dan ik neemt het certificatiebesluit op basis van mijn rapport. Ik beslis dus niet alleen.\n• Mijn certificatie-instelling is geaccrediteerd door de Raad voor Accreditatie (RvA), die nagaat of keurende instanties onafhankelijk, onpartijdig en deskundig zijn. Voor certificatie van managementsystemen gebeurt dat op basis van ISO/IEC 17021-1.\n\nStap 5 – Is het proces transparant? Vooraf krijgt het bedrijf een auditplan en is er een openingsgesprek. Aan het eind bespreek ik in een slotgesprek alle bevindingen. Het bedrijf mag reageren, fouten in het rapport aanwijzen en bezwaar of een klacht indienen bij de certificatie-instelling.\n\nTheorie: ISO 19011, de richtlijn voor het auditen van managementsystemen, met zeven principes, waaronder integriteit, onafhankelijkheid en een op bewijs gebaseerde aanpak. Gebruik de formulering uit jouw boek.\n\nConclusie: het bedrijf hoeft mij niet op mijn woord te geloven. Elke bevinding is na te gaan via het vastgelegde bewijs, en boven mij staan een aparte beslisser en een externe toezichthouder. Vertrouwen komt dus niet uit mijn persoon, maar uit een systeem dat controleerbaar is.",
+          "checklist": [
+            "Onafhankelijk: geen advies gegeven, geen banden en geen belang bij de uitkomst",
+            "Deskundig: gekwalificeerd voor de norm en kennis van de sector",
+            "Herleidbaar: elke bevinding vastgelegd met bron (documenten, registraties, interviews)",
+            "Toezicht: een aparte beslisser voor het certificaat en accreditatie door de RvA",
+            "Conclusie: vertrouwen komt uit een controleerbaar systeem, niet uit de persoon"
+          ],
+          "nodig": 4,
           "valkuilen": [
             {
               "antwoord": "Ik ben eerlijk, dus het klopt.",
@@ -568,6 +755,42 @@
               "waarom": "Het sterkste argument: er is externe controle op de controleur."
             }
           ]
+        },
+        {
+          "id": "h6-7",
+          "niveau": 1,
+          "type": "koppel",
+          "vraag": "Koppel elke norm aan het onderwerp waar hij over gaat.",
+          "groepen": [
+            "Kwaliteit",
+            "Milieu",
+            "Gezond en veilig werken",
+            "Informatiebeveiliging",
+            "MVO (richtlijn, niet certificeerbaar)"
+          ],
+          "items": [
+            {
+              "tekst": "ISO 9001",
+              "groep": 0
+            },
+            {
+              "tekst": "ISO 14001",
+              "groep": 1
+            },
+            {
+              "tekst": "ISO 45001",
+              "groep": 2
+            },
+            {
+              "tekst": "ISO 27001",
+              "groep": 3
+            },
+            {
+              "tekst": "ISO 26000",
+              "groep": 4
+            }
+          ],
+          "uitleg": "Ezelsbruggetje: 9001 = kwaliteit, 14001 = milieu, 45001 = arbo, 27001 = informatie. ISO 26000 geeft richting voor MVO, maar je kunt je er niet voor laten certificeren."
         }
       ]
     },
@@ -623,15 +846,32 @@
           "id": "h7-4",
           "niveau": 2,
           "type": "casus",
-          "vraag": "Een terminal gebruikt nog papieren vrachtbrieven, waardoor vrachtwagens lang wachten. Kies tussen BPI en BPR en onderbouw.",
-          "modelantwoord": "BPR is te verdedigen: het probleem zit in de opzet van het proces (papier), niet in de uitvoering. Een digitaal aanmeldsysteem met tijdsloten herontwerpt het proces vanaf de basis. Kies je BPI, dan verbeter je bijvoorbeeld de balie (extra loket, vaste volgorde), maar het knelpunt blijft. Benoem het risico van BPR: investering, weerstand bij personeel en vervoerders, en tijdelijke verstoring."
+          "casus": "Terminal Maasmond: vrachtwagens wachten gemiddeld 90 minuten bij de poort. Elke chauffeur levert een papieren vrachtbrief in, die een baliemedewerker overtypt in het systeem: gemiddeld 4 minuten per brief, en bij 5% van de brieven gaat er iets mis met overtypen. Er zijn twee loketten.",
+          "vraag": "Kies tussen BPI en BPR. Leg het verschil uit, maak een keuze, onderbouw met twee feiten uit de casus en noem één risico van je keuze.",
+          "modelantwoord": "Verschil: BPI verbetert een bestaand proces stapsgewijs (laag risico, kleinere winst). BPR ontwerpt het proces radicaal opnieuw (grote winst, groot risico).\n\nKeuze: BPR. Het knelpunt zit in de opzet van het proces zelf: papier dat wordt overgetypt (4 minuten per brief, 5% fouten). Een extra loket (BPI) maakt de rij korter, maar het overtypen en de fouten blijven. Met een digitale vrachtbrief die de vervoerder vooraf aanlevert, verdwijnt het overtypen helemaal.\n\nRisico: een grote investering, weerstand bij medewerkers en vervoerders, en tijdelijke verstoring tijdens de invoering.\n(Ook BPI kan goed zijn, als je onderbouwt dat het sneller en goedkoper is en erkent dat het knelpunt deels blijft.)",
+          "checklist": [
+            "Verschil: BPI stapsgewijs verbeteren, BPR radicaal herontwerpen",
+            "Een keuze met onderbouwing waar het knelpunt zit",
+            "Twee feiten uit de casus (90 minuten, 4 minuten overtypen, 5% fouten)",
+            "Een risico van de gekozen aanpak"
+          ],
+          "nodig": 3
         },
         {
           "id": "h7-5",
           "niveau": 3,
           "type": "casus",
-          "vraag": "Een terminal vervangt in één weekend de papieren vrachtbrieven door een volledig digitaal poortsysteem met tijdsloten (BPR). De eerste maand worden de wachttijden langer in plaats van korter: chauffeurs komen buiten hun tijdslot, medewerkers vallen terug op papier en de werkinstructies kloppen niet meer. Analyseer waarom deze BPR mislukte en hoe de terminal het had moeten aanpakken.",
-          "modelantwoord": "Stap 1 – Waarom mislukte het? BPR is een radicale verandering met grote winst maar ook groot risico. Hier is het risico niet beheerst:\n• Geen goede analyse vooraf: er was waarschijnlijk geen flowchart van het huidige proces (as-is) en het nieuwe proces (to-be), dus knelpunten zoals te laat komen zijn niet voorzien.\n• Alles in één keer (big bang) in plaats van eerst testen.\n• Betrokkenen niet meegenomen: chauffeurs en vervoerders kenden het tijdslotsysteem niet, poortmedewerkers waren niet getraind.\n• De documenthiërarchie is niet bijgewerkt: procedure en werkinstructies beschrijven nog het oude proces.\n\nStap 2 – Hoe had het gemoeten?\n• Plan: as-is en to-be in een flowchart uitwerken, met KPI's (bijv. gemiddelde wachttijd, percentage chauffeurs binnen tijdslot).\n• Do: eerst een pilot met een paar vervoerders, met een terugvaloptie.\n• Check: KPI's meten en vergelijken met de oude situatie.\n• Act: bijstellen en daarna gefaseerd uitrollen; procedures en werkinstructies aanpassen vóór de uitrol.\n• Veranderkant: medewerkers en vervoerders vroeg betrekken, trainen en uitleggen waarom het nodig is.\n\nStap 3 – Was BPR de verkeerde keuze? Niet per se: het probleem (papier) zat in de opzet van het proces, dus herontwerp was terecht. Het ging mis in de invoering, niet in de keuze.\n\nConclusie: een goed procesontwerp faalt als het als technisch project wordt ingevoerd zonder pilot, metingen en aandacht voor de mensen die ermee moeten werken.",
+          "casus": "Terminal Maasmond vervangt in één weekend de papieren vrachtbrieven door een digitaal poortsysteem met tijdsloten (BPR). De eerste maand stijgt de wachttijd van 90 naar 120 minuten. 40% van de chauffeurs komt buiten zijn tijdslot. Vervoerders hoorden pas een week van tevoren van het nieuwe systeem, en de poortmedewerkers kregen een uur uitleg. Medewerkers vallen terug op papier, omdat de werkinstructies nog het oude proces beschrijven.",
+          "vraag": "(a) Noem drie oorzaken van het mislukken, elk met een feit uit de casus. (b) Beschrijf hoe de invoering had gemoeten volgens PDCA. (c) Was BPR de verkeerde keuze? Onderbouw.",
+          "modelantwoord": "(a) Oorzaken:\n• Big bang: alles in één weekend, zonder pilot of terugvaloptie.\n• Betrokkenen niet meegenomen: vervoerders hoorden het een week vooraf (40% buiten tijdslot) en medewerkers kregen maar een uur uitleg.\n• Documenthiërarchie niet bijgewerkt: de werkinstructies beschreven het oude proces, dus medewerkers vielen terug op papier.\n\n(b) PDCA:\n• Plan: het huidige en nieuwe proces uitwerken in een flowchart, KPI's kiezen (wachttijd, % binnen tijdslot) en vervoerders en medewerkers vroeg betrekken.\n• Do: een pilot met een paar vervoerders, met een terugvaloptie.\n• Check: de KPI's meten en vergelijken met de oude situatie.\n• Act: bijstellen, werkinstructies aanpassen en daarna gefaseerd uitrollen.\n\n(c) Nee: het probleem zat in de opzet van het proces (papier), dus herontwerp was terecht. Het ging mis in de invoering, niet in de keuze.",
+          "checklist": [
+            "(a) Big bang: alles in één weekend, geen pilot",
+            "(a) Vervoerders of medewerkers te laat of te weinig betrokken",
+            "(a) Werkinstructies niet aangepast",
+            "(b) Pilot met KPI's, meten, bijstellen en gefaseerd uitrollen",
+            "(c) BPR kon terecht zijn; het ging mis in de invoering"
+          ],
+          "nodig": 4,
           "valkuilen": [
             {
               "antwoord": "BPR werkt nooit, ze hadden BPI moeten kiezen.",
@@ -654,6 +894,44 @@
               "waarom": "Je koppelt het aan de documenthiërarchie: het nieuwe proces moet ook op papier kloppen."
             }
           ]
+        },
+        {
+          "id": "h7-6",
+          "niveau": 2,
+          "type": "koppel",
+          "vraag": "Koppel elk proces van een containerterminal aan het juiste soort proces.",
+          "groepen": [
+            "Primair (waarde voor de klant)",
+            "Secundair (ondersteunend)",
+            "Tertiair (besturend)"
+          ],
+          "items": [
+            {
+              "tekst": "Laden en lossen van schepen",
+              "groep": 0
+            },
+            {
+              "tekst": "Opslaan van containers op de stack",
+              "groep": 0
+            },
+            {
+              "tekst": "Onderhoud van de kranen",
+              "groep": 1
+            },
+            {
+              "tekst": "Salarisadministratie",
+              "groep": 1
+            },
+            {
+              "tekst": "Opstellen van het jaarplan en de begroting",
+              "groep": 2
+            },
+            {
+              "tekst": "Directiebeoordeling van het managementsysteem",
+              "groep": 2
+            }
+          ],
+          "uitleg": "Primair levert direct waarde voor de klant (de container verplaatsen of bewaren). Secundair maakt dat mogelijk (onderhoud, HR). Tertiair stuurt de organisatie (plannen, beoordelen)."
         }
       ]
     }
@@ -665,26 +943,53 @@
       {
         "id": "top-1",
         "type": "casus",
-        "vraag": "Op welke trede van de Safety Culture Ladder staat Maasmond? Onderbouw met twee feiten uit de casus.",
-        "modelantwoord": "Tussen trede 2 (reactief) en 3 (calculatief). Reactief: bijna-ongevallen worden pas gemeld na druk van de klant. Calculatief: er is een rapportagesysteem, maar het wordt ingevuld 'omdat het moet', dus vanuit externe druk en niet vanuit overtuiging."
+        "vraag": "Op welke trede van de Safety Culture Ladder staat Maasmond? Noem de trede en onderbouw met twee feiten uit de casus.",
+        "modelantwoord": "Tussen trede 2 (reactief) en 3 (calculatief). Reactief: bijna-ongevallen worden pas gemeld na druk van de klant. Calculatief: er is een rapportagesysteem, maar het wordt ingevuld 'omdat het moet', dus vanuit externe druk en niet vanuit overtuiging.",
+        "checklist": [
+          "Trede 2 (reactief) tot 3 (calculatief)",
+          "Feit: bijna-ongevallen werden pas gemeld nadat een klant ernaar vroeg (reactief)",
+          "Feit: rapporten worden ingevuld 'omdat het moet' (calculatief)"
+        ],
+        "nodig": 2
       },
       {
         "id": "top-2",
         "type": "casus",
-        "vraag": "Beschrijf de IKZ van Maasmond aan de hand van beleid, systeem en borging. Wat ontbreekt?",
-        "modelantwoord": "Beleid: kwaliteit is geregeld (9001), maar veiligheid en milieu hebben geen eigen beleid. Systeem: er is een kwaliteitssysteem en een incidentrapport, maar geen veiligheids- of milieusysteem. Borging: meldingen worden niet gebruikt om te leren; er zit geen verbetercyclus achter. Wat ontbreekt: geïntegreerd SHEQ-beleid en een werkende PDCA op veiligheid."
+        "vraag": "Beschrijf de IKZ van Maasmond aan de hand van beleid, systeem en borging. Noem per onderdeel wat er is en wat ontbreekt.",
+        "modelantwoord": "Beleid: kwaliteit is geregeld (9001), maar veiligheid en milieu hebben geen eigen beleid. Systeem: er is een kwaliteitssysteem en een incidentrapport, maar geen veiligheids- of milieusysteem. Borging: meldingen worden niet gebruikt om te leren; er zit geen verbetercyclus achter. Wat ontbreekt: geïntegreerd SHEQ-beleid en een werkende PDCA op veiligheid.",
+        "checklist": [
+          "Beleid: kwaliteit is geregeld (ISO 9001), maar veiligheid en milieu hebben geen beleid",
+          "Systeem: er is een kwaliteitssysteem en een incidentrapport, maar geen veiligheids- of milieusysteem",
+          "Borging: meldingen worden niet gebruikt om te leren, er is geen verbetercyclus",
+          "Conclusie: geïntegreerd SHEQ-beleid en PDCA op veiligheid ontbreken"
+        ],
+        "nodig": 3
       },
       {
         "id": "top-3",
         "type": "casus",
-        "vraag": "Doe twee verbetervoorstellen volgens PDCA: één voor veiligheid en één voor het poortproces.",
-        "modelantwoord": "Veiligheid: Plan: Bow Tie maken voor hangende lasten, doel 100% melding van bijna-ongevallen. Do: laagdrempelig meldsysteem en wekelijkse toolbox. Check: aantal meldingen en opvolging meten. Act: vastleggen in procedure, ISO 45001 als kader. Poort: Plan: wachttijd terug naar 20 minuten. Do: digitale vrachtbrief en tijdsloten testen met enkele vervoerders (BPR). Check: wachttijd meten. Act: uitrollen naar alle vervoerders en vastleggen in werkinstructies."
+        "vraag": "Doe twee verbetervoorstellen volgens PDCA: één voor veiligheid (hangende lasten) en één voor de poort (90 minuten wachten). Noem per voorstel alle vier de stappen.",
+        "modelantwoord": "Veiligheid: Plan: Bow Tie maken voor hangende lasten, doel 100% melding van bijna-ongevallen. Do: laagdrempelig meldsysteem en wekelijkse toolbox. Check: aantal meldingen en opvolging meten. Act: vastleggen in procedure, ISO 45001 als kader. Poort: Plan: wachttijd terug naar 20 minuten. Do: digitale vrachtbrief en tijdsloten testen met enkele vervoerders (BPR). Check: wachttijd meten. Act: uitrollen naar alle vervoerders en vastleggen in werkinstructies.",
+        "checklist": [
+          "Veiligheid, Plan: analyse (bijv. Bow Tie) en een meetbaar doel",
+          "Veiligheid, Do, Check en Act concreet ingevuld",
+          "Poort, Plan: een meetbaar doel (bijv. 20 minuten wachttijd)",
+          "Poort, Do (digitale vrachtbrief of tijdsloten, met pilot), Check en Act"
+        ],
+        "nodig": 3
       },
       {
         "id": "top-4",
         "type": "casus",
-        "vraag": "Adviseer Maasmond hoe ze ISO 45001 en 14001 invoert zonder drie losse systemen te krijgen.",
-        "modelantwoord": "Bouw voort op het bestaande ISO 9001-systeem en integreer 45001 en 14001 daarin, omdat de normen dezelfde opbouw hebben (beleid, risico's, PDCA, interne audit, directiebeoordeling). Eén SHEQ-handboek, één auditcyclus, gezamenlijke procedures waar mogelijk. Verbind het met de RI&E die er wettelijk al moet zijn. Let op cultuur: zonder hogere SCL-trede blijft het een papieren systeem."
+        "vraag": "Adviseer hoe Maasmond ISO 45001 en ISO 14001 invoert zonder drie losse systemen. Noem minstens drie onderdelen die je samenvoegt, en één voorwaarde die niet op papier te regelen is.",
+        "modelantwoord": "Bouw voort op het bestaande ISO 9001-systeem en integreer 45001 en 14001 daarin, omdat de normen dezelfde opbouw hebben (beleid, risico's, PDCA, interne audit, directiebeoordeling). Eén SHEQ-handboek, één auditcyclus, gezamenlijke procedures waar mogelijk. Verbind het met de RI&E die er wettelijk al moet zijn. Let op cultuur: zonder hogere SCL-trede blijft het een papieren systeem.",
+        "checklist": [
+          "Voortbouwen op het bestaande ISO 9001-systeem (zelfde structuur)",
+          "Minstens drie samen te voegen onderdelen (beleid, risicoanalyse, interne audit, directiebeoordeling, handboek)",
+          "Koppeling met de wettelijk verplichte RI&E",
+          "Voorwaarde: de cultuur (SCL-trede) moet omhoog, anders blijft het een papieren systeem"
+        ],
+        "nodig": 3
       }
     ]
   }

@@ -65,4 +65,10 @@ De echte vragen komen later, uit mijn eigen materiaal (samenvattingen, ppt's, bo
 - Altijd ook **casusvragen met modelantwoord** (mijn tentamens zijn casus-gebaseerd), niet alleen meerkeuze.
 - **Niveau: HBO jaar 3.** Elke vraag krijgt `"niveau"`: 1 = basis (wat is het?), 2 = toepassen (herken het in een situatie), 3 = analyseren (hoe en waarom werkt het, adviseer, wees kritisch). Binnen een laag gaat het pad van makkelijk naar moeilijk. Houd basisvragen om feiten in je hoofd te krijgen, maar **elke laag eindigt met minstens één niveau-3-casus**.
 - **Maatstaf voor niveau 3 = Riks eigen vragen** (`h3-5` aanrijding magazijn, `h6-6` audit Rederij Noordzee): realistische casus, modelantwoord in stappen, theorie benoemen, kritische conclusie, en `valkuilen` (goed/fout-voorbeelden met waarom). De student moet uitleggen **hoe iets in elkaar zit en waarom**, niet alleen wat het is.
+- **Vragen moeten leuk blijven**: veel meerkeuze en speelse vormen (`koppel`, `volgorde`, `meerdere` goed), met hier en daar een open casus. Zet de vormen in een laag door elkaar.
+- **Open vragen nooit te open** (anders kun je alles antwoorden). Elke open vraag heeft:
+  1. een `casus` met **concrete feiten** (namen, getallen, wat er gebeurde) waar de student iets mee moet doen;
+  2. een **duidelijke opdracht**: hoeveel punten, welke theorie, eventueel deelvragen (a), (b), (c);
+  3. een `checklist` van 3–6 controleerbare punten + `nodig` (hoeveel je minstens moet hebben). De student vinkt eerlijk aan wat hij had.
+- **Zelfcontrole vóór opslaan**: zou ik zelf precies weten wat ik moet antwoorden? Staan alle feiten die nodig zijn in de casus? Past elk checklistpunt bij de opdracht? Zo niet: herschrijven.
 - Een laag telt pas als **beklommen** na meerdere sessies goed, en oudere lagen komen af en toe terug (herhaling), zodat de berg geen kortetermijngeheugen meet.

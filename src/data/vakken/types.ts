@@ -16,17 +16,57 @@ export type MeerkeuzeVraag = {
   uitleg: string;
 };
 
+// Open vraag. Regels voor een goede open vraag:
+// - "casus": een situatie met concrete feiten (namen, getallen, wat er gebeurde)
+// - "vraag": een duidelijke opdracht (hoeveel punten, welke theorie, welke deelvragen)
+// - "checklist": wat er in een goed antwoord moet staan; de student vinkt aan wat hij had
+// - "nodig": hoeveel punten van de checklist je minstens moet hebben om verder te klimmen
 export type CasusVraag = {
   id: string;
   niveau?: Niveau;
   type: "casus";
+  casus?: string;
   vraag: string;
   modelantwoord: string; // een nieuwe regel maak je met \n
+  checklist: string[];
+  nodig: number;
   // Optioneel: voorbeeldantwoorden met of ze goed of fout zijn, en waarom
   valkuilen?: { antwoord: string; goed: boolean; waarom: string }[];
 };
 
-export type Vraag = MeerkeuzeVraag | CasusVraag;
+// Koppelen: zet elk item bij de juiste groep
+export type KoppelVraag = {
+  id: string;
+  niveau?: Niveau;
+  type: "koppel";
+  vraag: string;
+  groepen: string[];
+  items: { tekst: string; groep: number }[]; // groep = nummer in "groepen" (0 = de eerste)
+  uitleg: string;
+};
+
+// Volgorde: zet de stappen in de goede volgorde ("stappen" staat al goed; de site husselt ze)
+export type VolgordeVraag = {
+  id: string;
+  niveau?: Niveau;
+  type: "volgorde";
+  vraag: string;
+  stappen: string[];
+  uitleg: string;
+};
+
+// Meerdere goed: kies álle juiste antwoorden
+export type MeerdereVraag = {
+  id: string;
+  niveau?: Niveau;
+  type: "meerdere";
+  vraag: string;
+  opties: string[];
+  goed: number[]; // nummers van de goede opties (0 = de eerste)
+  uitleg: string;
+};
+
+export type Vraag = MeerkeuzeVraag | CasusVraag | KoppelVraag | VolgordeVraag | MeerdereVraag;
 
 export type Laag = {
   nr: number;

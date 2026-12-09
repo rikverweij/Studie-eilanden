@@ -1,43 +1,54 @@
 "use client";
-// De kaart met één vraag. Werkt voor twee soorten vragen:
+// De kaart met één vraag. Per soort vraag een eigen stukje:
 // - meerkeuze ("mc"): kies een antwoord, je ziet meteen of het goed is + uitleg
-// - casus: schrijf je eigen antwoord, vergelijk met het modelantwoord en beoordeel jezelf
+// - casus: schrijf je antwoord, bekijk het modelantwoord en vink de checklist af
+// - koppel, volgorde, meerdere: zie VraagVormen.tsx
 
 import { useState } from "react";
 import type { CasusVraag, MeerkeuzeVraag, Vraag } from "@/data/vakken/types";
+import { Koppelen, MeerdereGoed, Volgorde } from "./VraagVormen";
 
-type Props = {
+export type VraagProps = {
   vraag: Vraag;
-  kop: string; // bijv. "H2 · vakje 3"
+  kop: string; // bijv. "H2 · Veiligheid"
   kleur: string;
   onGoed: () => void; // vraag goed: pion mag verder
   onSluit: () => void;
 };
 
-export function VraagKaart(props: Props) {
+export function VraagKaart(props: VraagProps) {
+  const v = props.vraag;
   return (
-    <div className="absolute inset-x-3 bottom-3 max-h-[75%] overflow-y-auto rounded-2xl bg-white p-5 shadow-2xl sm:inset-x-auto sm:bottom-5 sm:right-5 sm:w-[440px]">
+    <div className="absolute inset-x-3 bottom-3 max-h-[78%] overflow-y-auto rounded-2xl bg-white p-5 shadow-2xl sm:inset-x-auto sm:bottom-5 sm:right-5 sm:w-[460px]">
       <div className="flex items-start justify-between gap-3">
         <div className="flex flex-wrap items-center gap-2">
           <span className="rounded-md px-2 py-0.5 text-sm font-semibold text-white" style={{ background: props.kleur }}>
             {props.kop}
           </span>
-          {props.vraag.niveau && <NiveauLabel niveau={props.vraag.niveau} />}
+          {v.niveau && <NiveauLabel niveau={v.niveau} />}
         </div>
         <button onClick={props.onSluit} className="rounded-md px-2 text-slate-500 hover:bg-slate-100" aria-label="Sluiten">
           ✕
         </button>
       </div>
-      <h2 className="mt-3 text-lg font-semibold leading-snug text-slate-900">{props.vraag.vraag}</h2>
-      {/* "key" zorgt dat de kaart helemaal opnieuw begint bij een nieuwe vraag */}
-      {props.vraag.type === "mc" ? (
-        <Meerkeuze key={props.vraag.id} {...props} vraag={props.vraag} />
-      ) : (
-        <Casus key={props.vraag.id} {...props} vraag={props.vraag} />
+
+      {/* Bij een casus eerst de situatie, daarna de opdracht */}
+      {v.type === "casus" && v.casus && (
+        <p className="mt-3 rounded-xl bg-slate-50 px-4 py-3 text-sm leading-relaxed text-slate-700">{v.casus}</p>
       )}
+      <h2 className="mt-3 text-lg font-semibold leading-snug text-slate-900">{v.vraag}</h2>
+
+      {/* "key" zorgt dat de kaart helemaal opnieuw begint bij een nieuwe vraag */}
+      {v.type === "mc" && <Meerkeuze key={v.id} {...props} vraag={v} />}
+      {v.type === "casus" && <Casus key={v.id} {...props} vraag={v} />}
+      {v.type === "koppel" && <Koppelen key={v.id} {...props} vraag={v} />}
+      {v.type === "volgorde" && <Volgorde key={v.id} {...props} vraag={v} />}
+      {v.type === "meerdere" && <MeerdereGoed key={v.id} {...props} vraag={v} />}
     </div>
   );
 }
+
+// ---------- Gedeelde onderdelen ----------
 
 // Laat zien hoe moeilijk een vraag is: 1 = basis, 2 = toepassen, 3 = analyseren
 const NIVEAUS = {
@@ -56,7 +67,54 @@ function NiveauLabel({ niveau }: { niveau: 1 | 2 | 3 }) {
   );
 }
 
-function Meerkeuze({ vraag, onGoed, onSluit }: Props & { vraag: MeerkeuzeVraag }) {
+export const knopDonker = "rounded-xl bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white hover:bg-slate-700";
+export const knopLicht = "rounded-xl border border-slate-300 px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50";
+
+// Groen of rood blok met de uitleg, plus de knoppen eronder
+export function Uitslag({
+  goed,
+  kop,
+  uitleg,
+  onGoed,
+  onOpnieuw,
+  onSluit,
+}: {
+  goed: boolean;
+  kop?: string;
+  uitleg: string;
+  onGoed: () => void;
+  onOpnieuw: () => void;
+  onSluit: () => void;
+}) {
+  return (
+    <>
+      <div className={`mt-4 rounded-xl px-4 py-3 text-sm ${goed ? "bg-emerald-50 text-emerald-900" : "bg-rose-50 text-rose-900"}`}>
+        <p className="font-semibold">{kop ?? (goed ? "Goed! Je pion klimt een vakje." : "Helaas, dat is niet goed.")}</p>
+        <p className="mt-1 whitespace-pre-line leading-relaxed">{uitleg}</p>
+      </div>
+      <div className="mt-4 flex flex-wrap gap-2">
+        {goed ? (
+          <button onClick={onGoed} className={knopDonker}>
+            Verder klimmen
+          </button>
+        ) : (
+          <>
+            <button onClick={onOpnieuw} className={knopDonker}>
+              Opnieuw proberen
+            </button>
+            <button onClick={onSluit} className={knopLicht}>
+              Later
+            </button>
+          </>
+        )}
+      </div>
+    </>
+  );
+}
+
+// ---------- Meerkeuze ----------
+
+function Meerkeuze({ vraag, onGoed, onSluit }: VraagProps & { vraag: MeerkeuzeVraag }) {
   const [gekozen, setGekozen] = useState<number | null>(null);
   const klaar = gekozen !== null;
   const goed = gekozen === vraag.antwoord;
@@ -82,40 +140,22 @@ function Meerkeuze({ vraag, onGoed, onSluit }: Props & { vraag: MeerkeuzeVraag }
           );
         })}
       </div>
-
-      {klaar && (
-        <div className={`mt-4 rounded-xl px-4 py-3 text-sm ${goed ? "bg-emerald-50 text-emerald-900" : "bg-rose-50 text-rose-900"}`}>
-          <p className="font-semibold">{goed ? "Goed! Je pion klimt een vakje." : "Helaas, dat is niet goed."}</p>
-          <p className="mt-1 leading-relaxed">{vraag.uitleg}</p>
-        </div>
-      )}
-
-      {klaar && (
-        <div className="mt-4 flex gap-2">
-          {goed ? (
-            <button onClick={onGoed} className="rounded-xl bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white hover:bg-slate-700">
-              Verder klimmen
-            </button>
-          ) : (
-            <>
-              <button onClick={() => setGekozen(null)} className="rounded-xl bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white hover:bg-slate-700">
-                Opnieuw proberen
-              </button>
-              <button onClick={onSluit} className="rounded-xl border border-slate-300 px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50">
-                Later
-              </button>
-            </>
-          )}
-        </div>
-      )}
+      {klaar && <Uitslag goed={goed} uitleg={vraag.uitleg} onGoed={onGoed} onOpnieuw={() => setGekozen(null)} onSluit={onSluit} />}
     </div>
   );
 }
 
-function Casus({ vraag, onGoed, onSluit }: Props & { vraag: CasusVraag }) {
+// ---------- Open vraag (casus) met checklist ----------
+
+function Casus({ vraag, onGoed, onSluit }: VraagProps & { vraag: CasusVraag }) {
   const [antwoord, setAntwoord] = useState("");
   const [fout, setFout] = useState("");
   const [toonModel, setToonModel] = useState(false);
+  const [vinkjes, setVinkjes] = useState<boolean[]>(() => vraag.checklist.map(() => false));
+  const [beoordeeld, setBeoordeeld] = useState(false);
+
+  const aantal = vinkjes.filter(Boolean).length;
+  const gehaald = aantal >= vraag.nodig;
 
   function vergelijk() {
     // eerst zelf nadenken: zonder eigen antwoord geen modelantwoord
@@ -124,6 +164,12 @@ function Casus({ vraag, onGoed, onSluit }: Props & { vraag: CasusVraag }) {
       return;
     }
     setToonModel(true);
+  }
+
+  function opnieuw() {
+    setToonModel(false);
+    setBeoordeeld(false);
+    setVinkjes(vraag.checklist.map(() => false));
   }
 
   return (
@@ -135,15 +181,15 @@ function Casus({ vraag, onGoed, onSluit }: Props & { vraag: CasusVraag }) {
           setFout("");
         }}
         disabled={toonModel}
-        rows={5}
+        rows={6}
         placeholder="Typ hier je antwoord…"
         className="w-full rounded-xl border-2 border-slate-200 p-3 text-sm text-slate-800 outline-none focus:border-slate-400 disabled:bg-slate-50"
       />
       {fout && <p className="mt-1 text-sm text-rose-600">{fout}</p>}
 
       {!toonModel ? (
-        <button onClick={vergelijk} className="mt-3 rounded-xl bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white hover:bg-slate-700">
-          Vergelijk met modelantwoord
+        <button onClick={vergelijk} className={`mt-3 ${knopDonker}`}>
+          Bekijk het modelantwoord
         </button>
       ) : (
         <>
@@ -152,8 +198,53 @@ function Casus({ vraag, onGoed, onSluit }: Props & { vraag: CasusVraag }) {
             {/* whitespace-pre-line: een \n in de tekst wordt een nieuwe regel */}
             <p className="mt-1 whitespace-pre-line leading-relaxed">{vraag.modelantwoord}</p>
           </div>
+
+          {/* Checklist: eerlijk aanvinken wat in jouw antwoord stond */}
+          <div className="mt-4 rounded-xl border-2 border-slate-200 px-4 py-3">
+            <p className="text-sm font-semibold text-slate-900">Vink aan wat in jouw antwoord stond</p>
+            <p className="text-xs text-slate-500">
+              Je hebt er minstens {vraag.nodig} van de {vraag.checklist.length} nodig om verder te klimmen.
+            </p>
+            <ul className="mt-2 flex flex-col gap-1.5">
+              {vraag.checklist.map((punt, i) => (
+                <li key={i}>
+                  <label className="flex cursor-pointer items-start gap-2 text-sm text-slate-800">
+                    <input
+                      type="checkbox"
+                      checked={vinkjes[i]}
+                      disabled={beoordeeld}
+                      onChange={() => setVinkjes(vinkjes.map((v, j) => (j === i ? !v : v)))}
+                      className="mt-0.5 h-4 w-4 accent-emerald-600"
+                    />
+                    <span>{punt}</span>
+                  </label>
+                </li>
+              ))}
+            </ul>
+            {!beoordeeld && (
+              <button onClick={() => setBeoordeeld(true)} className={`mt-3 ${knopDonker}`}>
+                Klaar met aanvinken
+              </button>
+            )}
+          </div>
+
+          {beoordeeld && (
+            <Uitslag
+              goed={gehaald}
+              kop={
+                gehaald
+                  ? `${aantal}/${vraag.checklist.length} punten: je pion klimt een vakje!`
+                  : `${aantal}/${vraag.checklist.length} punten: nog niet genoeg (nodig: ${vraag.nodig}).`
+              }
+              uitleg={gehaald ? "Lees de valkuilen hieronder nog even door." : "Lees het modelantwoord nog eens rustig en probeer het later opnieuw."}
+              onGoed={onGoed}
+              onOpnieuw={opnieuw}
+              onSluit={onSluit}
+            />
+          )}
+
           {vraag.valkuilen && (
-            <div className="mt-3">
+            <div className="mt-4">
               <p className="text-sm font-semibold text-slate-800">Goed of fout?</p>
               <ul className="mt-2 flex flex-col gap-2">
                 {vraag.valkuilen.map((v, i) => (
@@ -170,15 +261,6 @@ function Casus({ vraag, onGoed, onSluit }: Props & { vraag: CasusVraag }) {
               </ul>
             </div>
           )}
-          <p className="mt-4 text-sm font-medium text-slate-800">Hoe ging het? Wees eerlijk tegen jezelf:</p>
-          <div className="mt-2 flex flex-wrap gap-2">
-            <button onClick={onGoed} className="rounded-xl bg-emerald-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-emerald-500">
-              Goed, ik had de kern
-            </button>
-            <button onClick={onSluit} className="rounded-xl border border-slate-300 px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50">
-              Nog niet, later opnieuw
-            </button>
-          </div>
         </>
       )}
     </div>
