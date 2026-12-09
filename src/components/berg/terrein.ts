@@ -85,6 +85,46 @@ function richelRuis(x: number, y: number, lagen: number) {
   return som;
 }
 
+// ---------- Het meer op een plateau, met een beekje naar de rotswand (waterval) ----------
+export const MEER = {
+  hoek: -0.35, // richting vanaf het midden van het eiland
+  straal: 12.5, // hoe ver van het midden
+  plateauY: 3.0, // hoogte van de hoogvlakte rond het meer
+  waterY: 2.85, // hoogte van het wateroppervlak
+  meerStraal: 1.7,
+  plateauStraal: 3.0,
+};
+export const MEER_MIDDEN = { x: Math.cos(MEER.hoek) * MEER.straal, z: Math.sin(MEER.hoek) * MEER.straal };
+export const MEER_RICHTING = { x: Math.cos(MEER.hoek), z: Math.sin(MEER.hoek) }; // waar het beekje heen stroomt
+
+// Afstand tot het midden van het meer (met een beetje ruis, zodat de oever niet perfect rond is)
+export function meerAfstand(x: number, z: number) {
+  return Math.hypot(x - MEER_MIDDEN.x, z - MEER_MIDDEN.z) + lagenRuis(x * 0.6, z * 0.6, 2) * 0.5;
+}
+
+function metMeer(x: number, z: number, y: number) {
+  const md = meerAfstand(x, z);
+  if (md > MEER.plateauStraal + 4) return y;
+  // hoogvlakte
+  const plateau = 1 - zacht(MEER.plateauStraal - 0.4, MEER.plateauStraal + 0.4, md);
+  y += (MEER.plateauY + lagenRuis(x * 0.4 + 5, z * 0.4, 2) * 0.15 - y) * plateau;
+  // de kom van het meer
+  const bodem = MEER.waterY - 0.55 * (1 - zacht(0, MEER.meerStraal, md));
+  y = Math.min(y, bodem + (y - bodem) * zacht(MEER.meerStraal - 0.25, MEER.meerStraal + 0.35, md));
+  // geul van het beekje: recht naar buiten, tot over de rand
+  const px = x - MEER_MIDDEN.x;
+  const pz = z - MEER_MIDDEN.z;
+  const langs = Math.min(MEER.plateauStraal + 1, Math.max(0, px * MEER_RICHTING.x + pz * MEER_RICHTING.z));
+  const dwars = Math.hypot(px - MEER_RICHTING.x * langs, pz - MEER_RICHTING.z * langs);
+  const bed = MEER.waterY - 0.15;
+  y = Math.min(y, bed + (y - bed) * zacht(0.2, 0.55, dwars));
+  // een kleine inham onder de waterval, zodat het water in zee valt
+  const ix = px - MEER_RICHTING.x * (MEER.plateauStraal + 1.6);
+  const iz = pz - MEER_RICHTING.z * (MEER.plateauStraal + 1.6);
+  const id = Math.hypot(ix, iz) + lagenRuis(x * 0.9, z * 0.9, 2) * 0.4;
+  return Math.min(y, -0.6 + (y + 0.6) * zacht(0.5, 1.9, id));
+}
+
 function hoekVerschil(a: number, b: number) {
   let d = a - b;
   while (d > Math.PI) d -= Math.PI * 2;
@@ -123,7 +163,7 @@ function ruweHoogte(x: number, z: number) {
   y += lagenRuis(x * 0.5, z * 0.5, 3) * 0.28 * (0.3 + bergGewicht) * binnenland;
   y += lagenRuis(x * 0.2 + 11, z * 0.2, 2) * 0.35 * (1 - bergGewicht) * binnenland;
 
-  return y;
+  return metMeer(x, z, y);
 }
 
 // Een vlakke top voor het gebouw

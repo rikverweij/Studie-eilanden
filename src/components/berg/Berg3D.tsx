@@ -7,50 +7,22 @@ import { Canvas, useFrame, useThree, type ThreeEvent } from "@react-three/fiber"
 import { Environment, OrbitControls, RoundedBox, Sky } from "@react-three/drei";
 import * as THREE from "three";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
-import { EILAND, eiland, lagenRuis, vakjesPad, willekeurig, zacht, type Vakje } from "./terrein";
+import { EILAND, MEER, MEER_MIDDEN, MEER_RICHTING, eiland, lagenRuis, meerAfstand, vakjesPad, willekeurig, zacht, type Vakje } from "./terrein";
 
 // Eén kleur per hoofdstuk (laag)
 export const LAAGKLEUREN = ["#c9a227", "#d9822b", "#c4553f", "#9b4f8f", "#5a6fbf", "#2f8f9d", "#4f9a5b"];
 
-// ---------- Sfeer: lucht, zon en mist ----------
-// Probeer in de adresbalk ?sfeer=goud of ?sfeer=meer om de andere varianten te zien.
-type Sfeer = {
-  zon: [number, number, number];
-  troebel: number; // hoe wazig de lucht is
-  rayleigh: number; // hoe blauw/rood de lucht kleurt
-  licht: number;
-  lichtKleur: string;
-  lucht: [string, string, number]; // licht van boven, licht van onder, sterkte
-  mist: string;
-  omgeving: number; // hoeveel licht de lucht zelf geeft
-  bergenRondom: boolean;
+// ---------- Sfeer: zomerse middag (gekozen door Rik, 9-12-2026) ----------
+const SFEER = {
+  zon: [22, 32, 14] as [number, number, number],
+  troebel: 3.5, // hoe wazig de lucht is
+  rayleigh: 1.0, // hoe blauw de lucht kleurt
+  licht: 1.9,
+  lichtKleur: "#fff3e0",
+  lucht: ["#dcecff", "#55663f", 0.15] as [string, string, number], // licht van boven, van onder, sterkte
+  mist: "#c7dbe6",
+  omgeving: 0.5, // hoeveel licht de lucht zelf geeft
 };
-
-const SFEREN: Record<string, Sfeer> = {
-  zomer: {
-    zon: [22, 32, 14],
-    troebel: 3.5,
-    rayleigh: 1.0,
-    licht: 1.9,
-    lichtKleur: "#fff3e0",
-    lucht: ["#dcecff", "#55663f", 0.15],
-    mist: "#c7dbe6",
-    omgeving: 0.5,
-    bergenRondom: false,
-  },
-  goud: {
-    zon: [34, 8, -12],
-    troebel: 7,
-    rayleigh: 2.4,
-    licht: 1.9,
-    lichtKleur: "#ffc58f",
-    lucht: ["#ffdcb8", "#4a4636", 0.22],
-    mist: "#d9c1a6",
-    omgeving: 0.45,
-    bergenRondom: false,
-  },
-};
-SFEREN.meer = { ...SFEREN.zomer, bergenRondom: true, mist: "#c3d6df" };
 
 type Props = {
   vragenPerLaag: number[];
@@ -72,24 +44,20 @@ export function Berg3D(props: Props) {
 
 function BergScene({ vragenPerLaag, gehaald, beklommen, pionIndex, gekozenLaag, onKiesVakje, onKiesTop }: Props) {
   const vakjes = useMemo(() => vakjesPad(vragenPerLaag), [vragenPerLaag]);
-  const s = useMemo(() => {
-    const naam = new URLSearchParams(window.location.search).get("sfeer") ?? "zomer";
-    return SFEREN[naam] ?? SFEREN.zomer;
-  }, []);
 
   return (
     <>
       {/* Lucht, mist en licht. Environment maakt van de lucht een lichtbron: water en grond weerkaatsen hem */}
-      <Sky sunPosition={s.zon} turbidity={s.troebel} rayleigh={s.rayleigh} distance={600} />
-      <Environment resolution={256} frames={1} environmentIntensity={s.omgeving}>
-        <Sky sunPosition={s.zon} turbidity={s.troebel} rayleigh={s.rayleigh} distance={400} />
+      <Sky sunPosition={SFEER.zon} turbidity={SFEER.troebel} rayleigh={SFEER.rayleigh} distance={600} />
+      <Environment resolution={256} frames={1} environmentIntensity={SFEER.omgeving}>
+        <Sky sunPosition={SFEER.zon} turbidity={SFEER.troebel} rayleigh={SFEER.rayleigh} distance={400} />
       </Environment>
-      <fog attach="fog" args={[s.mist, 70, s.bergenRondom ? 320 : 220]} />
-      <hemisphereLight args={s.lucht} />
+      <fog attach="fog" args={[SFEER.mist, 70, 220]} />
+      <hemisphereLight args={SFEER.lucht} />
       <directionalLight
-        position={s.zon}
-        color={s.lichtKleur}
-        intensity={s.licht}
+        position={SFEER.zon}
+        color={SFEER.lichtKleur}
+        intensity={SFEER.licht}
         castShadow
         shadow-mapSize={[4096, 4096]}
         shadow-camera-left={-24}
@@ -103,7 +71,7 @@ function BergScene({ vragenPerLaag, gehaald, beklommen, pionIndex, gekozenLaag, 
 
       <Terrein />
       <Water />
-      {s.bergenRondom && <BergenRondom />}
+      <Meer />
       <Bomen />
       <Pad vakjes={vakjes} gehaald={gehaald} beklommen={beklommen} pionIndex={pionIndex} gekozenLaag={gekozenLaag} onKiesVakje={onKiesVakje} />
       <Verkeerstoren gekozen={gekozenLaag === "top"} onKies={onKiesTop} />
@@ -162,6 +130,22 @@ varying vec3 vWPos;
 varying vec3 vWNormal;
 ${GLSL_RUIS}
 float bobbel(vec2 p) { return vruis(p * 6.0) * 0.5 + vruis(p * 14.0) * 0.3 + vruis(p * 31.0) * 0.2; }
+// Ruis vanuit drie richtingen (triplanar), zodat korrels op steile wanden niet uitrekken
+float drieKant(vec3 q, vec3 w, float s) { return vruis(q.zy * s) * w.x + vruis(q.xz * s) * w.y + vruis(q.xy * s) * w.z; }
+// Verticale strepen op wanden (sporen van regenwater)
+float strepen(vec3 q, vec3 w) { return vruis(vec2(q.z * 4.0, q.y * 0.45)) * w.x + vruis(q.xz * 2.0) * w.y + vruis(vec2(q.x * 4.0, q.y * 0.45)) * w.z; }
+// Licht laten "hobbelen" met een hoogte die per pixel verschilt (zoals three.js bump mapping)
+vec3 hobbel(vec3 plek, vec3 n, vec2 dHdxy) {
+  vec3 sx = normalize(dFdx(plek));
+  vec3 sy = normalize(dFdy(plek));
+  vec3 r1 = cross(sy, n);
+  vec3 r2 = cross(n, sx);
+  float det = dot(sx, r1);
+  vec3 grad = sign(det) * (dHdxy.x * r1 + dHdxy.y * r2);
+  return normalize(abs(det) * n - grad);
+}
+float tRotsBobbel;
+float tRotsMasker;
 void terrein(out vec3 kleur, out float ruw, out vec3 nW) {
   vec2 p = vWPos.xz;
   float h = vWPos.y;
@@ -180,9 +164,19 @@ void terrein(out vec3 kleur, out float ruw, out vec3 nW) {
 
   // rots met laagjes (zoals kalksteen)
   float laagjes = sin(h * 6.0 + n1 * 4.0 + n2 * 1.5) * 0.5 + 0.5;
-  vec3 rots = mix(lin(vec3(0.36, 0.34, 0.31)), lin(vec3(0.62, 0.60, 0.55)), clamp(smoothstep(-0.3, 0.5, n2) * 0.7 + laagjes * 0.3, 0.0, 1.0));
-  rots *= 0.8 + 0.4 * (n3 * 0.5 + 0.5);
+  vec3 w = pow(abs(N), vec3(4.0));
+  w /= (w.x + w.y + w.z);
+  float r2 = drieKant(vWPos, w, 2.3) * 0.6 + drieKant(vWPos, w, 5.1) * 0.4;
+  float r3 = drieKant(vWPos, w, 11.0) * 0.6 + drieKant(vWPos, w, 27.0) * 0.4;
+  vec3 rots = mix(lin(vec3(0.36, 0.34, 0.31)), lin(vec3(0.62, 0.60, 0.55)), clamp(smoothstep(-0.3, 0.5, r2) * 0.7 + laagjes * 0.3, 0.0, 1.0));
+  rots *= 0.78 + 0.44 * (r3 * 0.5 + 0.5);
+  // scheuren: smalle lijnen waar de ruis door nul gaat
+  float scheur = clamp(1.0 - abs(drieKant(vWPos + 3.1, w, 2.5)) * 14.0, 0.0, 1.0) * smoothstep(0.0, 0.4, drieKant(vWPos + 11.0, w, 0.8));
+  float streep = smoothstep(0.1, 0.7, strepen(vWPos, w));
+  rots *= (1.0 - 0.4 * scheur) * (1.0 - 0.3 * streep);
+  tRotsBobbel = r3 * 0.35 + r2 * 0.3 - scheur * 0.3 + laagjes * 0.2 - streep * 0.15;
   float rotsMasker = smoothstep(0.36, 0.5, helling + n2 * 0.14);
+  tRotsMasker = rotsMasker * (1.0 - smoothstep(0.2, 0.6, vPad));
 
   // zand: nat en donker bij het water, droog en licht hoger op het strand
   vec3 zand = mix(lin(vec3(0.55, 0.48, 0.36)), lin(vec3(0.80, 0.73, 0.58)), smoothstep(0.3, 0.75, h + n2 * 0.08));
@@ -204,7 +198,7 @@ void terrein(out vec3 kleur, out float ruw, out vec3 nW) {
   ruw = mix(0.55, ruw, smoothstep(0.15, 0.5, h)); // nat zand glimt een beetje
 
   // bobbels in het licht
-  float sterkte = mix(0.35, 1.3, rotsMasker) * (1.0 - padMasker * 0.6);
+  float sterkte = 0.35 * (1.0 - rotsMasker) * (1.0 - padMasker * 0.6);
   float e = 0.04;
   float b0 = bobbel(p);
   vec3 g = vec3(bobbel(p + vec2(e, 0.0)) - b0, 0.0, bobbel(p + vec2(0.0, e)) - b0) / e;
@@ -225,7 +219,7 @@ function maakTerreinMateriaal() {
       .replace("#include <common>", "#include <common>\n" + TERREIN_FUNCTIE)
       .replace("#include <color_fragment>", "#include <color_fragment>\nvec3 tKleur; float tRuw; vec3 tNormaal;\nterrein(tKleur, tRuw, tNormaal);\ndiffuseColor.rgb = tKleur;")
       .replace("#include <roughnessmap_fragment>", "#include <roughnessmap_fragment>\nroughnessFactor = tRuw;")
-      .replace("#include <normal_fragment_maps>", "#include <normal_fragment_maps>\nnormal = normalize((viewMatrix * vec4(tNormaal, 0.0)).xyz);");
+      .replace("#include <normal_fragment_maps>", "#include <normal_fragment_maps>\nnormal = normalize((viewMatrix * vec4(tNormaal, 0.0)).xyz);\nnormal = hobbel(-vViewPosition, normal, vec2(dFdx(tRotsBobbel), dFdy(tRotsBobbel)) * 2.2 * tRotsMasker);");
   };
   return m;
 }
@@ -252,6 +246,7 @@ function Terrein() {
 const WATER_FUNCTIE = /* glsl */ `
 uniform float uTijd;
 varying float vDiepte;
+varying float vZee;
 varying vec3 vWPos;
 ${GLSL_RUIS}
 float rimpels(vec2 q) {
@@ -267,12 +262,13 @@ function maakWaterMateriaal() {
   m.onBeforeCompile = (shader) => {
     shader.uniforms.uTijd = WATER_TIJD;
     shader.vertexShader = shader.vertexShader
-      .replace("#include <common>", "#include <common>\nattribute float diepte;\nuniform float uTijd;\nvarying float vDiepte;\nvarying vec3 vWPos;")
+      .replace("#include <common>", "#include <common>\nattribute float diepte;\nattribute float zee;\nvarying float vZee;\nuniform float uTijd;\nvarying float vDiepte;\nvarying vec3 vWPos;")
       .replace(
         "#include <begin_vertex>",
         `#include <begin_vertex>
         vDiepte = diepte;
-        float branding = smoothstep(0.05, 0.35, diepte) * (1.0 - smoothstep(0.8, 2.2, diepte));
+        vZee = zee;
+        float branding = zee * smoothstep(0.05, 0.35, diepte) * (1.0 - smoothstep(0.8, 2.2, diepte));
         transformed.y += 0.05 * sin(diepte * 7.0 + uTijd * 1.5) * branding;
         vWPos = (modelMatrix * vec4(transformed, 1.0)).xyz;`,
       );
@@ -288,7 +284,7 @@ function maakWaterMateriaal() {
         wk = mix(wk, lin(vec3(0.02, 0.19, 0.30)), smoothstep(1.2, 3.5, d));
         float schuimRuis = vruis(p * 7.0 + vec2(uTijd * 0.3, 0.0)) * 0.5 + 0.5;
         float kustSchuim = 1.0 - smoothstep(0.0, 0.08 + 0.1 * schuimRuis, d);
-        float golf = smoothstep(0.78, 0.98, sin(d * 7.0 + uTijd * 1.5 + n * 1.2)) * smoothstep(0.08, 0.3, d) * (1.0 - smoothstep(0.7, 1.8, d));
+        float golf = vZee * smoothstep(0.78, 0.98, sin(d * 7.0 + uTijd * 1.5 + n * 1.2)) * smoothstep(0.08, 0.3, d) * (1.0 - smoothstep(0.7, 1.8, d));
         float schuim = max(kustSchuim, golf * smoothstep(0.35, 0.75, schuimRuis + 0.2));
         diffuseColor.rgb = mix(wk, vec3(0.9), schuim);
         diffuseColor.a = max(mix(0.5, 0.97, smoothstep(0.0, 1.5, d)), schuim);`,
@@ -307,6 +303,9 @@ function maakWaterMateriaal() {
   return m;
 }
 
+// Eén watermateriaal voor zee én meer
+const WATER_MATERIAAL = maakWaterMateriaal();
+
 function Water() {
   const { binnen, buiten, materiaal } = useMemo(() => {
     const e = eiland();
@@ -317,6 +316,7 @@ function Water() {
     const diepte = new Float32Array(n * n);
     for (let i = 0; i < diepte.length; i++) diepte[i] = -e.hoogtes[i];
     binnen.setAttribute("diepte", new THREE.BufferAttribute(diepte, 1));
+    binnen.setAttribute("zee", new THREE.BufferAttribute(new Float32Array(n * n).fill(1), 1));
 
     // De open zee eromheen: een groot vlak met een gat waar het eiland ligt
     const h = EILAND.grootte / 2;
@@ -328,7 +328,8 @@ function Water() {
     const buiten = new THREE.ShapeGeometry(vorm);
     buiten.rotateX(-Math.PI / 2);
     buiten.setAttribute("diepte", new THREE.BufferAttribute(new Float32Array(buiten.attributes.position.count).fill(6), 1));
-    return { binnen, buiten, materiaal: maakWaterMateriaal() };
+    buiten.setAttribute("zee", new THREE.BufferAttribute(new Float32Array(buiten.attributes.position.count).fill(1), 1));
+    return { binnen, buiten, materiaal: WATER_MATERIAAL };
   }, []);
 
   useFrame(({ clock }) => {
@@ -343,48 +344,120 @@ function Water() {
   );
 }
 
-// ---------- Bergen in de verte (variant "meer") ----------
-function BergenRondom() {
-  const geometrie = useMemo(() => {
-    const rondjes = 360;
-    const ringen = 10;
+// ---------- Het meer, het beekje en de waterval ----------
+// Stromend water: witte strepen die met de stroom mee bewegen. "stroom" geeft per punt:
+// x = plek over de breedte (0 tot 1), y = afstand langs de stroom, z = hoeveel het water valt (0 = beekje, 1 = waterval).
+function maakStroomMateriaal(schuim: boolean) {
+  const m = new THREE.MeshStandardMaterial({ roughness: 0.35, transparent: true, depthWrite: false, side: THREE.DoubleSide });
+  // eigen naam, anders denkt Three.js dat waterval en schuim hetzelfde programma zijn
+  m.customProgramCacheKey = () => (schuim ? "schuim" : "waterval");
+  m.onBeforeCompile = (shader) => {
+    shader.uniforms.uTijd = WATER_TIJD;
+    shader.vertexShader = shader.vertexShader
+      .replace("#include <common>", "#include <common>\nattribute vec3 stroom;\nvarying vec3 vStroom;")
+      .replace("#include <begin_vertex>", "#include <begin_vertex>\nvStroom = stroom;");
+    const kleur = schuim
+      ? `vec2 q = vStroom.xy * 2.0 - 1.0;
+        float r = length(q);
+        float n1 = vruis(q * 5.0 + uTijd * 0.7) * 0.5 + 0.5;
+        float n2 = vruis(q * 14.0 - uTijd * 1.3) * 0.5 + 0.5;
+        diffuseColor.rgb = vec3(0.93);
+        diffuseColor.a = (1.0 - smoothstep(0.25, 1.0, r + n1 * 0.35)) * smoothstep(0.35, 0.7, n1 * 0.5 + n2 * 0.5 + (1.0 - r) * 0.35);`
+      : `float a1 = vruis(vec2(vStroom.x * 9.0, vStroom.y * 2.5 - uTijd * (1.2 + vStroom.z * 2.5))) * 0.5 + 0.5;
+        float a2 = vruis(vec2(vStroom.x * 23.0, vStroom.y * 5.0 - uTijd * (2.0 + vStroom.z * 3.5))) * 0.5 + 0.5;
+        float wit = smoothstep(0.35, 0.8, a1 * 0.6 + a2 * 0.4 + vStroom.z * 0.35);
+        float rand = smoothstep(0.0, 0.2, vStroom.x) * (1.0 - smoothstep(0.8, 1.0, vStroom.x));
+        diffuseColor.rgb = mix(lin(vec3(0.33, 0.70, 0.72)), vec3(0.95), wit);
+        diffuseColor.a = rand * mix(0.7, 0.95, wit);`;
+    shader.fragmentShader = shader.fragmentShader
+      .replace("#include <common>", "#include <common>\nuniform float uTijd;\nvarying vec3 vStroom;\n" + GLSL_RUIS)
+      .replace("#include <color_fragment>", "#include <color_fragment>\n" + kleur);
+  };
+  return m;
+}
+
+function Meer() {
+  const delen = useMemo(() => {
+    const e = eiland();
+    const d = MEER_RICHTING;
+    const dwars = { x: -d.z, z: d.x };
+
+    // 1. Water in het meer (zelfde water als de zee, maar zonder branding)
+    const meerGeo = new THREE.PlaneGeometry(5, 5, 64, 64);
+    meerGeo.rotateX(-Math.PI / 2);
+    meerGeo.translate(MEER_MIDDEN.x, MEER.waterY, MEER_MIDDEN.z);
+    const pos = meerGeo.attributes.position;
+    const diepte = new Float32Array(pos.count);
+    for (let i = 0; i < pos.count; i++) diepte[i] = (MEER.waterY - e.hoogte(pos.getX(i), pos.getZ(i))) * 3;
+    meerGeo.setAttribute("diepte", new THREE.BufferAttribute(diepte, 1));
+    meerGeo.setAttribute("zee", new THREE.BufferAttribute(new Float32Array(pos.count), 1));
+    // Alleen de driehoekjes in de kom houden (anders steekt het water naast het plateau uit)
+    const oud = meerGeo.index!;
+    const binnenKom: number[] = [];
+    for (let i = 0; i < oud.count; i += 3) {
+      const hoeken = [oud.getX(i), oud.getX(i + 1), oud.getX(i + 2)];
+      if (hoeken.every((h) => Math.hypot(pos.getX(h) - MEER_MIDDEN.x, pos.getZ(h) - MEER_MIDDEN.z) < 2.3)) binnenKom.push(...hoeken);
+    }
+    meerGeo.setIndex(binnenKom);
+
+    // 2. Waar houdt het plateau op? Daar begint de waterval.
+    let rand = MEER.meerStraal;
+    while (rand < MEER.plateauStraal + 1 && e.hoogte(MEER_MIDDEN.x + d.x * rand, MEER_MIDDEN.z + d.z * rand) > MEER.waterY - 0.35) rand += 0.05;
+    const punt = (s: number) => ({ x: MEER_MIDDEN.x + d.x * s, z: MEER_MIDDEN.z + d.z * s });
+
+    // 3. Een lint van water: eerst het beekje over het plateau, dan de val naar beneden
+    const lijn: { x: number; y: number; z: number; breed: number; val: number }[] = [];
+    const beekY = MEER.waterY - 0.08;
+    for (let s = MEER.meerStraal - 0.3; s < rand; s += 0.15) lijn.push({ ...punt(s), y: beekY, breed: 0.5, val: 0 });
+    const top = punt(rand);
+    const bodem = Math.max(e.hoogte(punt(rand + 1.2).x, punt(rand + 1.2).z), 0) - 0.05;
+    let uit = 0;
+    for (let k = 0; k <= 24; k++) {
+      const v = k / 24;
+      const y = beekY - (beekY - bodem) * Math.pow(v, 1.15);
+      uit = Math.max(uit, 0.9 * Math.sqrt(v));
+      // niet door de rotswand heen: schuif naar buiten tot het water vrij hangt
+      while (e.hoogte(top.x + d.x * uit, top.z + d.z * uit) > y - 0.08 && uit < 3) uit += 0.04;
+      lijn.push({ x: top.x + d.x * uit, y, z: top.z + d.z * uit, breed: 0.55 + v * 0.35, val: Math.min(1, v * 4) });
+    }
     const posities: number[] = [];
-    const kleuren: number[] = [];
+    const stroom: number[] = [];
     const index: number[] = [];
-    const bos = new THREE.Color("#3f5a3a");
-    const rots = new THREE.Color("#8d8c86");
-    const c = new THREE.Color();
-    for (let j = 0; j <= ringen; j++) {
-      for (let i = 0; i <= rondjes; i++) {
-        const hoek = (i / rondjes) * Math.PI * 2;
-        const t = j / ringen; // 0 = voet van de bergen, 1 = achterkant
-        const r = 130 + t * 90;
-        const top = 18 + 26 * (lagenRuis(Math.cos(hoek) * 3, Math.sin(hoek) * 3, 5) + 0.5);
-        const vorm = Math.sin(t * Math.PI) ** 0.7;
-        const y = -1 + top * vorm * (0.85 + 0.3 * lagenRuis(i * 0.15, j * 0.6, 3));
-        posities.push(Math.cos(hoek) * r, y, Math.sin(hoek) * r);
-        c.copy(bos).lerp(rots, zacht(14, 30, y));
-        kleuren.push(c.r, c.g, c.b);
+    let lengte = 0;
+    lijn.forEach((p, i) => {
+      if (i > 0) lengte += Math.hypot(p.x - lijn[i - 1].x, p.y - lijn[i - 1].y, p.z - lijn[i - 1].z);
+      posities.push(p.x - dwars.x * p.breed / 2, p.y, p.z - dwars.z * p.breed / 2, p.x + dwars.x * p.breed / 2, p.y, p.z + dwars.z * p.breed / 2);
+      stroom.push(0, lengte, p.val, 1, lengte, p.val);
+      if (i > 0) {
+        const a = (i - 1) * 2;
+        index.push(a, a + 2, a + 1, a + 1, a + 2, a + 3);
       }
-    }
-    for (let j = 0; j < ringen; j++) {
-      for (let i = 0; i < rondjes; i++) {
-        const a = j * (rondjes + 1) + i;
-        const b = a + rondjes + 1;
-        index.push(a, b, a + 1, b, b + 1, a + 1);
-      }
-    }
-    const g = new THREE.BufferGeometry();
-    g.setAttribute("position", new THREE.Float32BufferAttribute(posities, 3));
-    g.setAttribute("color", new THREE.Float32BufferAttribute(kleuren, 3));
-    g.setIndex(index);
-    g.computeVertexNormals();
-    return g;
+    });
+    const lint = new THREE.BufferGeometry();
+    lint.setAttribute("position", new THREE.Float32BufferAttribute(posities, 3));
+    lint.setAttribute("stroom", new THREE.Float32BufferAttribute(stroom, 3));
+    lint.setIndex(index);
+    lint.computeVertexNormals();
+
+    // 4. Schuim waar het water neerkomt
+    const eind = lijn[lijn.length - 1];
+    const schuimGeo = new THREE.PlaneGeometry(2.6, 2.6, 1, 1);
+    schuimGeo.rotateX(-Math.PI / 2);
+    schuimGeo.translate(eind.x + d.x * 0.3, Math.max(eind.y, 0) + 0.04, eind.z + d.z * 0.3);
+    const uv = schuimGeo.attributes.uv;
+    const schuimStroom = new Float32Array(uv.count * 3);
+    for (let i = 0; i < uv.count; i++) schuimStroom.set([uv.getX(i), uv.getY(i), 0], i * 3);
+    schuimGeo.setAttribute("stroom", new THREE.BufferAttribute(schuimStroom, 3));
+
+    return { meerGeo, lint, schuimGeo, val: maakStroomMateriaal(false), schuim: maakStroomMateriaal(true) };
   }, []);
+
   return (
-    <mesh geometry={geometrie}>
-      <meshStandardMaterial vertexColors roughness={1} side={THREE.DoubleSide} />
-    </mesh>
+    <group>
+      <mesh geometry={delen.meerGeo} material={WATER_MATERIAAL} receiveShadow />
+      <mesh geometry={delen.lint} material={delen.val} />
+      <mesh geometry={delen.schuimGeo} material={delen.schuim} />
+    </group>
   );
 }
 
@@ -600,6 +673,7 @@ function Bomen() {
       const helling = Math.hypot(e.hoogte(x + st, z) - e.hoogte(x - st, z), e.hoogte(x, z + st) - e.hoogte(x, z - st)) / (2 * st);
       if (helling > 0.75) continue; // niet op steile rots
       if (e.afstandTotPad(x, z) < 1.0) continue; // niet op het pad
+      if (meerAfstand(x, z) < MEER.plateauStraal + 0.4) continue; // plateau vrij voor meer en dorp
       const dicht = zacht(-0.25, 0.3, lagenRuis(x * 0.13, z * 0.13, 3)); // bos of open weide
       if (rnd() > 0.12 + 0.88 * dicht) continue;
       const den = rnd() < 0.1 + 0.8 * zacht(2, 7, y);
