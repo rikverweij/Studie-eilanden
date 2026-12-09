@@ -7,7 +7,7 @@
 export const EILAND = {
   kustStraal: 15.5, // tot waar het land loopt (gemiddeld)
   topHoogte: 9.5, // hoe hoog de berg ongeveer is
-  havenHoek: 4.0, // aan welke kant de baai met de haven ligt
+  havenHoek: 0.8, // aan welke kant de baai met de haven ligt (bij het begin van het pad)
   grootte: 52, // breedte van het stuk dat we uitrekenen (van -26 tot +26)
   punten: 347, // aantal meetpunten per rij (meer = gedetailleerder, maar trager)
 };
@@ -125,6 +125,31 @@ function metMeer(x: number, z: number, y: number) {
   return Math.min(y, -0.6 + (y + 0.6) * zacht(0.5, 1.9, id));
 }
 
+// ---------- De haven: vlakke kade en een diep bassin voor de boten ----------
+export const HAVEN = {
+  kadeStraal: 14.8, // waar de kademuur staat (afstand tot het midden)
+  kadeHoogte: 0.55,
+  kadeHalfLang: 3, // halve lengte van de kade
+  bassinDiepte: -1.3,
+};
+export const HAVEN_RICHTING = { x: Math.cos(EILAND.havenHoek), z: Math.sin(EILAND.havenHoek) }; // van het land naar zee
+export const HAVEN_DWARS = { x: -HAVEN_RICHTING.z, z: HAVEN_RICHTING.x }; // langs de kade
+export const HAVEN_KADE = { x: HAVEN_RICHTING.x * HAVEN.kadeStraal, z: HAVEN_RICHTING.z * HAVEN.kadeStraal };
+
+function metHaven(x: number, z: number, y: number) {
+  const dx = x - HAVEN_KADE.x;
+  const dz = z - HAVEN_KADE.z;
+  const uit = dx * HAVEN_RICHTING.x + dz * HAVEN_RICHTING.z; // + = zee in
+  const langs = Math.abs(dx * HAVEN_DWARS.x + dz * HAVEN_DWARS.z);
+  if (uit < -4 || uit > 9 || langs > 5) return y;
+  // bassin: diep water voor de kade
+  const bassin = zacht(0, 0.5, uit) * (1 - zacht(2.6, 3.8, langs)) * (1 - zacht(6, 8.5, uit));
+  y += (Math.min(y, HAVEN.bassinDiepte) - y) * bassin;
+  // kade: vlak plein achter de kademuur
+  const kade = (1 - zacht(HAVEN.kadeHalfLang - 0.6, HAVEN.kadeHalfLang + 0.2, langs)) * zacht(-2.6, -1.7, uit) * (1 - zacht(-0.05, 0.05, uit));
+  return y + (HAVEN.kadeHoogte - y) * kade;
+}
+
 function hoekVerschil(a: number, b: number) {
   let d = a - b;
   while (d > Math.PI) d -= Math.PI * 2;
@@ -163,7 +188,7 @@ function ruweHoogte(x: number, z: number) {
   y += lagenRuis(x * 0.5, z * 0.5, 3) * 0.28 * (0.3 + bergGewicht) * binnenland;
   y += lagenRuis(x * 0.2 + 11, z * 0.2, 2) * 0.35 * (1 - bergGewicht) * binnenland;
 
-  return metMeer(x, z, y);
+  return metHaven(x, z, metMeer(x, z, y));
 }
 
 // Een vlakke top voor het gebouw
@@ -175,7 +200,7 @@ function hoogteZonderPad(x: number, z: number) {
 
 // ---------- Het wandelpad: een spiraal van het strand naar de top ----------
 const PAD = {
-  startHoek: 0.9,
+  startHoek: 0.8,
   windingen: 1.6,
   startStraal: 13.2,
   eindStraal: 2.0,

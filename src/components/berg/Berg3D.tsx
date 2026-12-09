@@ -7,7 +7,7 @@ import { Canvas, useFrame, useThree, type ThreeEvent } from "@react-three/fiber"
 import { Environment, OrbitControls, RoundedBox, Sky } from "@react-three/drei";
 import * as THREE from "three";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
-import { EILAND, MEER, MEER_MIDDEN, MEER_RICHTING, eiland, lagenRuis, meerAfstand, vakjesPad, willekeurig, zacht, type Vakje } from "./terrein";
+import { EILAND, HAVEN, HAVEN_DWARS, HAVEN_KADE, HAVEN_RICHTING, MEER, MEER_MIDDEN, MEER_RICHTING, eiland, lagenRuis, meerAfstand, vakjesPad, willekeurig, zacht, type Vakje } from "./terrein";
 import { DAKKLEUREN, MUURKLEUREN, bijGebouw, dorp } from "./dorp";
 
 // Eén kleur per hoofdstuk (laag)
@@ -74,6 +74,7 @@ function BergScene({ vragenPerLaag, gehaald, beklommen, pionIndex, gekozenLaag, 
       <Water />
       <Meer />
       <Dorp />
+      <Haven />
       <Bomen />
       <Pad vakjes={vakjes} gehaald={gehaald} beklommen={beklommen} pionIndex={pionIndex} gekozenLaag={gekozenLaag} onKiesVakje={onKiesVakje} />
       <Verkeerstoren gekozen={gekozenLaag === "top"} onKies={onKiesTop} />
@@ -651,6 +652,215 @@ function Dorp() {
           </mesh>
         </group>
       )}
+    </group>
+  );
+}
+
+// ---------- De haven: kademuur, steiger en bootjes ----------
+// Romp van een boot: doorsnedes van achter (spiegel) naar voor (punt), als een V met bolle zijkanten.
+function maakRomp(lengte: number, breedte: number, hoogte: number) {
+  const secties = 16;
+  const profiel: [number, number][] = [
+    [1, 1],
+    [0.97, 0.6],
+    [0.7, 0.18],
+    [0, 0],
+    [-0.7, 0.18],
+    [-0.97, 0.6],
+    [-1, 1],
+  ];
+  const posities: number[] = [];
+  const dek: number[] = [];
+  const index: number[] = [];
+  for (let i = 0; i <= secties; i++) {
+    const t = i / secties; // 0 = achter, 1 = voor
+    const x = (t - 0.5) * lengte;
+    const voor = Math.max(0, t - 0.45) / 0.55;
+    const halfBreed = (breedte / 2) * Math.sqrt(Math.max(0, 1 - voor * voor)) * (1 - 0.12 * (1 - t) ** 3);
+    const kiel = hoogte * 0.55 * voor ** 2.5; // de kiel loopt voorin omhoog
+    const rand = hoogte * (1 + 0.18 * voor * voor); // de boeg staat iets hoger
+    for (const [b, h] of profiel) posities.push(x, kiel + (rand - kiel) * h, b * halfBreed);
+    dek.push(x, rand * 0.97, halfBreed * 0.96, x, rand * 0.97, -halfBreed * 0.96);
+  }
+  const n = profiel.length;
+  for (let i = 0; i < secties; i++) {
+    for (let j = 0; j < n - 1; j++) {
+      const a = i * n + j;
+      const b = a + n;
+      index.push(a, b, a + 1, a + 1, b, b + 1);
+    }
+  }
+  // achterkant (spiegel) dichtmaken
+  for (let j = 1; j < n - 1; j++) index.push(0, j + 1, j);
+  const romp = new THREE.BufferGeometry();
+  romp.setAttribute("position", new THREE.Float32BufferAttribute(posities, 3));
+  romp.setIndex(index);
+  romp.computeVertexNormals();
+
+  const dekIndex: number[] = [];
+  for (let i = 0; i < secties; i++) {
+    const a = i * 2;
+    dekIndex.push(a, a + 1, a + 2, a + 1, a + 3, a + 2);
+  }
+  const dekGeo = new THREE.BufferGeometry();
+  dekGeo.setAttribute("position", new THREE.Float32BufferAttribute(dek, 3));
+  dekGeo.setIndex(dekIndex);
+  dekGeo.computeVertexNormals();
+  return { romp, dek: dekGeo };
+}
+
+type BootSoort = "motor" | "zeil" | "roei";
+type Boot = { soort: BootSoort; x: number; z: number; richting: number; romp: string; fase: number; opStrand?: number };
+
+// lengte, breedte, hoogte per soort boot
+const BOOTMAAT: Record<BootSoort, [number, number, number]> = { zeil: [1.9, 0.6, 0.3], motor: [1.55, 0.55, 0.3], roei: [0.95, 0.38, 0.17] };
+
+function BootModel({ soort, romp: rompKleur }: { soort: BootSoort; romp: string }) {
+  const [lengte, breedte, hoogte] = BOOTMAAT[soort];
+  const geo = useMemo(() => maakRomp(lengte, breedte, hoogte), [lengte, breedte, hoogte]);
+  return (
+    <group>
+      <mesh geometry={geo.romp} castShadow receiveShadow>
+        <meshStandardMaterial color={rompKleur} roughness={0.35} side={THREE.DoubleSide} />
+      </mesh>
+      <mesh geometry={geo.dek} receiveShadow>
+        <meshStandardMaterial color={soort === "roei" ? "#8a6a48" : "#b08a5f"} roughness={0.7} side={THREE.DoubleSide} />
+      </mesh>
+      {soort === "motor" && (
+        <group position={[-lengte * 0.12, hoogte, 0]}>
+          {/* kajuit met donkere ramen */}
+          <mesh position-y={0.11} castShadow>
+            <boxGeometry args={[lengte * 0.32, 0.22, breedte * 0.62]} />
+            <meshStandardMaterial color="#f2f2ef" roughness={0.4} />
+          </mesh>
+          <mesh position={[lengte * 0.165, 0.13, 0]} rotation-z={0.5}>
+            <boxGeometry args={[0.02, 0.13, breedte * 0.56]} />
+            <meshStandardMaterial color="#1f2a33" roughness={0.1} metalness={0.4} />
+          </mesh>
+          <mesh position-y={0.23}>
+            <boxGeometry args={[lengte * 0.34, 0.025, breedte * 0.66]} />
+            <meshStandardMaterial color="#d9d9d4" roughness={0.5} />
+          </mesh>
+        </group>
+      )}
+      {soort === "zeil" && (
+        <group position={[lengte * 0.08, hoogte, 0]}>
+          <mesh position-y={1.15} castShadow>
+            <cylinderGeometry args={[0.018, 0.025, 2.3, 8]} />
+            <meshStandardMaterial color="#d8d8d8" metalness={0.5} roughness={0.3} />
+          </mesh>
+          {/* giek en opgerold zeil (de boot ligt voor anker) */}
+          <mesh position={[-0.42, 0.28, 0]} rotation-z={Math.PI / 2} castShadow>
+            <cylinderGeometry args={[0.04, 0.04, 0.85, 8]} />
+            <meshStandardMaterial color="#1e3a5f" roughness={0.8} />
+          </mesh>
+          <mesh position={[-0.12, 0.12, 0]}>
+            <boxGeometry args={[0.4, 0.18, 0.3]} />
+            <meshStandardMaterial color="#f2f2ef" roughness={0.4} />
+          </mesh>
+        </group>
+      )}
+      {soort === "roei" && (
+        <mesh position-y={hoogte * 0.85}>
+          <boxGeometry args={[0.08, 0.025, breedte * 0.85]} />
+          <meshStandardMaterial color="#6e5236" roughness={0.8} />
+        </mesh>
+      )}
+    </group>
+  );
+}
+
+function Haven() {
+  const e = eiland();
+  const u = HAVEN_RICHTING;
+  const p = HAVEN_DWARS;
+  const kadeY = HAVEN.kadeHoogte;
+  const draai = Math.atan2(-u.z, u.x); // draai waarbij "vooruit" (x) de zee in wijst
+  const op = (uit: number, langs: number) => ({ x: HAVEN_KADE.x + u.x * uit + p.x * langs, z: HAVEN_KADE.z + u.z * uit + p.z * langs });
+
+  const steigerLang = 4.6;
+  const steigerLangs = -0.9; // steiger iets opzij van het midden
+  const boten: Boot[] = useMemo(
+    () => [
+      { soort: "motor", ...op(1.2, steigerLangs + 0.75), richting: 0, romp: "#f4f4f1", fase: 0 },
+      { soort: "motor", ...op(3.0, steigerLangs + 0.75), richting: Math.PI, romp: "#1f3b5a", fase: 1.7 },
+      { soort: "roei", ...op(1.4, steigerLangs - 0.6), richting: 0.1, romp: "#b8432f", fase: 3.1 },
+      { soort: "motor", ...op(3.4, steigerLangs - 0.75), richting: 0, romp: "#e9e4d8", fase: 4.2 },
+      { soort: "zeil", ...op(6.2, 2.0), richting: 0.6, romp: "#f4f4f1", fase: 2.4 },
+      { soort: "roei", ...op(-0.7, -2.5), richting: 2.2, romp: "#2f5f7a", fase: 0, opStrand: 1 },
+    ],
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [],
+  );
+  const refs = useRef<(THREE.Group | null)[]>([]);
+  useFrame(({ clock }) => {
+    const t = clock.elapsedTime;
+    boten.forEach((b, i) => {
+      const g = refs.current[i];
+      if (!g || b.opStrand) return;
+      g.position.y = -0.1 + Math.sin(t * 1.1 + b.fase) * 0.025;
+      g.rotation.x = Math.sin(t * 0.9 + b.fase) * 0.035;
+      g.rotation.z = Math.sin(t * 0.7 + b.fase * 2) * 0.02;
+    });
+  });
+
+  // steiger: planken met kiertjes, en palen in het water
+  const planken = Math.floor(steigerLang / 0.14);
+  const palen: [number, number][] = [];
+  for (let s = 0.6; s <= steigerLang; s += 1.0) palen.push([s, -0.32], [s, 0.32]);
+
+  return (
+    <group>
+      {/* kademuur van natuursteen */}
+      <group position={[HAVEN_KADE.x, 0, HAVEN_KADE.z]} rotation-y={draai}>
+        <mesh position={[-0.15, (kadeY - 1.6) / 2, 0]} castShadow receiveShadow>
+          <boxGeometry args={[0.5, kadeY + 1.6, HAVEN.kadeHalfLang * 2 - 0.4]} />
+          <meshStandardMaterial color="#b3a998" roughness={0.95} />
+        </mesh>
+        <mesh position={[-0.6, kadeY + 0.02, 0]} receiveShadow>
+          <boxGeometry args={[1.7, 0.06, HAVEN.kadeHalfLang * 2 - 0.4]} />
+          <meshStandardMaterial color="#a39886" roughness={0.9} />
+        </mesh>
+        {/* meerpalen */}
+        {[-2.2, -1.2, 0.6, 1.6, 2.4].map((l, i) => (
+          <mesh key={i} position={[0.0, kadeY + 0.12, l]} castShadow>
+            <cylinderGeometry args={[0.05, 0.06, 0.2, 10]} />
+            <meshStandardMaterial color="#2d2d2d" roughness={0.6} metalness={0.3} />
+          </mesh>
+        ))}
+        {/* houten steiger */}
+        <group position={[0, kadeY - 0.06, steigerLangs]}>
+          {Array.from({ length: planken }, (_, i) => (
+            <mesh key={i} position={[0.1 + i * 0.14, 0, 0]} castShadow receiveShadow>
+              <boxGeometry args={[0.12, 0.05, 0.78]} />
+              <meshStandardMaterial color={i % 3 === 0 ? "#86664a" : i % 3 === 1 ? "#7a5b3f" : "#8f6f50"} roughness={0.85} />
+            </mesh>
+          ))}
+          {palen.map(([s, l], i) => (
+            <mesh key={i} position={[s, -0.75, l * 1.25]} castShadow>
+              <cylinderGeometry args={[0.055, 0.06, 1.7, 8]} />
+              <meshStandardMaterial color="#4e3b2a" roughness={0.9} />
+            </mesh>
+          ))}
+        </group>
+      </group>
+
+      {/* bootjes */}
+      {boten.map((b, i) => {
+        const grondY = b.opStrand ? e.hoogte(b.x, b.z) - 0.02 : -0.1;
+        return (
+          <group
+            key={i}
+            ref={(g) => {
+              refs.current[i] = g;
+            }}
+            position={[b.x, grondY, b.z]}
+            rotation={[0, draai + b.richting, b.opStrand ? 0.12 : 0]}
+          >
+            <BootModel soort={b.soort} romp={b.romp} />
+          </group>
+        );
+      })}
     </group>
   );
 }
