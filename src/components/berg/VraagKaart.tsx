@@ -18,7 +18,11 @@ export type VraagProps = {
   goedTekst?: string; // tekst bij een goed antwoord (standaard: "je pion klimt een vakje")
   onFout?: () => void; // seintje: dit antwoord was fout (telt dan niet als "gekend" voor herhaling)
   vak?: string; // naam van het vak, voor de AI-hulp
+  inline?: boolean; // true = gewoon in de pagina (oefenscherm), anders zwevend boven de berg
+  knoppen?: Knoppen; // andere knopteksten, bijv. in de quiz "Volgende vraag" i.p.v. "Verder klimmen"
 };
+
+export type Knoppen = { verder: string; later: string };
 
 export function VraagKaart(props: VraagProps) {
   const v = props.vraag;
@@ -30,7 +34,13 @@ export function VraagKaart(props: VraagProps) {
   };
   const kaartProps = { ...props, onFout: meldFout };
   return (
-    <div className="absolute inset-x-3 bottom-3 max-h-[78%] overflow-y-auto rounded-2xl bg-white p-5 shadow-2xl sm:inset-x-auto sm:bottom-5 sm:right-5 sm:w-[460px]">
+    <div
+      className={
+        props.inline
+          ? "rounded-2xl bg-white p-5 shadow-sm ring-1 ring-slate-200"
+          : "absolute inset-x-3 bottom-3 max-h-[78%] overflow-y-auto rounded-2xl bg-white p-5 shadow-2xl sm:inset-x-auto sm:bottom-5 sm:right-5 sm:w-[460px]"
+      }
+    >
       <div className="flex items-start justify-between gap-3">
         <div className="flex flex-wrap items-center gap-2">
           <span className="rounded-md px-2 py-0.5 text-sm font-semibold text-white" style={{ background: props.kleur }}>
@@ -77,7 +87,7 @@ function VraagHetClaude({ vraag, vak, hoofdstuk }: { vraag: Vraag; vak: string; 
         }}
         className="text-sm font-semibold text-violet-900 underline-offset-2 hover:underline"
       >
-        🤔 Snap je het niet? Vraag het Claude
+        leg het me uit.
       </a>
       <p className="mt-1 text-xs text-violet-800">
         {gekopieerd
@@ -119,6 +129,7 @@ export function Uitslag({
   onGoed,
   onOpnieuw,
   onSluit,
+  knoppen,
 }: {
   goed: boolean;
   kop?: string;
@@ -127,6 +138,7 @@ export function Uitslag({
   onGoed: () => void;
   onOpnieuw: () => void;
   onSluit: () => void;
+  knoppen?: Knoppen;
 }) {
   return (
     <>
@@ -137,7 +149,7 @@ export function Uitslag({
       <div className="mt-4 flex flex-wrap gap-2">
         {goed ? (
           <button onClick={onGoed} className={knopDonker}>
-            Verder klimmen
+            {knoppen?.verder ?? "Verder klimmen"}
           </button>
         ) : (
           <>
@@ -145,7 +157,7 @@ export function Uitslag({
               Opnieuw proberen
             </button>
             <button onClick={onSluit} className={knopLicht}>
-              Later
+              {knoppen?.later ?? "Later"}
             </button>
           </>
         )}
@@ -156,7 +168,7 @@ export function Uitslag({
 
 // ---------- Meerkeuze ----------
 
-function Meerkeuze({ vraag, onGoed, onSluit, goedTekst, onFout }: VraagProps & { vraag: MeerkeuzeVraag }) {
+function Meerkeuze({ vraag, onGoed, onSluit, goedTekst, onFout, knoppen }: VraagProps & { vraag: MeerkeuzeVraag }) {
   const [gekozen, setGekozen] = useState<number | null>(null);
   // De antwoorden in een vaste, gehusselde volgorde tonen, zodat het goede antwoord niet steeds bij A staat
   const [volgorde] = useState(() => hussel(vraag.opties.map((_, i) => i), vraag.id));
@@ -189,14 +201,14 @@ function Meerkeuze({ vraag, onGoed, onSluit, goedTekst, onFout }: VraagProps & {
           );
         })}
       </div>
-      {klaar && <Uitslag goed={goed} goedTekst={goedTekst} uitleg={vraag.uitleg} onGoed={onGoed} onOpnieuw={() => setGekozen(null)} onSluit={onSluit} />}
+      {klaar && <Uitslag goed={goed} goedTekst={goedTekst} uitleg={vraag.uitleg} onGoed={onGoed} onOpnieuw={() => setGekozen(null)} onSluit={onSluit} knoppen={knoppen} />}
     </div>
   );
 }
 
 // ---------- Open vraag (casus) met checklist ----------
 
-function Casus({ vraag, onGoed, onSluit, goedTekst, onFout }: VraagProps & { vraag: CasusVraag }) {
+function Casus({ vraag, onGoed, onSluit, goedTekst, onFout, knoppen }: VraagProps & { vraag: CasusVraag }) {
   const [antwoord, setAntwoord] = useState("");
   const [fout, setFout] = useState("");
   const [toonModel, setToonModel] = useState(false);
@@ -295,6 +307,7 @@ function Casus({ vraag, onGoed, onSluit, goedTekst, onFout }: VraagProps & { vra
               onGoed={onGoed}
               onOpnieuw={opnieuw}
               onSluit={onSluit}
+              knoppen={knoppen}
             />
           )}
 

@@ -2,12 +2,13 @@
 // De berg met alles eromheen: titel, voortgang, de vraagkaart en het infopaneel van de top.
 
 import { useMemo, useRef, useState, useSyncExternalStore } from "react";
-import type { Vak, Vraag } from "@/data/vakken/types";
+import type { Boek, Vak, Vraag } from "@/data/vakken/types";
 import { useVoortgang } from "@/lib/voortgang";
 import { moetHerhalen, vandaag } from "@/lib/herhaling";
 import { aantalVakjes, laagBeklommen, trekRondje, vakjeId, vakjesGehaald, VRAGEN_PER_RONDJE } from "@/lib/pot";
 import { Berg3D, LAAGKLEUREN } from "./Berg3D";
 import { VraagKaart } from "./VraagKaart";
+import { OefenScherm, type Vorm } from "../oefenen/OefenScherm";
 
 const geenAbonnement = () => () => {};
 
@@ -26,8 +27,11 @@ type Gekozen =
   | { soort: "slot"; index: number }
   | null;
 
-export function BergWeergave({ vak }: { vak: Vak }) {
+export function BergWeergave({ vak, boek }: { vak: Vak; boek?: Boek }) {
   const [gekozen, setGekozen] = useState<Gekozen>(null);
+  // Het oefenscherm (flitskaarten, quiz, tentamen); "zaad" = willekeurig getal om te schudden
+  const [oefenen, setOefenen] = useState<{ start: Vorm; zaad: string } | null>(null);
+  const openOefenen = (start: Vorm) => setOefenen({ start, zaad: String(Math.random()) });
   const { gehaald, dagen, markeerGoed, markeerVakje, reset } = useVoortgang(vak.afkorting.toLowerCase());
   const [teller, setTeller] = useState(0); // nieuwe vakjes sinds de laatste herhaling
   const recent = useRef(new Set<string>()); // vragen die je deze sessie al kreeg (liever niet meteen weer)
@@ -182,6 +186,12 @@ export function BergWeergave({ vak }: { vak: Vak }) {
                 Herhalen ({teHerhalen.length})
               </button>
             )}
+            <button
+              onClick={() => openOefenen("flits")}
+              className="rounded-full bg-sky-200 px-6 py-3 text-base font-semibold text-slate-900 shadow-lg hover:bg-sky-100"
+            >
+              🃏 Oefenen
+            </button>
             {alles && (
               <button
                 onClick={() => setGekozen({ soort: "top" })}
@@ -227,6 +237,10 @@ export function BergWeergave({ vak }: { vak: Vak }) {
       )}
 
       {gekozen?.soort === "top" && <TopPaneel vak={vak} open={alles} onSluit={() => setGekozen(null)} />}
+
+      {oefenen && (
+        <OefenScherm vak={vak} boek={boek} start={oefenen.start} zaad={oefenen.zaad} markeerGoed={markeerGoed} onSluit={() => setOefenen(null)} />
+      )}
     </div>
   );
 }

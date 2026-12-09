@@ -30,6 +30,10 @@ export type CasusVraag = {
   modelantwoord: string; // een nieuwe regel maak je met \n
   checklist: string[];
   nodig: number;
+  // Tentamenwaardig: zo diep als Riks eigen vragen (h3-5 aanrijding, h6-6 audit): casus met feiten,
+  // modelantwoord in stappen met theorie en kritische conclusie, 5–6 checklistpunten, valkuilen.
+  // Alleen deze casussen komen in het oefententamen.
+  tentamen?: boolean;
   // Optioneel: voorbeeldantwoorden met of ze goed of fout zijn, en waarom
   valkuilen?: { antwoord: string; goed: boolean; waarom: string }[];
 };
@@ -93,4 +97,10 @@ export type Vak = {
   };
   lagen: Laag[];
   eindcasus: { titel: string; casus: string; vragen: Vraag[] };
+};
+
+// Je eigen boeksamenvatting, per hoofdstuk en paragraaf (voor het open-boekpaneel in het oefententamen)
+export type Boek = {
+  bron: string;
+  hoofdstukken: { nr: number; titel: string; secties: { kop: string; tekst: string }[] }[];
 };

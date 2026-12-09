@@ -21,7 +21,7 @@ export function hussel<T>(lijst: T[], zaad: string): T[] {
 
 // ---------- Koppelen ----------
 
-export function Koppelen({ vraag, onGoed, onSluit, goedTekst, onFout }: VraagProps & { vraag: KoppelVraag }) {
+export function Koppelen({ vraag, onGoed, onSluit, goedTekst, onFout, knoppen }: VraagProps & { vraag: KoppelVraag }) {
   const [volgorde] = useState(() => hussel(vraag.items.map((_, i) => i), vraag.id));
   const [keuzes, setKeuzes] = useState<(number | null)[]>(() => vraag.items.map(() => null));
   const [klaar, setKlaar] = useState(false);
@@ -88,6 +88,7 @@ export function Koppelen({ vraag, onGoed, onSluit, goedTekst, onFout }: VraagPro
             setKlaar(false);
           }}
           onSluit={onSluit}
+          knoppen={knoppen}
         />
       )}
     </div>
@@ -96,7 +97,7 @@ export function Koppelen({ vraag, onGoed, onSluit, goedTekst, onFout }: VraagPro
 
 // ---------- Volgorde ----------
 
-export function Volgorde({ vraag, onGoed, onSluit, goedTekst, onFout }: VraagProps & { vraag: VolgordeVraag }) {
+export function Volgorde({ vraag, onGoed, onSluit, goedTekst, onFout, knoppen }: VraagProps & { vraag: VolgordeVraag }) {
   const [lijst, setLijst] = useState(() => hussel(vraag.stappen, vraag.id));
   const [klaar, setKlaar] = useState(false);
   const allesGoed = lijst.every((s, i) => s === vraag.stappen[i]);
@@ -154,6 +155,7 @@ export function Volgorde({ vraag, onGoed, onSluit, goedTekst, onFout }: VraagPro
           onGoed={onGoed}
           onOpnieuw={() => setKlaar(false)}
           onSluit={onSluit}
+          knoppen={knoppen}
         />
       )}
     </div>
@@ -162,7 +164,7 @@ export function Volgorde({ vraag, onGoed, onSluit, goedTekst, onFout }: VraagPro
 
 // ---------- Meerdere goed ----------
 
-export function MeerdereGoed({ vraag, onGoed, onSluit, goedTekst, onFout }: VraagProps & { vraag: MeerdereVraag }) {
+export function MeerdereGoed({ vraag, onGoed, onSluit, goedTekst, onFout, knoppen }: VraagProps & { vraag: MeerdereVraag }) {
   const [aan, setAan] = useState<boolean[]>(() => vraag.opties.map(() => false));
   const [volgorde] = useState(() => hussel(vraag.opties.map((_, i) => i), vraag.id));
   const [klaar, setKlaar] = useState(false);
@@ -220,6 +222,7 @@ export function MeerdereGoed({ vraag, onGoed, onSluit, goedTekst, onFout }: Vraa
             setKlaar(false);
           }}
           onSluit={onSluit}
+          knoppen={knoppen}
         />
       )}
     </div>

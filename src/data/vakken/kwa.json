@@ -8,7 +8,7 @@
     "beschrijving": "Alle lagen komen samen: veiligheid van kranen en personeel, Arbo, milieu, ISO-certificering en procesbesturing."
   },
   "tentamen": {
-    "vorm": "Open boek, casus",
+    "vorm": "Open boek (boek + eigen samenvatting), meerdere kleine casussen",
     "toetst": [
       "kennis",
       "begrip",
@@ -17,7 +17,7 @@
     ],
     "kernvraag": "Beschrijf hoe integrale kwaliteitszorg (IKZ) bij een bedrijf geregeld is en doe verbetervoorstellen, rekening houdend met cultuur, structuur en het soort proces.",
     "taal": "NL",
-    "tijd_minuten": null
+    "tijd_minuten": 60
   },
   "lagen": [
     {
@@ -415,6 +415,7 @@
             "(c) 'Beter opletten' legt het bij de mens; de oorzaak zit in het systeem"
           ],
           "nodig": 5,
+          "tentamen": true,
           "valkuilen": [
             {
               "antwoord": "De koks moeten beter opletten en krijgen een waarschuwing.",
@@ -859,6 +860,7 @@
             "(c) Barrières kunnen latente gaten hebben (Swiss Cheese), dus de werking controleren"
           ],
           "nodig": 5,
+          "tentamen": true,
           "valkuilen": [
             {
               "antwoord": "Het is nog nooit gebeurd, dus het risico is klein en accepteren is prima.",
@@ -968,6 +970,7 @@
             "Kritische conclusie: dat de chauffeur in het magazijn liep, wijst op een ontbrekende regel of handhaving"
           ],
           "nodig": 4,
+          "tentamen": true,
           "valkuilen": [
             {
               "antwoord": "De chauffeur werkt niet bij ons, dus wij zijn niet verantwoordelijk.",
@@ -1276,6 +1279,7 @@
             "Kritische conclusie: tekenen voor 'gelezen' is geen bewijs van kennen en toepassen"
           ],
           "nodig": 5,
+          "tentamen": true,
           "valkuilen": [
             {
               "antwoord": "Iedere nieuwe medewerker tekent voor de veiligheidsregels, dus Pieter heeft zijn plicht gedaan.",
@@ -1683,6 +1687,7 @@
             "Kritische conclusie: de reclame belooft meer dan er gebeurt"
           ],
           "nodig": 5,
+          "tentamen": true,
           "valkuilen": [
             {
               "antwoord": "Bonenberg sponsort een club, dus het is een sociale onderneming.",
@@ -2150,6 +2155,7 @@
             "Kritische conclusie: een stijging van meldingen kan juist een goed teken zijn"
           ],
           "nodig": 5,
+          "tentamen": true,
           "valkuilen": [
             {
               "antwoord": "Minder meldingen betekent dat de kwaliteit beter is geworden.",
@@ -2268,6 +2274,7 @@
             "Conclusie: vertrouwen komt uit een controleerbaar systeem, niet uit de persoon"
           ],
           "nodig": 4,
+          "tentamen": true,
           "valkuilen": [
             {
               "antwoord": "Ik ben eerlijk, dus het klopt.",
@@ -2599,6 +2606,7 @@
             "(c) Corrigerende maatregel met verantwoordelijke en deadline, en later controleren of hij werkt"
           ],
           "nodig": 5,
+          "tentamen": true,
           "valkuilen": [
             {
               "antwoord": "De teamleider zegt dat alles volgens de procedure gaat, dus het proces is conform.",
@@ -3030,6 +3038,7 @@
             "(c) Minstens twee voordelen van procedures, gekoppeld aan de casus"
           ],
           "nodig": 5,
+          "tentamen": true,
           "valkuilen": [
             {
               "antwoord": "De verkopers moeten gewoon beter opletten.",
