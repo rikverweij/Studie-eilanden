@@ -1,0 +1,185 @@
+{
+  "vak": "Organisatiepsychologie",
+  "afkorting": "OPS",
+  "versie": "oefenmodel-1",
+  "let_op": "Gemaakt uit je eigen samenvatting en het proeftentamen Aldowa (periode 3.1). Onderdelen die niet in de slides stonden ([Aanvulling]) moet je nog controleren in het boek van Wildschut.",
+  "top": {
+    "naam": "Fabriek",
+    "beschrijving": "Alle lagen komen samen: persoonlijkheid, emoties, motivatie, leiderschap, teams en cultuur in één organisatie."
+  },
+  "tentamen": {
+    "vorm": "Open boek, casus",
+    "toetst": ["begrip", "toepassing", "analytisch vermogen"],
+    "kernvraag": "Pas de modellen van organisatiepsychologie toe op een nieuwe case: benoem het begrip, onderbouw met feiten uit de case en leg het gevolg uit.",
+    "taal": "NL",
+    "tijd_minuten": null
+  },
+  "lagen": [
+    {
+      "nr": 1,
+      "id": "h1",
+      "titel": "Persoonlijkheid en fit",
+      "samenvatting": "Persoonlijkheid beschrijf je met HEXACO: Integriteit, Emotionaliteit, Extraversie, Verdraagzaamheid, Consciëntieusheid en Openheid. Fit kent twee niveaus: persoon-job (past iemand bij de taak?) en persoon-organisatie (passen zijn waarden bij die van de organisatie?). ASA, Trait Activation en Situation Strength laten zien dat persoonlijkheid in werk afhangt van de situatie.",
+      "vragen": [
+        {
+          "id": "h1-1",
+          "niveau": 1,
+          "type": "mc",
+          "vraag": "Waar staat de H in HEXACO voor?",
+          "opties": [
+            "Honesty-Humility (integriteit)",
+            "Hardheid",
+            "Helpfulness (behulpzaamheid)",
+            "Hoop"
+          ],
+          "antwoord": 0,
+          "uitleg": "HEXACO is de Big Five (OCEAN) plus een zesde factor: Honesty-Humility, oftewel integriteit. Hoog = oprecht, eerlijk en bescheiden."
+        },
+        {
+          "id": "h1-2",
+          "niveau": 1,
+          "type": "koppel",
+          "vraag": "Koppel elk gedrag aan de HEXACO-factor waarop deze persoon hoog scoort.",
+          "groepen": [
+            "Integriteit (H)",
+            "Emotionaliteit (E)",
+            "Extraversie (X)",
+            "Verdraagzaamheid (A)",
+            "Consciëntieusheid (C)",
+            "Openheid (O)"
+          ],
+          "items": [
+            { "tekst": "Eerlijk en bescheiden; misbruikt vertrouwen niet", "groep": 0 },
+            { "tekst": "Wordt snel nerveus en zoekt steun bij anderen", "groep": 1 },
+            { "tekst": "Praat graag, is enthousiast en assertief", "groep": 2 },
+            { "tekst": "Vergeeft snel en laat ruimte voor anderen", "groep": 3 },
+            { "tekst": "Ordelijk en ijverig; plant alles", "groep": 4 },
+            { "tekst": "Nieuwsgierig en denkt out-of-the-box", "groep": 5 }
+          ],
+          "uitleg": "Let vooral op Emotionaliteit: hoog betekent nerveus en angstig, niet 'gevoelig voor anderen'. Inleven en vergevingsgezind zijn hoort bij Verdraagzaamheid."
+        },
+        {
+          "id": "h1-3",
+          "niveau": 1,
+          "type": "mc",
+          "vraag": "Een medewerker scoort laag op Emotionaliteit. Wat betekent dat?",
+          "opties": [
+            "Hij blijft kalm en stabiel onder stress",
+            "Hij is snel nerveus en angstig",
+            "Hij heeft weinig gevoel voor anderen",
+            "Hij is verlegen en gereserveerd"
+          ],
+          "antwoord": 0,
+          "uitleg": "Laag Emotionaliteit = emotioneel stabiel, kalm in stress. Dit wordt vaak omgedraaid. Weinig gevoel voor anderen hoort bij lage Verdraagzaamheid, verlegen bij lage Extraversie."
+        },
+        {
+          "id": "h1-4",
+          "niveau": 1,
+          "type": "meerdere",
+          "vraag": "Een situatie is 'sterk' door vier C's. Welke zijn dat? Kies alle juiste antwoorden.",
+          "opties": [
+            "Clarity (duidelijkheid)",
+            "Consistency (consistentie)",
+            "Constraints (beperkingen)",
+            "Consequences (gevolgen)",
+            "Creativity (creativiteit)",
+            "Connection (verbinding)"
+          ],
+          "goed": [0, 1, 2, 3],
+          "uitleg": "Een sterke situatie heeft duidelijke regels (clarity), die steeds hetzelfde gelden (consistency), weinig ruimte laten (constraints) en gevolgen hebben (consequences). Dan bepaalt persoonlijkheid het gedrag nauwelijks."
+        },
+        {
+          "id": "h1-5",
+          "niveau": 1,
+          "type": "volgorde",
+          "vraag": "Zet de stappen van de Attraction-Selection-Attrition-theorie (ASA) in de goede volgorde.",
+          "stappen": [
+            "Attraction: mensen voelen zich aangetrokken tot een organisatie die bij hen past",
+            "Selection: de organisatie kiest de mensen die passen",
+            "Attrition: wie toch niet past, vertrekt",
+            "Gevolg: de organisatie wordt steeds homogener"
+          ],
+          "uitleg": "ASA verklaart waarom medewerkers van één organisatie na verloop van tijd op elkaar gaan lijken. Op het tentamen gebruik je het als gevolg: 'zonder dit kenmerk geen fit, dus vertrek via attrition'."
+        },
+        {
+          "id": "h1-6",
+          "niveau": 2,
+          "type": "koppel",
+          "vraag": "Koppel elke situatie aan de theorie die haar het best verklaart.",
+          "groepen": [
+            "Attraction-Selection-Attrition",
+            "Trait Activation",
+            "Situation Strength"
+          ],
+          "items": [
+            { "tekst": "Een reclamebureau trekt vooral creatieve sollicitanten aan, en wie niet past vertrekt binnen een jaar", "groep": 0 },
+            { "tekst": "Na tien jaar lijken alle medewerkers van een start-up sterk op elkaar", "groep": 0 },
+            { "tekst": "Een stille boekhouder blijkt pas assertief als hij een project moet leiden", "groep": 1 },
+            { "tekst": "Een nieuwsgierige medewerker laat zijn openheid pas zien bij een innovatieproject", "groep": 1 },
+            { "tekst": "Op een olieplatform met strenge regels en sancties gedraagt iedereen zich ongeveer hetzelfde", "groep": 2 },
+            { "tekst": "Op een kantoor zonder vaste regels werkt iedereen heel verschillend", "groep": 2 }
+          ],
+          "uitleg": "ASA gaat over wie binnenkomt en wie vertrekt. Trait Activation: een eigenschap toont zich pas als de situatie haar triggert. Situation Strength: sterke situaties onderdrukken verschillen, zwakke situaties laten ze zien."
+        },
+        {
+          "id": "h1-7",
+          "niveau": 2,
+          "type": "mc",
+          "vraag": "Sanne kan het werk van planner uitstekend, maar ze voelt zich niet thuis bij de waarden van het bedrijf: alles draait om winst, en zij wil vooral mensen helpen. Welk niveau van fit ontbreekt?",
+          "opties": [
+            "Niveau 2: persoon-organisatie fit",
+            "Niveau 1: persoon-job fit",
+            "Allebei",
+            "Geen: ze kan het werk, dus de fit is goed"
+          ],
+          "antwoord": 0,
+          "uitleg": "Ze past bij de taak (niveau 1 is goed), maar haar waarden passen niet bij die van de organisatie (niveau 2). Volgens ASA is de kans groot dat ze vertrekt (attrition)."
+        },
+        {
+          "id": "h1-8",
+          "niveau": 3,
+          "type": "casus",
+          "casus": "Installatiebedrijf Klimaatwerk Hendriks heeft 35 monteurs in zelfsturende teams, zonder planner. Monteurs krijgen een bedrijfsbus en een creditcard zonder controle vooraf. Klanten bellen de monteur rechtstreeks. Het werk wisselt elke dag: storingen, en steeds nieuwe warmtepomptechniek. Elke vrijdag bespreekt het team openlijk wat er die week misging. Vorig jaar vertrokken drie nieuwe monteurs binnen een halfjaar. Eén zei: 'Ik mis een baas die zegt wat ik moet doen.' Een ander: 'Ik wil gewoon mijn werk doen, zonder dat vrijdagoverleg.'",
+          "vraag": "Beantwoord drie deelvragen. (a) Noem drie HEXACO-factoren die belangrijk zijn voor fit op niveau 2 (persoon-organisatie). Geef per factor laag of hoog, een feit uit de casus en waarom. (b) Verklaar het vertrek van de nieuwe monteurs met ASA. (c) Is Klimaatwerk een sterke of een zwakke situatie? Wat betekent dat voor de rol van persoonlijkheid?",
+          "modelantwoord": "(a) Integriteit hoog: monteurs krijgen een bus en een creditcard zonder controle. Wie dat vertrouwen misbruikt, past niet bij een bedrijf dat op vertrouwen draait.\nConsciëntieusheid hoog: er is geen planner, dus de monteur moet zelf plannen, zorgvuldig werken en klanten opvolgen.\nOpenheid hoog: het werk wisselt elke dag en de techniek verandert steeds; wie nieuwsgierig is, leert graag bij.\n(Ook goed: Emotionaliteit laag, want je lost zelfstandig storingen op zonder baas om op terug te vallen; of Extraversie gemiddeld tot hoog, want je bespreekt fouten openlijk en praat direct met klanten.)\nIk redeneer vanuit de waarden van het bedrijf (vertrouwen, zelfsturing, openheid), niet vanuit de taak van één monteur: dat is niveau 2.\n(b) ASA: de nieuwe monteurs werden aangetrokken en geselecteerd, maar hun waarden pasten niet. De een wil sturing van een baas, terwijl Klimaatwerk zelfsturend is. De ander wil niet openlijk over fouten praten. Daarom vertrokken ze (attrition). Gevolg: het bedrijf wordt steeds homogener.\n(c) Een zwakke situatie: weinig regels, geen planner en veel eigen keuzes. In een zwakke situatie bepaalt persoonlijkheid sterk het gedrag. Daarom is de fit bij Klimaatwerk extra belangrijk.\nConclusie: Klimaatwerk moet bij de werving letten op integriteit, consciëntieusheid en openheid, en sollicitanten eerlijk vertellen hoe zelfsturend het werk is. Zo vertrekken minder nieuwe monteurs.",
+          "checklist": [
+            "Integriteit hoog, gekoppeld aan de bus en creditcard zonder controle",
+            "Consciëntieusheid hoog, gekoppeld aan zelfsturing zonder planner",
+            "Openheid hoog (of een andere goed onderbouwde factor), gekoppeld aan wisselend werk en nieuwe techniek",
+            "Redeneert vanuit de waarden van het bedrijf (niveau 2), niet vanuit één taak",
+            "ASA: wie niet past vertrekt (attrition), met een voorbeeld van een vertrokken monteur",
+            "Zwakke situatie, dus persoonlijkheid bepaalt het gedrag sterk"
+          ],
+          "nodig": 4,
+          "valkuilen": [
+            {
+              "antwoord": "De monteur moet technisch goed zijn.",
+              "goed": false,
+              "waarom": "Dat is een vaardigheid en hoort bij persoon-job fit (niveau 1). De vraag gaat over persoonlijkheid op niveau 2."
+            },
+            {
+              "antwoord": "Emotionaliteit hoog, want hij moet zich inleven in de klant.",
+              "goed": false,
+              "waarom": "Hoog Emotionaliteit betekent nerveus en angstig. Inlevingsvermogen hoort bij Verdraagzaamheid."
+            },
+            {
+              "antwoord": "Integriteit hoog: hij krijgt een creditcard zonder controle, dus hij mag dat vertrouwen niet misbruiken.",
+              "goed": true,
+              "waarom": "Factor, hoog/laag, feit uit de casus én waarom: zo scoor je een punt."
+            },
+            {
+              "antwoord": "Ze vertrokken omdat ze lui waren.",
+              "goed": false,
+              "waarom": "Geen theorie en geen bewijs uit de casus. Hun uitspraken laten zien dat hun waarden niet pasten: dat is ASA (attrition)."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "eindcasus": {
+    "titel": "De top: Proeftentamen Aldowa",
+    "casus": "Aldowa maakt gevels als maatwerk en werkt zonder managers, met samensturing. Medewerkers krijgen veel vertrouwen en verantwoordelijkheid. Lees de volledige case in het proeftentamen.",
+    "vragen": []
+  }
+}

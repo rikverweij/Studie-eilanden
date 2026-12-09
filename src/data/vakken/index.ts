@@ -3,7 +3,9 @@
 
 import type { Vak } from "./types";
 import kwaData from "./kwa.json";
+import opsData from "./ops.json";
 
 export const kwa = kwaData as Vak;
+export const ops = opsData as Vak;
 
-export const vakken: Vak[] = [kwa];
+export const vakken: Vak[] = [kwa, ops];

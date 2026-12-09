@@ -61,6 +61,14 @@ Een gratis oefensite waarop studenten (eerst mijn opleiding, later misschien and
 - Windows, PowerShell: gebruik `npx.cmd` en `npm.cmd` (npx.ps1 is geblokkeerd).
 - Starten: `npm run dev` → http://localhost:3000
 
+## Obsidian-vault (lesstof)
+- Riks lesstof staat in zijn Obsidian-vault: `C:\Users\rikh0\Documents\Studie-vault` (toegang geregeld via `.claude/settings.local.json`).
+- Opbouw: `00 Start.md`, één map per vak (`KWA`, `FMA`, `OPS`, `BCM`, `AI in Business`, `Methode en Techniek`, `International Business`), per vak `00 <vak> overzicht.md` en één notitie per hoofdstuk (`H1 ...`), plus notities per tentamenvraag.
+- **De vault is de bron van de lesstof; `src/data/vakken/*.json` is de app-versie.** Lees bij het maken of controleren van vragen eerst de vaultnotities van dat vak.
+- Maak je nieuwe vragen voor de app, zet ze dan ook als flashcard in de juiste hoofdstuknotitie, onder `## Flashcards`, in het formaat van de plug-in Spaced Repetition: vraag, dan een regel met alleen `?`, dan het antwoord; kaarten gescheiden door een lege regel; tag `#flashcards/<vak>`.
+- Werk de sectie `## Eigen aantekeningen` nooit zelf bij en verwijder geen notities: dat is Riks eigen werk. Stel wijzigingen daar voor in de chat.
+- Klopt iets in de vault niet met de app (of andersom), meld het en vraag welke versie juist is.
+
 ## Vragen en lesstof
 De echte vragen komen later, uit mijn eigen materiaal (samenvattingen, ppt's, boeken). Vragen moeten **inhoudelijk kloppen**; bij twijfel aan mij vragen in plaats van gokken.
 - **Inhoud en code gescheiden**: elk vak is één JSON-bestand in `src/data/vakken/` (vorm: zie `types.ts`; voorbeeld `kwa.json`). Nieuw vak = nieuw bestand + in `index.ts` zetten.
