@@ -1,6 +1,6 @@
 "use client";
 // Onthoudt je voortgang in het geheugen van je browser ("localStorage"):
-// - welke vragen je al goed hebt (de pion klimt);
+// - welke vakjes je al gehaald hebt (de pion klimt); oude voortgang bevat hier vraag-id's, zie pot.ts;
 // - op welke dagen je elke vraag goed had (voor herhaling, zie herhaling.ts).
 // Later, als er accounts zijn, verhuist dit naar de database (Supabase).
 
@@ -43,34 +43,29 @@ export function useVoortgang(vakCode: string) {
 
   const seintje = () => window.dispatchEvent(new Event(SEINTJE));
 
-  // Vandaag toevoegen aan de goede dagen van een vraag (één keer per dag)
-  const noteerDag = useCallback(
+  // Vraag goed: vandaag toevoegen aan de goede dagen van die vraag (één keer per dag).
+  // We lezen de opslag hier vers, zodat twee keer kort na elkaar opslaan elkaar niet overschrijft.
+  const markeerGoed = useCallback(
     (vraagId: string) => {
       const nu = vandaag();
-      const lijst = dagen[vraagId] ?? [];
+      const alle = lees<Dagen>(localStorage.getItem(dagenSleutel), {});
+      const lijst = alle[vraagId] ?? [];
       if (lijst.includes(nu)) return;
-      localStorage.setItem(dagenSleutel, JSON.stringify({ ...dagen, [vraagId]: [...lijst, nu] }));
-    },
-    [dagen, dagenSleutel],
-  );
-
-  // Nieuw vakje goed: de pion klimt
-  const markeerGehaald = useCallback(
-    (vraagId: string) => {
-      localStorage.setItem(sleutel, JSON.stringify([...new Set(gehaald).add(vraagId)]));
-      noteerDag(vraagId);
+      localStorage.setItem(dagenSleutel, JSON.stringify({ ...alle, [vraagId]: [...lijst, nu] }));
       seintje();
     },
-    [gehaald, noteerDag, sleutel],
+    [dagenSleutel],
   );
 
-  // Herhaalvraag goed: alleen de datum noteren
-  const markeerHerhaald = useCallback(
-    (vraagId: string) => {
-      noteerDag(vraagId);
+  // Rondje van een vakje af: de pion klimt
+  const markeerVakje = useCallback(
+    (vakjeId: string) => {
+      const alle = lees<string[]>(localStorage.getItem(sleutel), []);
+      if (alle.includes(vakjeId)) return;
+      localStorage.setItem(sleutel, JSON.stringify([...alle, vakjeId]));
       seintje();
     },
-    [noteerDag],
+    [sleutel],
   );
 
   const reset = useCallback(() => {
@@ -79,5 +74,5 @@ export function useVoortgang(vakCode: string) {
     seintje();
   }, [sleutel, dagenSleutel]);
 
-  return { gehaald, dagen, markeerGehaald, markeerHerhaald, reset };
+  return { gehaald, dagen, markeerGoed, markeerVakje, reset };
 }

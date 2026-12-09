@@ -6,7 +6,7 @@
 
 import { useState } from "react";
 import type { CasusVraag, MeerkeuzeVraag, Vraag } from "@/data/vakken/types";
-import { Koppelen, MeerdereGoed, Volgorde } from "./VraagVormen";
+import { hussel, Koppelen, MeerdereGoed, Volgorde } from "./VraagVormen";
 
 export type VraagProps = {
   vraag: Vraag;
@@ -15,6 +15,7 @@ export type VraagProps = {
   onGoed: () => void; // vraag goed: pion mag verder
   onSluit: () => void;
   goedTekst?: string; // tekst bij een goed antwoord (standaard: "je pion klimt een vakje")
+  onFout?: () => void; // seintje: dit antwoord was fout (telt dan niet als "gekend" voor herhaling)
 };
 
 export function VraagKaart(props: VraagProps) {
@@ -117,15 +118,18 @@ export function Uitslag({
 
 // ---------- Meerkeuze ----------
 
-function Meerkeuze({ vraag, onGoed, onSluit, goedTekst }: VraagProps & { vraag: MeerkeuzeVraag }) {
+function Meerkeuze({ vraag, onGoed, onSluit, goedTekst, onFout }: VraagProps & { vraag: MeerkeuzeVraag }) {
   const [gekozen, setGekozen] = useState<number | null>(null);
+  // De antwoorden in een vaste, gehusselde volgorde tonen, zodat het goede antwoord niet steeds bij A staat
+  const [volgorde] = useState(() => hussel(vraag.opties.map((_, i) => i), vraag.id));
   const klaar = gekozen !== null;
   const goed = gekozen === vraag.antwoord;
 
   return (
     <div className="mt-4">
       <div className="flex flex-col gap-2">
-        {vraag.opties.map((optie, i) => {
+        {volgorde.map((i, plek) => {
+          const optie = vraag.opties[i];
           // kleur van de knop na het antwoorden: groen = juiste antwoord, rood = jouw foute keuze
           let stijl = "border-slate-200 hover:border-slate-400 hover:bg-slate-50";
           if (klaar && i === vraag.antwoord) stijl = "border-emerald-500 bg-emerald-50";
@@ -134,10 +138,14 @@ function Meerkeuze({ vraag, onGoed, onSluit, goedTekst }: VraagProps & { vraag: 
           return (
             <button
               key={i}
-              onClick={() => !klaar && setGekozen(i)}
+              onClick={() => {
+                if (klaar) return;
+                setGekozen(i);
+                if (i !== vraag.antwoord) onFout?.();
+              }}
               className={`rounded-xl border-2 px-4 py-3 text-left text-sm text-slate-800 transition ${stijl}`}
             >
-              <span className="mr-2 font-semibold text-slate-500">{String.fromCharCode(65 + i)}</span>
+              <span className="mr-2 font-semibold text-slate-500">{String.fromCharCode(65 + plek)}</span>
               {optie}
             </button>
           );
@@ -150,7 +158,7 @@ function Meerkeuze({ vraag, onGoed, onSluit, goedTekst }: VraagProps & { vraag: 
 
 // ---------- Open vraag (casus) met checklist ----------
 
-function Casus({ vraag, onGoed, onSluit, goedTekst }: VraagProps & { vraag: CasusVraag }) {
+function Casus({ vraag, onGoed, onSluit, goedTekst, onFout }: VraagProps & { vraag: CasusVraag }) {
   const [antwoord, setAntwoord] = useState("");
   const [fout, setFout] = useState("");
   const [toonModel, setToonModel] = useState(false);
@@ -225,7 +233,13 @@ function Casus({ vraag, onGoed, onSluit, goedTekst }: VraagProps & { vraag: Casu
               ))}
             </ul>
             {!beoordeeld && (
-              <button onClick={() => setBeoordeeld(true)} className={`mt-3 ${knopDonker}`}>
+              <button
+                onClick={() => {
+                  setBeoordeeld(true);
+                  if (!gehaald) onFout?.();
+                }}
+                className={`mt-3 ${knopDonker}`}
+              >
                 Klaar met aanvinken
               </button>
             )}

@@ -7,7 +7,7 @@ import { Uitslag, knopDonker, type VraagProps } from "./VraagKaart";
 
 // Husselt een lijst altijd op dezelfde manier (op basis van de vraag-id),
 // en zorgt dat de gehusselde volgorde niet toevallig al goed is.
-function hussel<T>(lijst: T[], zaad: string): T[] {
+export function hussel<T>(lijst: T[], zaad: string): T[] {
   let s = [...zaad].reduce((a, c) => (a * 31 + c.charCodeAt(0)) % 2147483647, 7) || 1;
   const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
   const kopie = [...lijst];
@@ -21,7 +21,7 @@ function hussel<T>(lijst: T[], zaad: string): T[] {
 
 // ---------- Koppelen ----------
 
-export function Koppelen({ vraag, onGoed, onSluit, goedTekst }: VraagProps & { vraag: KoppelVraag }) {
+export function Koppelen({ vraag, onGoed, onSluit, goedTekst, onFout }: VraagProps & { vraag: KoppelVraag }) {
   const [volgorde] = useState(() => hussel(vraag.items.map((_, i) => i), vraag.id));
   const [keuzes, setKeuzes] = useState<(number | null)[]>(() => vraag.items.map(() => null));
   const [klaar, setKlaar] = useState(false);
@@ -35,6 +35,7 @@ export function Koppelen({ vraag, onGoed, onSluit, goedTekst }: VraagProps & { v
       return;
     }
     setKlaar(true);
+    if (!allesGoed) onFout?.();
   }
 
   return (
@@ -95,7 +96,7 @@ export function Koppelen({ vraag, onGoed, onSluit, goedTekst }: VraagProps & { v
 
 // ---------- Volgorde ----------
 
-export function Volgorde({ vraag, onGoed, onSluit, goedTekst }: VraagProps & { vraag: VolgordeVraag }) {
+export function Volgorde({ vraag, onGoed, onSluit, goedTekst, onFout }: VraagProps & { vraag: VolgordeVraag }) {
   const [lijst, setLijst] = useState(() => hussel(vraag.stappen, vraag.id));
   const [klaar, setKlaar] = useState(false);
   const allesGoed = lijst.every((s, i) => s === vraag.stappen[i]);
@@ -136,7 +137,13 @@ export function Volgorde({ vraag, onGoed, onSluit, goedTekst }: VraagProps & { v
         );
       })}
       {!klaar ? (
-        <button onClick={() => setKlaar(true)} className={`mt-1 self-start ${knopDonker}`}>
+        <button
+          onClick={() => {
+            setKlaar(true);
+            if (!allesGoed) onFout?.();
+          }}
+          className={`mt-1 self-start ${knopDonker}`}
+        >
           Controleer
         </button>
       ) : (
@@ -155,8 +162,9 @@ export function Volgorde({ vraag, onGoed, onSluit, goedTekst }: VraagProps & { v
 
 // ---------- Meerdere goed ----------
 
-export function MeerdereGoed({ vraag, onGoed, onSluit, goedTekst }: VraagProps & { vraag: MeerdereVraag }) {
+export function MeerdereGoed({ vraag, onGoed, onSluit, goedTekst, onFout }: VraagProps & { vraag: MeerdereVraag }) {
   const [aan, setAan] = useState<boolean[]>(() => vraag.opties.map(() => false));
+  const [volgorde] = useState(() => hussel(vraag.opties.map((_, i) => i), vraag.id));
   const [klaar, setKlaar] = useState(false);
   const [fout, setFout] = useState("");
   const allesGoed = aan.every((a, i) => a === vraag.goed.includes(i));
@@ -167,12 +175,14 @@ export function MeerdereGoed({ vraag, onGoed, onSluit, goedTekst }: VraagProps &
       return;
     }
     setKlaar(true);
+    if (!allesGoed) onFout?.();
   }
 
   return (
     <div className="mt-4 flex flex-col gap-2">
       <p className="text-xs text-slate-500">Er kunnen meerdere antwoorden goed zijn.</p>
-      {vraag.opties.map((optie, i) => {
+      {volgorde.map((i) => {
+        const optie = vraag.opties[i];
         const hoortAan = vraag.goed.includes(i);
         let stijl = aan[i] ? "border-slate-900 bg-slate-50" : "border-slate-200 hover:border-slate-400";
         if (klaar && hoortAan) stijl = "border-emerald-500 bg-emerald-50";

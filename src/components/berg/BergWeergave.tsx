@@ -1,100 +1,132 @@
 "use client";
 // De berg met alles eromheen: titel, voortgang, de vraagkaart en het infopaneel van de top.
 
-import { useMemo, useState, useSyncExternalStore } from "react";
+import { useMemo, useRef, useState, useSyncExternalStore } from "react";
 import type { Vak, Vraag } from "@/data/vakken/types";
 import { useVoortgang } from "@/lib/voortgang";
-import { isBeklommen, moetHerhalen, vandaag } from "@/lib/herhaling";
+import { moetHerhalen, vandaag } from "@/lib/herhaling";
+import { aantalVakjes, laagBeklommen, trekRondje, vakjeId, vakjesGehaald, VRAGEN_PER_RONDJE } from "@/lib/pot";
 import { Berg3D, LAAGKLEUREN } from "./Berg3D";
 import { VraagKaart } from "./VraagKaart";
 
 const geenAbonnement = () => () => {};
 
-// Na hoeveel nieuwe vakjes er (als het kan) een herhaalvraag tussendoor komt
+// Na hoeveel nieuwe vakjes er (als het kan) een herhaalrondje tussendoor komt
 const HERHAAL_ELKE = 2;
 
-// Wat er geopend is: een nieuw vakje, een herhaalvraag, de top, of een melding
+// Een vraag in een rondje, met het hoofdstuk (laag) waar hij uit komt
+type RondjeVraag = { vraag: Vraag; laag: number };
+
+// Wat er geopend is: een rondje van een vakje, een herhaalrondje, de top, of een melding.
+// "nr" = bij welke vraag van het rondje je bent.
 type Gekozen =
-  | { soort: "vakje"; index: number }
-  | { soort: "herhaal"; index: number }
+  | { soort: "vakje"; index: number; vragen: RondjeVraag[]; nr: number }
+  | { soort: "herhaal"; vragen: RondjeVraag[]; nr: number }
   | { soort: "top" }
   | { soort: "slot"; index: number }
   | null;
 
 export function BergWeergave({ vak }: { vak: Vak }) {
   const [gekozen, setGekozen] = useState<Gekozen>(null);
-  const { gehaald, dagen, markeerGehaald, markeerHerhaald, reset } = useVoortgang(vak.afkorting.toLowerCase());
+  const { gehaald, dagen, markeerGoed, markeerVakje, reset } = useVoortgang(vak.afkorting.toLowerCase());
   const [teller, setTeller] = useState(0); // nieuwe vakjes sinds de laatste herhaling
+  const recent = useRef(new Set<string>()); // vragen die je deze sessie al kreeg (liever niet meteen weer)
+  const fout = useRef(new Set<string>()); // vragen die je in dit rondje eerst fout had
   // De datum van vandaag pas in de browser lezen (op de server is er nog geen "vandaag" van de bezoeker)
   const nu = useSyncExternalStore(geenAbonnement, vandaag, () => null);
 
-  // Alle vragen achter elkaar, in de volgorde van het pad (laag 1, laag 2, ...).
-  // Binnen een laag: eerst basis (niveau 1), dan toepassen (2), dan analyseren (3).
+  // Het pad: per laag een vast aantal vakjes (laag 1, laag 2, ...). Elk vakje trekt een rondje uit de pot.
   const pad = useMemo(
-    () =>
-      vak.lagen.flatMap((laag, l) =>
-        [...laag.vragen]
-          .sort((a, b) => (a.niveau ?? 2) - (b.niveau ?? 2))
-          .map((vraag, n) => ({ vraag, laag: l, nummer: n })),
-      ),
+    () => vak.lagen.flatMap((laag, l) => Array.from({ length: aantalVakjes(laag) }, (_, k) => ({ laag: l, k }))),
     [vak],
   );
-  const vragenPerLaag = useMemo(() => vak.lagen.map((l) => l.vragen.length), [vak]);
+  const vakjesPerLaag = useMemo(() => vak.lagen.map(aantalVakjes), [vak]);
 
-  const gehaaldLijst = pad.map((p) => gehaald.has(p.vraag.id));
+  const perLaag = vak.lagen.map((laag) => vakjesGehaald(laag, gehaald));
+  const gehaaldLijst = perLaag.flat();
   // De pion staat op het eerste vakje dat je nog niet gehaald hebt
   const eersteOpen = gehaaldLijst.indexOf(false);
   const pionIndex = eersteOpen === -1 ? pad.length - 1 : eersteOpen;
   const aantalGehaald = gehaaldLijst.filter(Boolean).length;
   const alles = eersteOpen === -1;
 
-  // Welke vragen die je al had, zijn vandaag weer aan de beurt? (laagste hoofdstuk eerst)
-  const teHerhalen = pad.flatMap((p, i) => (nu && gehaaldLijst[i] && moetHerhalen(dagen[p.vraag.id], nu) ? [i] : []));
-  // Een hoofdstuk is beklommen als je elke vraag op meerdere dagen goed had
-  const beklommen = vak.lagen.map((_, l) => pad.filter((p) => p.laag === l).every((p) => isBeklommen(dagen[p.vraag.id])));
+  // Vragen die je al eens goed had en die vandaag weer aan de beurt zijn (laagste hoofdstuk eerst)
+  const teHerhalen: RondjeVraag[] = nu
+    ? vak.lagen.flatMap((laag, l) =>
+        laag.vragen
+          .filter((v) => (dagen[v.id]?.length ?? 0) > 0 && moetHerhalen(dagen[v.id], nu))
+          .map((vraag) => ({ vraag, laag: l })),
+      )
+    : [];
+  const beklommen = vak.lagen.map((laag, l) => laagBeklommen(laag, perLaag[l], dagen));
   const aantalBeklommen = beklommen.filter(Boolean).length;
+  const potTotaal = vak.lagen.reduce((som, laag) => som + laag.vragen.length, 0);
+  const potGeoefend = vak.lagen.reduce((som, laag) => som + laag.vragen.filter((v) => dagen[v.id]?.length).length, 0);
+
+  function startVakje(index: number) {
+    const { laag, k } = pad[index];
+    const vragen = trekRondje(vak.lagen[laag], k, dagen, recent.current);
+    if (vragen.length === 0) return;
+    vragen.forEach((v) => recent.current.add(v.id));
+    fout.current.clear();
+    setGekozen({ soort: "vakje", index, vragen: vragen.map((vraag) => ({ vraag, laag })), nr: 0 });
+  }
+
+  function startHerhaal(lijst: RondjeVraag[]) {
+    fout.current.clear();
+    setGekozen({ soort: "herhaal", vragen: lijst.slice(0, VRAGEN_PER_RONDJE), nr: 0 });
+  }
 
   function kiesVakje(index: number) {
     // Je mag vakjes opnieuw spelen die je al had, en het vakje waar je pion staat.
     // Verder vooruit springen mag niet: eerst klimmen!
-    if (index <= pionIndex || gehaaldLijst[index]) setGekozen({ soort: "vakje", index });
+    if (index <= pionIndex || gehaaldLijst[index]) startVakje(index);
     else setGekozen({ soort: "slot", index });
   }
 
-  // Kies wat er na een goed antwoord komt: een herhaalvraag of het volgende nieuwe vakje.
-  // "net" = de vraag die je net goed had (die slaan we over).
-  function gaVerder(nieuweTeller: number, net?: string) {
-    const herhaal = teHerhalen.filter((i) => pad[i].vraag.id !== net);
-    const open = gehaaldLijst.findIndex((g, i) => !g && pad[i].vraag.id !== net);
+  // Kies wat er na een rondje komt: een herhaalrondje of het volgende nieuwe vakje.
+  // "netVragen" en "netVakje" = wat je net af had (de opslag is in deze klik nog niet bijgewerkt).
+  function gaVerder(nieuweTeller: number, netVragen: string[] = [], netVakje = -1) {
+    const herhaal = teHerhalen.filter((h) => !netVragen.includes(h.vraag.id));
+    const open = gehaaldLijst.findIndex((g, i) => !g && i !== netVakje);
     if (herhaal.length > 0 && (nieuweTeller >= HERHAAL_ELKE || open === -1)) {
       setTeller(0);
-      setGekozen({ soort: "herhaal", index: herhaal[0] });
+      startHerhaal(herhaal);
     } else {
       setTeller(nieuweTeller);
-      setGekozen(open === -1 ? null : { soort: "vakje", index: open });
+      if (open === -1) setGekozen(null);
+      else startVakje(open);
     }
   }
 
+  // Vraag goed: noteer hem (alleen als hij de eerste keer goed was) en ga naar de volgende vraag van het rondje
   function volgende() {
-    if (gekozen?.soort === "vakje") {
-      const id = pad[gekozen.index].vraag.id;
-      markeerGehaald(id);
-      gaVerder(teller + 1, id);
-    } else if (gekozen?.soort === "herhaal") {
-      const id = pad[gekozen.index].vraag.id;
-      markeerHerhaald(id);
-      gaVerder(0, id);
+    if (gekozen?.soort !== "vakje" && gekozen?.soort !== "herhaal") return;
+    const huidig = gekozen.vragen[gekozen.nr];
+    if (!fout.current.has(huidig.vraag.id)) markeerGoed(huidig.vraag.id);
+    if (gekozen.nr + 1 < gekozen.vragen.length) {
+      setGekozen({ ...gekozen, nr: gekozen.nr + 1 });
+      return;
+    }
+    const ids = gekozen.vragen.map((v) => v.vraag.id);
+    if (gekozen.soort === "vakje") {
+      const { laag, k } = pad[gekozen.index];
+      markeerVakje(vakjeId(vak.lagen[laag], k));
+      gaVerder(teller + 1, ids, gekozen.index);
+    } else {
+      gaVerder(0, ids);
     }
   }
 
-  const gekozenLaag =
-    gekozen?.soort === "vakje" || gekozen?.soort === "herhaal"
-      ? pad[gekozen.index].laag : gekozen?.soort === "top" ? "top" : null;
+  const rondje = gekozen?.soort === "vakje" || gekozen?.soort === "herhaal" ? gekozen : null;
+  const huidig = rondje ? rondje.vragen[rondje.nr] : null;
+  const laatsteVraag = rondje ? rondje.nr + 1 === rondje.vragen.length : false;
+  const gekozenLaag = huidig ? huidig.laag : gekozen?.soort === "top" ? "top" : null;
 
   return (
     <div className="relative h-full w-full">
       <Berg3D
-        vragenPerLaag={vragenPerLaag}
+        vragenPerLaag={vakjesPerLaag}
         gehaald={gehaaldLijst}
         beklommen={beklommen}
         pionIndex={pionIndex}
@@ -114,6 +146,9 @@ export function BergWeergave({ vak }: { vak: Vak }) {
           <div className="h-full rounded-full bg-emerald-400 transition-all" style={{ width: `${(aantalGehaald / pad.length) * 100}%` }} />
         </div>
         <p className="mt-1.5 text-xs text-slate-300">
+          {potGeoefend}/{potTotaal} vragen uit de pot goed gehad
+        </p>
+        <p className="text-xs text-slate-300">
           {aantalBeklommen}/{vak.lagen.length} beklommen
           {teHerhalen.length > 0 && <span className="text-amber-200"> · {teHerhalen.length} te herhalen</span>}
         </p>
@@ -141,7 +176,7 @@ export function BergWeergave({ vak }: { vak: Vak }) {
             )}
             {alles && teHerhalen.length > 0 && (
               <button
-                onClick={() => setGekozen({ soort: "herhaal", index: teHerhalen[0] })}
+                onClick={() => startHerhaal(teHerhalen)}
                 className="rounded-full bg-amber-300 px-6 py-3 text-base font-semibold text-slate-900 shadow-lg hover:bg-amber-200"
               >
                 Herhalen ({teHerhalen.length})
@@ -162,23 +197,20 @@ export function BergWeergave({ vak }: { vak: Vak }) {
         </div>
       )}
 
-      {gekozen?.soort === "vakje" && (
+      {rondje && huidig && (
         <VraagKaart
-          vraag={pad[gekozen.index].vraag}
-          kop={`H${pad[gekozen.index].laag + 1} · ${vak.lagen[pad[gekozen.index].laag].titel}`}
-          kleur={LAAGKLEUREN[pad[gekozen.index].laag % LAAGKLEUREN.length]}
+          vraag={huidig.vraag}
+          kop={`${rondje.soort === "herhaal" ? "Herhaling · " : ""}H${huidig.laag + 1} · ${vak.lagen[huidig.laag].titel} · ${rondje.nr + 1}/${rondje.vragen.length}`}
+          kleur={LAAGKLEUREN[huidig.laag % LAAGKLEUREN.length]}
+          goedTekst={
+            !laatsteVraag
+              ? "Goed! Op naar de volgende vraag."
+              : rondje.soort === "vakje"
+                ? "Goed! Rondje klaar: je pion klimt een vakje."
+                : "Goed, dit weet je nog! Deze vragen komen later nog eens terug."
+          }
           onGoed={volgende}
-          onSluit={() => setGekozen(null)}
-        />
-      )}
-
-      {gekozen?.soort === "herhaal" && (
-        <VraagKaart
-          vraag={pad[gekozen.index].vraag}
-          kop={`Herhaling · H${pad[gekozen.index].laag + 1} · ${vak.lagen[pad[gekozen.index].laag].titel}`}
-          kleur={LAAGKLEUREN[pad[gekozen.index].laag % LAAGKLEUREN.length]}
-          goedTekst="Goed, dit weet je nog! Deze vraag komt later nog eens terug."
-          onGoed={volgende}
+          onFout={() => fout.current.add(huidig.vraag.id)}
           onSluit={() => setGekozen(null)}
         />
       )}

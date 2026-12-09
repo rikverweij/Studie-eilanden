@@ -1,8 +1,8 @@
 {
   "vak": "Kwaliteitsmanagement",
   "afkorting": "KWA",
-  "versie": "oefenmodel-1",
-  "let_op": "Inhoud is opgesteld op basis van je samenvatting en studiegids P3.1 en algemene vakkennis. Controleer begrippen en paginanummers tegen je eigen boek voordat je ervan leert.",
+  "versie": "herkansing-1",
+  "let_op": "Gebaseerd op je boeksamenvatting P3.1 (H1–H7, met blz.), je 12 oefenvragen met modelantwoorden en je audit-document. Waar iets uit algemene vakkennis komt of je bronnen elkaar tegenspreken, staat dat in de twijfellijst.",
   "top": {
     "naam": "Verkeerstoren containerterminal Maasvlakte",
     "beschrijving": "Alle lagen komen samen: veiligheid van kranen en personeel, Arbo, milieu, ISO-certificering en procesbesturing."
@@ -25,6 +25,7 @@
       "id": "h1",
       "titel": "SHEQ en historie",
       "samenvatting": "SHEQ staat voor Safety, Health, Environment en Quality. Bedrijven brengen deze vier gebieden steeds vaker onder in één geïntegreerd managementsysteem, omdat de normen dezelfde opbouw hebben (beleid, risico's, PDCA, audits).",
+      "vakjes": 4,
       "vragen": [
         {
           "id": "h1-1",
@@ -107,6 +108,335 @@
               "waarom": "Dit is het analytische punt: het probleem zit in conflicterende doelen en cultuur, niet in papier."
             }
           ]
+        },
+        {
+          "id": "h1-5",
+          "niveau": 1,
+          "type": "meerdere",
+          "vraag": "Kwaliteitszorg, Arbo en milieuzorg hebben volgens je boek zeven belangrijke overeenkomsten. Welke horen daarbij? Kies alle juiste antwoorden.",
+          "opties": [
+            "Procesbeheersing",
+            "Standaardisatie",
+            "Winstmaximalisatie",
+            "Advisering",
+            "Evaluatie",
+            "Een wettelijke plicht tot certificering"
+          ],
+          "goed": [
+            0,
+            1,
+            3,
+            4
+          ],
+          "uitleg": "De zeven overeenkomsten: procesbeheersing, procedures, oplossingsmethodieken, advisering, standaardisatie, borging en evaluatie (boek blz. 10–13). Winst en een certificeringsplicht horen er niet bij."
+        },
+        {
+          "id": "h1-6",
+          "niveau": 1,
+          "type": "mc",
+          "vraag": "Wat betekent 'borging' in de kwaliteitszorg?",
+          "opties": [
+            "Een borgsom die de klant vooraf betaalt",
+            "Een stelsel van activiteiten dat bewijs levert en zekerheid geeft dat de afgesproken werkzaamheden ook echt worden uitgevoerd",
+            "Het eenmalig behalen van een certificaat",
+            "Het opsporen van de schuldige na een fout"
+          ],
+          "antwoord": 1,
+          "uitleg": "Borging = vastleggen hoe je je toezeggingen nakomt (doelen, kritische processen, taken en verantwoordelijkheden) en aantonen dat het ook gebeurt (boek blz. 8–9 en 13)."
+        },
+        {
+          "id": "h1-7",
+          "niveau": 1,
+          "type": "koppel",
+          "vraag": "Koppel elke omschrijving aan het juiste begrip.",
+          "groepen": [
+            "Visie",
+            "Missie",
+            "Principes",
+            "Strategie",
+            "Concept"
+          ],
+          "items": [
+            {
+              "tekst": "Hoe de leiding de nabije toekomst ziet; een kader voor alle activiteiten",
+              "groep": 0
+            },
+            {
+              "tekst": "Werkterrein, activiteiten en toegevoegde waarde; voor een lange reeks van jaren",
+              "groep": 1
+            },
+            {
+              "tekst": "Gebaseerd op de heersende waarden en normen in de organisatie",
+              "groep": 2
+            },
+            {
+              "tekst": "Wat de organisatie in een bepaalde periode wil bereiken, gekozen uit alternatieven",
+              "groep": 3
+            },
+            {
+              "tekst": "Nadere uitwerking van de strategie in denkbeelden, principes en beleidsregels",
+              "groep": 4
+            }
+          ],
+          "uitleg": "Visie = missie + principes. De strategie maakt daar doelen voor een periode van; het concept werkt de strategie verder uit (boek blz. 17–20)."
+        },
+        {
+          "id": "h1-8",
+          "niveau": 1,
+          "type": "mc",
+          "vraag": "Hoe hangen visie, missie en principes volgens je boek samen?",
+          "opties": [
+            "Visie = missie + principes",
+            "Missie = visie + strategie",
+            "Principes = visie + missie",
+            "Ze staan los van elkaar"
+          ],
+          "antwoord": 0,
+          "uitleg": "De visie bestaat uit de missie (wat doen we, voor wie, met welke toegevoegde waarde) en de principes (waarden en normen) (boek blz. 17)."
+        },
+        {
+          "id": "h1-9",
+          "niveau": 1,
+          "type": "mc",
+          "vraag": "Wat is het verschil tussen waarden en normen?",
+          "opties": [
+            "Waarden zijn wettelijk vastgelegd, normen niet",
+            "Waarden zijn collectief gedeelde opvattingen over wat juist en wenselijk is; normen zijn de gedragsregels die daaruit voortkomen",
+            "Normen zijn opvattingen, waarden zijn regels",
+            "Er is geen verschil"
+          ],
+          "antwoord": 1,
+          "uitleg": "Waarden worden concreet gemaakt in normen. Voorbeeld: waarde 'veiligheid', norm 'we lopen nooit onder een hangende last' (boek blz. 18)."
+        },
+        {
+          "id": "h1-10",
+          "niveau": 1,
+          "type": "mc",
+          "vraag": "Waar staat SMART voor in je boek?",
+          "opties": [
+            "Specifiek, Meetbaar, Acceptabel, Realistisch, Tijdsgebonden",
+            "Snel, Meetbaar, Actueel, Relevant, Transparant",
+            "Specifiek, Motiverend, Afrekenbaar, Rendabel, Tijdig",
+            "Strategisch, Meetbaar, Ambitieus, Realistisch, Tastbaar"
+          ],
+          "antwoord": 0,
+          "uitleg": "Doelstellingen in de strategie worden vaak SMART geformuleerd (boek blz. 20)."
+        },
+        {
+          "id": "h1-11",
+          "niveau": 1,
+          "type": "koppel",
+          "vraag": "Het verbeteren van SHEQ rust op vijf principes. Koppel elke omschrijving aan het juiste principe.",
+          "groepen": [
+            "Planning",
+            "Meten",
+            "Normen",
+            "Inspectie",
+            "Terugkoppeling"
+          ],
+          "items": [
+            {
+              "tekst": "Vooraf vastleggen welke activiteiten nodig zijn, wie, wanneer en met welk doel",
+              "groep": 0
+            },
+            {
+              "tekst": "Registreren hoe vaak iets voorkomt en vergelijken met een standaard",
+              "groep": 1
+            },
+            {
+              "tekst": "Een gezamenlijk vastgestelde maat of procedure om te bepalen of iets voldoet",
+              "groep": 2
+            },
+            {
+              "tekst": "Onderzoeken of een product of dienst aan de eisen voldoet, tijdens of na de productie",
+              "groep": 3
+            },
+            {
+              "tekst": "De medewerker laten weten in welke mate aan de specificaties is voldaan",
+              "groep": 4
+            }
+          ],
+          "uitleg": "Planning, meten, normen, inspectie en terugkoppeling vormen samen de basis van het verbeterproces (boek blz. 21–22)."
+        },
+        {
+          "id": "h1-12",
+          "niveau": 1,
+          "type": "mc",
+          "vraag": "Wat is het Brzo?",
+          "opties": [
+            "Het Besluit risico's zware ongevallen: bedrijven met veel gevaarlijke stoffen vallen onder een strenger regime",
+            "Een ISO-norm voor brandveiligheid",
+            "Het bedrijfsregister van zorginstellingen",
+            "Een certificaat voor bedrijfshulpverleners"
+          ],
+          "antwoord": 0,
+          "uitleg": "Afhankelijk van de opgeslagen hoeveelheid gevaarlijke stoffen valt een bedrijf onder het Brzo, met strengere maatregelen (boek blz. 5–6)."
+        },
+        {
+          "id": "h1-13",
+          "niveau": 1,
+          "type": "mc",
+          "vraag": "Hoe omschrijft je boek kwaliteitszorg?",
+          "opties": [
+            "Het eindcontroleren van alle producten",
+            "Het aansturen van een continu verbeteringsproces om aan de kwaliteitseisen van de klant te voldoen",
+            "Het behalen van een ISO 9001-certificaat",
+            "Het zo goedkoop mogelijk produceren"
+          ],
+          "antwoord": 1,
+          "uitleg": "Het gaat steeds om de relatie tussen de doelstellingen van de organisatie, haar ambities en de borging daarvan via beleid (boek blz. 8)."
+        },
+        {
+          "id": "h1-14",
+          "niveau": 1,
+          "type": "mc",
+          "vraag": "Waarom maken organisaties bij SHEQ vaak gebruik van deskundigen (advisering)?",
+          "opties": [
+            "Omdat deskundigen goedkoper zijn dan eigen personeel",
+            "Omdat de kennis vaak ontbreekt, en omdat men bij Arbo en milieu verplicht is de aanwijzingen van een deskundige op te volgen",
+            "Omdat ISO dat voorschrijft",
+            "Omdat medewerkers geen mening mogen hebben"
+          ],
+          "antwoord": 1,
+          "uitleg": "Boek blz. 12: kennis ontbreekt vaak in de organisatie, en bij Arbo- en milieusystemen is het opvolgen van deskundige aanwijzingen verplicht."
+        },
+        {
+          "id": "h1-15",
+          "niveau": 2,
+          "type": "mc",
+          "vraag": "Groothandel Bouwvak schrijft: 'Wij leveren binnen 24 uur bouwmaterialen aan aannemers in Zuid-Holland. Particulieren bedienen wij niet.' Wat is dit?",
+          "opties": [
+            "Een missie",
+            "Een strategie",
+            "Een concept",
+            "Een norm"
+          ],
+          "antwoord": 0,
+          "uitleg": "Een missie beschrijft het werkterrein, de activiteiten en de toegevoegde waarde (binnen 24 uur), en ook welke doelgroepen je níet bedient. Het geldt voor lange tijd en heeft geen periode of meetbaar doel zoals een strategie."
+        },
+        {
+          "id": "h1-16",
+          "niveau": 2,
+          "type": "meerdere",
+          "vraag": "Een directeur zegt: 'We willen de klanttevredenheid flink verbeteren.' Welke SMART-letters ontbreken zeker? Kies alle juiste antwoorden.",
+          "opties": [
+            "Specifiek (welke klanten, welk aspect?)",
+            "Meetbaar (van welk cijfer naar welk cijfer?)",
+            "Tijdsgebonden (wanneer?)",
+            "Geen: het doel is al SMART"
+          ],
+          "goed": [
+            0,
+            1,
+            2
+          ],
+          "uitleg": "'Flink verbeteren' is niet specifiek, niet meetbaar en heeft geen datum. SMART zou zijn: 'De klanttevredenheid van zakelijke klanten stijgt van 6,8 naar 7,5 vóór 1 juli 2027, gemeten met het KTO.'"
+        },
+        {
+          "id": "h1-17",
+          "niveau": 2,
+          "type": "koppel",
+          "vraag": "Bij Hotel De Linde gebeurt het volgende. Koppel elke situatie aan het SHEQ-principe dat erbij hoort.",
+          "groepen": [
+            "Planning",
+            "Meten",
+            "Normen",
+            "Inspectie",
+            "Terugkoppeling"
+          ],
+          "items": [
+            {
+              "tekst": "Vooraf wordt vastgelegd wie in maart welke verbeteractie uitvoert",
+              "groep": 0
+            },
+            {
+              "tekst": "Elke week wordt geteld hoeveel klachten over de schoonmaak binnenkomen",
+              "groep": 1
+            },
+            {
+              "tekst": "Afgesproken wordt dat een kamer binnen 25 minuten schoon en compleet moet zijn",
+              "groep": 2
+            },
+            {
+              "tekst": "De huishoudelijk leidinggevende controleert steekproefsgewijs 1 op de 10 kamers",
+              "groep": 3
+            },
+            {
+              "tekst": "De schoonmaker hoort meteen welke punten op zijn kamers goed en fout waren",
+              "groep": 4
+            }
+          ],
+          "uitleg": "De vijf principes vormen samen een verbetercyclus: plannen, meten tegen een norm, inspecteren en de medewerker laten weten hoe hij het deed."
+        },
+        {
+          "id": "h1-18",
+          "niveau": 2,
+          "type": "koppel",
+          "vraag": "Koppel elke situatie aan de overeenkomst van SHEQ-zorgsystemen die erbij hoort.",
+          "groepen": [
+            "Procesbeheersing",
+            "Standaardisatie",
+            "Advisering",
+            "Evaluatie"
+          ],
+          "items": [
+            {
+              "tekst": "Een timmerfabriek investeert in een nieuwe afzuiginstallatie en traint de medewerkers erin",
+              "groep": 0
+            },
+            {
+              "tekst": "Alle heftruckchauffeurs gebruiken dezelfde checklist voordat ze gaan rijden",
+              "groep": 1
+            },
+            {
+              "tekst": "Een milieudeskundige adviseert over de omgevingsvergunning",
+              "groep": 2
+            },
+            {
+              "tekst": "Na zes maanden wordt met management en medewerkers besproken of de nieuwe werkwijze minder ongevallen gaf",
+              "groep": 3
+            }
+          ],
+          "uitleg": "Procesbeheersing = investeren in techniek en werkprocessen. Standaardisatie = werken in een vaste volgorde. Advisering = deskundigen inschakelen. Evaluatie = nagaan of een verbetering het verwachte resultaat gaf (boek blz. 10–13)."
+        },
+        {
+          "id": "h1-19",
+          "niveau": 3,
+          "type": "casus",
+          "casus": "Cateraar Smaakvol (85 medewerkers) levert elke dag 2.400 maaltijden aan zorginstellingen. Missie: 'Wij leveren gezonde, veilige maaltijden aan zorginstellingen in de regio Utrecht, op tijd en zonder fouten in dieetwensen.' Feiten afgelopen kwartaal: 38 klachten, waarvan 21 over een verkeerde dieetmaaltijd (bijv. zoutarm vergeten). Er is geen afgesproken maximum voor fouten. Aan het eind van de lijn controleert niemand de dieetlabels. Koks horen klachten pas in het maandoverleg, vier weken later. De directeur zegt: 'Iedereen moet gewoon beter opletten.'",
+          "vraag": "(a) Gebruik de vijf principes van SHEQ (planning, meten, normen, inspectie, terugkoppeling): wat ontbreekt er per principe en wat stel je voor? (b) Formuleer één SMART-doel dat past bij de missie. (c) Leg uit waarom 'beter opletten' geen oplossing is. Sluit af met een conclusie.",
+          "modelantwoord": "(a) De vijf principes\n• Planning: er is geen verbeterplan. Voorstel: vastleggen wie welke actie wanneer uitvoert, met een doel.\n• Meten: klachten worden wel geteld (38, waarvan 21 dieet), maar niet per oorzaak of per lijn. Voorstel: dagelijks fouten per dieetsoort en per productielijn registreren.\n• Normen: er is geen afgesproken maximum. Zonder norm weet niemand of 21 fouten veel of weinig is. Voorstel: een norm vaststellen, bijv. maximaal 1 dieetfout per 5.000 maaltijden.\n• Inspectie: aan het eind van de lijn controleert niemand de dieetlabels. Voorstel: een controle van label tegen bestelling vóór vertrek (tijdens de productie is beter dan achteraf bij de klant).\n• Terugkoppeling: koks horen het pas na vier weken, dus ze kunnen niet meer leren van die fout. Voorstel: dezelfde dag terugkoppelen aan de kok die het maakte.\n\n(b) SMART-doel: 'Het aantal klachten over een verkeerde dieetmaaltijd daalt van 21 naar maximaal 5 per kwartaal vóór 1 juli 2027, gemeten in de klachtenregistratie.' Dit past bij de missie 'zonder fouten in dieetwensen'.\n\n(c) 'Beter opletten' legt de oorzaak bij de medewerker, maar het probleem zit in het systeem: geen norm, geen inspectie en te late terugkoppeling. Zonder die principes merkt niemand een fout op tijd, hoe goed iemand ook oplet.\n\nTheorie: vijf principes van SHEQ (boek blz. 21–22), missie en strategie met SMART-doelen (blz. 17–20), borging.\n\nConclusie: Smaakvol maakt zijn eigen missie niet waar, omdat het verbeterproces niet rond is. Door normen, inspectie en snelle terugkoppeling in te bouwen, wordt kwaliteit geborgd in plaats van afhankelijk van opletten.",
+          "checklist": [
+            "(a) Normen: er is geen maximum aantal fouten, dus voorstel voor een norm",
+            "(a) Inspectie: geen controle van dieetlabels aan het eind van de lijn, met voorstel",
+            "(a) Terugkoppeling: vier weken is te laat, voorstel om direct terug te koppelen",
+            "(a) Planning en meten ook benoemd (verbeterplan, registratie per oorzaak)",
+            "(b) Een SMART-doel met getal, meetmethode en datum dat past bij de missie",
+            "(c) 'Beter opletten' legt het bij de mens; de oorzaak zit in het systeem"
+          ],
+          "nodig": 5,
+          "valkuilen": [
+            {
+              "antwoord": "De koks moeten beter opletten en krijgen een waarschuwing.",
+              "goed": false,
+              "waarom": "Je zoekt de schuld bij de mens. Zonder norm, inspectie en terugkoppeling gaat het opnieuw mis."
+            },
+            {
+              "antwoord": "We willen minder klachten.",
+              "goed": false,
+              "waarom": "Geen SMART-doel: geen getal, geen meetmethode en geen datum."
+            },
+            {
+              "antwoord": "Zonder norm kun je niet beoordelen of 21 fouten te veel zijn.",
+              "goed": true,
+              "waarom": "Precies: een meting zegt pas iets als je hem vergelijkt met een norm."
+            },
+            {
+              "antwoord": "We gaan de klachten nog beter bespreken in het maandoverleg.",
+              "goed": false,
+              "waarom": "De terugkoppeling blijft dan vier weken te laat. Leren werkt het best direct na de fout."
+            }
+          ]
         }
       ]
     },
@@ -114,7 +444,8 @@
       "nr": 2,
       "id": "h2",
       "titel": "Veiligheid: Swiss Cheese, Bow Tie, SCL",
-      "samenvatting": "Swiss Cheese (Reason) verklaart waarom een ongeval kon gebeuren: gaten in meerdere beschermingslagen liggen op één lijn. Bow Tie brengt oorzaken, het centrale ongewenste voorval en gevolgen in kaart, met preventieve en herstelbarrières. De Safety Culture Ladder (gebaseerd op de ladder van Hudson) meet hoe volwassen de veiligheidscultuur is in 5 treden.",
+      "samenvatting": "Integrale veiligheid: veiligheid benader je niet vanuit één organisatie of één standpunt. Interne veiligheid gaat over medewerkers, externe veiligheid over effecten op de omgeving (gevaarlijke stoffen, Brzo). De SHEQ-officer kiest per risico: accepteren, overdragen, vermijden of reduceren. Het Swiss Cheese-model (Reason) verklaart ongevallen uit gaten in vier lagen (actieve en latente fouten). De Bow Tie zet oorzaken en preventieve barrières links, gevolgen en herstelbarrières rechts. De Safety Culture Ladder meet de veiligheidscultuur in 5 treden: pathologisch, reactief, berekend, proactief, vooruitstrevend.",
+      "vakjes": 7,
       "vragen": [
         {
           "id": "h2-1",
@@ -166,11 +497,11 @@
           "opties": [
             "1 Pathologisch",
             "2 Reactief",
-            "3 Calculatief",
+            "3 Berekend (calculatief)",
             "4 Proactief"
           ],
           "antwoord": 2,
-          "uitleg": "Calculatief: er zijn systemen en procedures, maar men volgt ze vanuit externe druk (extrinsiek), niet vanuit eigen overtuiging."
+          "uitleg": "Berekend (calculatief): de meeste regels worden serieus genomen, maar uit eigen belang (de auditor, de procedure), en het initiatief ligt bij de leiding. Niet uit eigen overtuiging."
         },
         {
           "id": "h2-5",
@@ -211,9 +542,9 @@
           "type": "casus",
           "casus": "Na een incident met een hijslast schreef het management van Terminal Noordkade drie nieuwe procedures; alle 120 medewerkers tekenden voor 'gelezen'. Een half jaar later is het aantal meldingen van bijna-ongevallen gedaald van 14 naar 3 per kwartaal. Bij een rondgang lopen 6 van de 10 medewerkers onder hangende lasten. Leidinggevenden komen zelden op de kade. De safety manager zegt: 'We hebben alles op papier, dus we zijn goed bezig.'",
           "vraag": "(a) Op welke trede van de Safety Culture Ladder staat Noordkade? Onderbouw met twee feiten. (b) Leg uit waarom het dalende aantal meldingen géén goed nieuws is. (c) Noem drie concrete maatregelen om naar trede 4 (proactief) te komen.",
-          "modelantwoord": "(a) Trede 3, calculatief. Veiligheid wordt geregeld met systemen en papier (procedures, handtekeningen, 'alles op papier'), maar het gedrag op de kade verandert niet: 6 van de 10 lopen onder hangende lasten.\n\n(b) Minder meldingen betekent hier waarschijnlijk minder melden, niet minder gevaar: de rondgang laat zien dat het onveilige gedrag er nog is. Medewerkers melden niet meer, bijvoorbeeld omdat ze geen terugkoppeling krijgen of bang zijn voor gevolgen.\n\n(c) Maatregelen:\n• Leiderschap: leidinggevenden lopen dagelijks op de kade, stellen vragen en stoppen zelf onveilig werk (voorbeeldgedrag).\n• Betrekken: medewerkers maken samen met hun leidinggevende een taakrisicoanalyse of Bow Tie van hun eigen werk, zodat regels van hen worden.\n• Melden zonder schuld: laagdrempelig melden en op elke melding terugkoppelen wat ermee gebeurt.\n\nConclusie: cultuur verander je niet met papier maar met gedrag, betrokkenheid en vertrouwen.",
+          "modelantwoord": "(a) Trede 3, berekend (calculatief). Veiligheid wordt geregeld met systemen en papier (procedures, handtekeningen, 'alles op papier'), maar het gedrag op de kade verandert niet: 6 van de 10 lopen onder hangende lasten.\n\n(b) Minder meldingen betekent hier waarschijnlijk minder melden, niet minder gevaar: de rondgang laat zien dat het onveilige gedrag er nog is. Medewerkers melden niet meer, bijvoorbeeld omdat ze geen terugkoppeling krijgen of bang zijn voor gevolgen.\n\n(c) Maatregelen:\n• Leiderschap: leidinggevenden lopen dagelijks op de kade, stellen vragen en stoppen zelf onveilig werk (voorbeeldgedrag).\n• Betrekken: medewerkers maken samen met hun leidinggevende een taakrisicoanalyse of Bow Tie van hun eigen werk, zodat regels van hen worden.\n• Melden zonder schuld: laagdrempelig melden en op elke melding terugkoppelen wat ermee gebeurt.\n\nConclusie: cultuur verander je niet met papier maar met gedrag, betrokkenheid en vertrouwen.",
           "checklist": [
-            "(a) Trede 3: calculatief",
+            "(a) Trede 3: berekend (calculatief)",
             "(a) Twee feiten: alles op papier of handtekeningen, terwijl het gedrag niet verandert",
             "(b) Minder meldingen betekent minder melden, niet minder gevaar (zie de rondgang)",
             "(c) Leiderschap op de werkvloer of voorbeeldgedrag",
@@ -274,6 +605,287 @@
             }
           ],
           "uitleg": "Alleen het openen van de verkeerde afsluiter is een actieve fout. De andere drie zijn latente fouten: ze zaten al lang in de organisatie, voordat er iets misging."
+        },
+        {
+          "id": "h2-8",
+          "niveau": 1,
+          "type": "mc",
+          "vraag": "Wat is het verschil tussen interne en externe veiligheid?",
+          "opties": [
+            "Intern gaat over de eigen medewerkers; extern over gebeurtenissen die effect hebben buiten het bedrijf, op de omgeving",
+            "Intern regelt het bedrijf zelf; extern regelt de overheid",
+            "Intern gaat over cybercrime; extern over brand en inbraak",
+            "Intern gaat over kantoorwerk; extern over werk buiten op het terrein"
+          ],
+          "antwoord": 0,
+          "uitleg": "Interne veiligheid = veiligheid van de medewerkers (Arbowet, Arbobesluit, Arboregeling). Externe veiligheid = effecten buiten het bedrijf, vooral bij productie, opslag of vervoer van gevaarlijke stoffen (boek blz. 27–28)."
+        },
+        {
+          "id": "h2-9",
+          "niveau": 1,
+          "type": "mc",
+          "vraag": "Wat is het verschil tussen een SHEQ-officer en een compliance officer?",
+          "opties": [
+            "Er is geen verschil, het zijn twee namen voor dezelfde functie",
+            "De SHEQ-officer werkt breed (veiligheid, Arbo, milieu en kwaliteit); de compliance officer is aangesteld voor één taak: zorgen dat het bedrijf aan wettelijke eisen en voorschriften voldoet",
+            "De compliance officer is de baas van de SHEQ-officer",
+            "De SHEQ-officer werkt alleen bij grote bedrijven, de compliance officer alleen bij kleine"
+          ],
+          "antwoord": 1,
+          "uitleg": "SHEQ-officer: breed scala aan activiteiten binnen de vier SHEQ-aspecten. Compliance officer: specialist voor één specifieke taak, het naleven van wet- en regelgeving (boek blz. 29)."
+        },
+        {
+          "id": "h2-10",
+          "niveau": 1,
+          "type": "meerdere",
+          "vraag": "Welke taken horen volgens je boek bij een SHEQ-officer? Kies alle juiste antwoorden.",
+          "opties": [
+            "Het veiligheidsmanagementsysteem beheren",
+            "Interne audits uitvoeren en externe audits begeleiden",
+            "Een AEO-certificaat afgeven aan bedrijven",
+            "Risico's herkennen en risicobewustzijn opbouwen",
+            "(Proces)veiligheidsstudies uitvoeren, zoals een HAZOP",
+            "Boetes opleggen aan medewerkers die regels overtreden"
+          ],
+          "goed": [
+            0,
+            1,
+            3,
+            4
+          ],
+          "uitleg": "De SHEQ-officer beheert het systeem, voert verbeteracties uit, houdt de wettelijke eisen bij, doet interne audits, herkent risico's en doet veiligheidsstudies (HAZOP, LOPA, TRA). Een AEO-certificaat geeft de douane af; boetes legt de inspectie op (boek blz. 29–31)."
+        },
+        {
+          "id": "h2-11",
+          "niveau": 1,
+          "type": "koppel",
+          "vraag": "Een SHEQ-officer kan op vier manieren met een risico omgaan. Koppel elk voorbeeld aan de juiste strategie.",
+          "groepen": [
+            "Accepteren",
+            "Overdragen",
+            "Vermijden",
+            "Reduceren"
+          ],
+          "items": [
+            {
+              "tekst": "Het kleine risico op een deuk in een tuinhek laat het bedrijf zoals het is",
+              "groep": 0
+            },
+            {
+              "tekst": "Het bedrijf sluit een verzekering af tegen brandschade",
+              "groep": 1
+            },
+            {
+              "tekst": "Een riskante nachtelijke transportroute wordt helemaal geschrapt",
+              "groep": 2
+            },
+            {
+              "tekst": "In de opslag komen sprinklers en extra brandblussers",
+              "groep": 3
+            }
+          ],
+          "uitleg": "Accepteren: je laat een (klein) risico bestaan. Overdragen: een ander draagt de (financiële) gevolgen, bijv. een verzekeraar. Vermijden: je stopt met de activiteit. Reduceren: je verkleint kans of gevolg met maatregelen (boek blz. 33)."
+        },
+        {
+          "id": "h2-12",
+          "niveau": 1,
+          "type": "volgorde",
+          "vraag": "Zet de stappen voor het opstellen van een Bow Tie (vlinderdasmodel) in de goede volgorde.",
+          "stappen": [
+            "In het midden: de kritische gebeurtenis of situatie",
+            "Links: de gebeurtenissen die tot de kritische gebeurtenis kunnen leiden",
+            "Rechts: de gevolgen van de gebeurtenis",
+            "Verschillende scenario's bedenken",
+            "Links: barrières die voorkomen dat de kritische gebeurtenis ontstaat",
+            "Rechts: barrières die de gevolgen voorkomen of beperken"
+          ],
+          "uitleg": "Eerst het centrale voorval, dan oorzaken (links) en gevolgen (rechts), dan scenario's, en pas daarna de barrières: preventief links, herstellend rechts (boek blz. 37)."
+        },
+        {
+          "id": "h2-13",
+          "niveau": 1,
+          "type": "mc",
+          "vraag": "Wat is volgens je boek kenmerkend voor de Safety Culture Ladder (SCL)?",
+          "opties": [
+            "Het is een wettelijke plicht voor alle bedrijven met meer dan 25 medewerkers",
+            "Het is een certificatiesysteem dat kijkt naar houding en gedrag; de keten van bedrijven staat centraal, niet het individuele bedrijf",
+            "Het beoordeelt alleen of de machines en installaties veilig zijn",
+            "Het bedrijf beoordeelt zichzelf, zonder audit"
+          ],
+          "antwoord": 1,
+          "uitleg": "SCL is een certificatiesysteem voor bedrijven waar veilig werken essentieel is. Het draait om houding, gedrag en veiligheidscultuur. Onafhankelijke certificerende instellingen beoordelen via audits; de keten staat centraal (boek blz. 39–40)."
+        },
+        {
+          "id": "h2-14",
+          "niveau": 1,
+          "type": "volgorde",
+          "vraag": "Zet de vijf treden van de Safety Culture Ladder in de goede volgorde, van laag naar hoog.",
+          "stappen": [
+            "Pathologisch",
+            "Reactief",
+            "Berekend (calculatief)",
+            "Proactief",
+            "Vooruitstrevend"
+          ],
+          "uitleg": "1 Pathologisch: weinig investering, soms niet eens wettelijke eisen. 2 Reactief: pas na een incident actie, kort van duur. 3 Berekend: regels serieus, maar uit eigen belang; initiatief bij de leiding. 4 Proactief: managers én medewerkers nemen zelf initiatief. 5 Vooruitstrevend: veiligheid is een integraal onderdeel van het bedrijf (boek blz. 40–41)."
+        },
+        {
+          "id": "h2-15",
+          "niveau": 1,
+          "type": "mc",
+          "vraag": "In welke niveaus van het Swiss Cheese-model komen latente (sluimerende) gebreken voor?",
+          "opties": [
+            "Alleen in het niveau 'onveilige handelingen'",
+            "In drie niveaus: invloeden vanuit de organisatie, ontoereikend toezicht en voorwaarden voor onveilig handelen",
+            "In alle vier de niveaus evenveel",
+            "Alleen in het niveau 'organisatie'"
+          ],
+          "antwoord": 1,
+          "uitleg": "Actieve fouten (procedures niet volgen, voorschriften negeren) zitten in één niveau: de onveilige handeling. Latente gebreken zijn problemen in het systeem zelf die er al lang zijn zonder dat iemand ze opmerkt; die zitten in de andere drie niveaus (boek blz. 33–34)."
+        },
+        {
+          "id": "h2-16",
+          "niveau": 2,
+          "type": "mc",
+          "vraag": "Havenbedrijf Kaaimans gaat volgende maand een transformator van 300 ton verschepen. Het heeft nog nooit zo'n zware lading gehesen. Kan het een Bow Tie gebruiken?",
+          "opties": [
+            "Nee, een Bow Tie analyseer je alleen achteraf, na een incident",
+            "Ja, een Bow Tie kan ook vooraf de risico's van een project in kaart brengen, met barrières aan beide kanten",
+            "Nee, daarvoor is alleen een RI&E bedoeld",
+            "Ja, maar alleen als het bedrijf ISO 45001-gecertificeerd is"
+          ],
+          "antwoord": 1,
+          "uitleg": "Volgens je boek kun je de Bow Tie gebruiken om een incident uit het verleden te analyseren én om de risico's van een project dat binnenkort wordt uitgevoerd in kaart te brengen (blz. 37)."
+        },
+        {
+          "id": "h2-17",
+          "niveau": 2,
+          "type": "koppel",
+          "vraag": "Bow Tie voor 'ammoniak lekt uit een opslagtank'. Koppel elk onderdeel aan de juiste plek in de vlinderdas.",
+          "groepen": [
+            "Oorzaak (links)",
+            "Preventieve barrière (links)",
+            "Gevolg (rechts)",
+            "Herstelbarrière (rechts)"
+          ],
+          "items": [
+            {
+              "tekst": "Een leiding roest door omdat het onderhoud is uitgesteld",
+              "groep": 0
+            },
+            {
+              "tekst": "De tank wordt overvuld bij het lossen",
+              "groep": 0
+            },
+            {
+              "tekst": "Elk halfjaar de wanddikte van de leidingen meten",
+              "groep": 1
+            },
+            {
+              "tekst": "Een overvulbeveiliging die de toevoer automatisch stopt",
+              "groep": 1
+            },
+            {
+              "tekst": "Medewerkers raken bedwelmd door ammoniakdamp",
+              "groep": 2
+            },
+            {
+              "tekst": "Gasdetectie met alarm en een geoefend ontruimingsplan",
+              "groep": 3
+            }
+          ],
+          "uitleg": "Links staan oorzaken en de barrières die het voorval voorkomen. Rechts staan de gevolgen en de barrières die de gevolgen beperken. Gasdetectie gaat pas af als de ammoniak al vrij is: dus een herstelbarrière, geen preventieve."
+        },
+        {
+          "id": "h2-18",
+          "niveau": 2,
+          "type": "mc",
+          "vraag": "Chemiebedrijf Rijnmond Chloor slaat 50 ton chloor op, 600 meter van een woonwijk. Waar moet de SHEQ-officer hier vooral op letten?",
+          "opties": [
+            "Interne veiligheid: alleen het Arbobesluit is van belang",
+            "Externe veiligheid: effecten op de omgeving; afhankelijk van de opgeslagen hoeveelheid valt het bedrijf onder het strengere Brzo",
+            "Alleen milieuzorg: ISO 14001 regelt dit volledig",
+            "Informatiebeveiliging: ISO 27001"
+          ],
+          "antwoord": 1,
+          "uitleg": "Gevaarlijke stoffen die buiten het terrein effect kunnen hebben = externe veiligheid. Het Brzo (Besluit risico's zware ongevallen) legt bedrijven met grote hoeveelheden gevaarlijke stoffen een strenger regime op (boek blz. 5–6 en 28). Interne veiligheid speelt ook, maar is hier niet het hoofdpunt."
+        },
+        {
+          "id": "h2-19",
+          "niveau": 2,
+          "type": "mc",
+          "vraag": "Na een ernstig ongeval met een heftruck koopt Bouwmarkt Hoek meteen nieuwe spiegels en houdt een veiligheidsweek. Drie maanden later rijden de heftrucks weer even hard als vroeger en vraagt niemand er nog naar. Op welke SCL-trede staat dit bedrijf?",
+          "opties": [
+            "1 Pathologisch",
+            "2 Reactief",
+            "3 Berekend (calculatief)",
+            "4 Proactief"
+          ],
+          "antwoord": 1,
+          "uitleg": "Reactief: na een incident wordt het nodige gedaan en er volgen veranderingen, maar die zijn vaak van korte duur. Pathologisch zou zijn: helemaal niets doen."
+        },
+        {
+          "id": "h2-20",
+          "niveau": 2,
+          "type": "meerdere",
+          "vraag": "Bij verfproducent Kleurrijk raakt een medewerker gewond bij het vullen van een vat met oplosmiddel. Welke feiten zijn latente gebreken? Kies alle juiste antwoorden.",
+          "opties": [
+            "De medewerker draagt geen gelaatsscherm, hoewel het hangt",
+            "De RI&E is al drie jaar niet bijgewerkt",
+            "De leidinggevende keurt structureel overwerk goed om orders te halen",
+            "De noodstop van de vulpomp is al maanden kapot; iedereen weet het",
+            "De medewerker vult sneller dan de werkinstructie toestaat"
+          ],
+          "goed": [
+            1,
+            2,
+            3
+          ],
+          "uitleg": "Latent = een gebrek in het systeem dat er al lang zit (verouderde RI&E, overwerk als beleid, bekende kapotte noodstop). Geen scherm dragen en te snel vullen zijn actieve fouten: de onveilige handeling op het moment zelf."
+        },
+        {
+          "id": "h2-21",
+          "niveau": 3,
+          "type": "casus",
+          "casus": "Tankterminal Vlaardingen (60 medewerkers) laat vanaf maart binnenvaartschepen ethanol lossen in een nieuwe tank van 5.000 m³. Het lossen gaat via een slang op de steiger. Feiten: (1) vorige maand schoot bij een andere tank een slangkoppeling los; (2) de nieuwe tank heeft een niveaumeter, maar nog geen automatische stop; (3) ethanoldamp is brandbaar; (4) de dichtstbijzijnde woonwijk ligt op 800 meter; (5) 's nachts werken er twee operators. De directeur zegt: 'Overvullen is hier nog nooit gebeurd. Dat risico accepteren we.'",
+          "vraag": "(a) Stel een Bow Tie op voor 'ethanol komt vrij bij het lossen': twee oorzaken, twee gevolgen en aan elke kant twee barrières. (b) Geef je advies over 'accepteren', met de vier risicostrategieën. (c) Waarom is een Bow Tie op papier niet genoeg? Gebruik het Swiss Cheese-model. Sluit af met een conclusie.",
+          "modelantwoord": "(a) Bow Tie\nMidden (kritische gebeurtenis): ethanol komt vrij bij het lossen.\nOorzaken (links): de slangkoppeling schiet los (feit 1); de tank wordt overvuld, want er is geen automatische stop (feit 2).\nPreventieve barrières (links): slangen en koppelingen vóór elk gebruik controleren en periodiek keuren; een automatische overvulbeveiliging die de toevoer stopt bij een hoog niveau.\nGevolgen (rechts): brand of explosie door brandbare damp (feit 3); damp of brand bereikt de woonwijk = externe veiligheid (feit 4); vervuiling van water en bodem.\nHerstelbarrières (rechts): een noodstop en een opvangbak op de steiger; gasdetectie met alarm, plus een calamiteitenplan met bedrijfshulpverlening en afspraken om de omgeving te waarschuwen.\n\n(b) Advies over de vier strategieën\n• Accepteren past alleen bij een klein risico met kleine gevolgen. Hier zijn de gevolgen ernstig (brand, woonwijk). 'Nog nooit gebeurd' zegt iets over de kans, niets over de ernst, en vorige maand ging er bij een andere tank al iets mis.\n• Vermijden: niet lossen kan niet, het is de kernactiviteit.\n• Overdragen: een verzekering dekt het geld, niet de slachtoffers of de schade aan de omgeving.\n• Reduceren is het advies: automatische overvulbeveiliging en keuring van de slangen.\n\n(c) Een barrière op papier kan in de praktijk gaten hebben. Swiss Cheese: elke barrière is een plak kaas. Latente gebreken, zoals uitgesteld onderhoud van slangen of maar twee operators 's nachts, maken gaten in meerdere plakken tegelijk. Daarom moet de terminal controleren of de barrières echt werken: inspecties, onderhoudsregistratie, oefeningen van het calamiteitenplan en interne audits.\n\nTheorie: Bow Tie (6 stappen), vier risicostrategieën, externe veiligheid, Swiss Cheese (actieve en latente fouten).\n\nConclusie: de directeur kijkt alleen naar de kans. Door ook naar de ernst te kijken, is reduceren nodig vóórdat het lossen in maart start, en moet de werking van de barrières aantoonbaar gecontroleerd worden.",
+          "checklist": [
+            "(a) Kritische gebeurtenis in het midden, oorzaken links en gevolgen rechts, passend bij de casus",
+            "(a) Twee preventieve barrières bij de oorzaken (bijv. overvulbeveiliging, keuring slangen)",
+            "(a) Twee herstelbarrières bij de gevolgen (bijv. noodstop of opvangbak, gasdetectie, calamiteitenplan)",
+            "(b) Accepteren afgewezen met argument: ernst van de gevolgen (woonwijk, brand), niet alleen de kans",
+            "(b) Advies reduceren, en uitgelegd waarom vermijden of overdragen hier niet volstaat",
+            "(c) Barrières kunnen latente gaten hebben (Swiss Cheese), dus de werking controleren"
+          ],
+          "nodig": 5,
+          "valkuilen": [
+            {
+              "antwoord": "Het is nog nooit gebeurd, dus het risico is klein en accepteren is prima.",
+              "goed": false,
+              "waarom": "Je kijkt alleen naar de kans. Bij een ernstig gevolg (brand bij een woonwijk) is accepteren niet verantwoord. En vorige maand ging er al iets mis."
+            },
+            {
+              "antwoord": "We sluiten een verzekering af, dan is het risico weg.",
+              "goed": false,
+              "waarom": "Overdragen verplaatst alleen de financiële schade. Het risico voor mensen en omgeving blijft bestaan."
+            },
+            {
+              "antwoord": "Brandblussers op de steiger zijn een preventieve barrière.",
+              "goed": false,
+              "waarom": "Een blusser helpt pas als het al misgaat: dat is een herstelbarrière (rechterkant)."
+            },
+            {
+              "antwoord": "Een automatische overvulbeveiliging is een preventieve barrière: hij stopt de toevoer voordat er ethanol vrijkomt.",
+              "goed": true,
+              "waarom": "Juist: hij grijpt in bij de oorzaak, dus links in de vlinderdas."
+            },
+            {
+              "antwoord": "Twee operators 's nachts is een latent gebrek dat meerdere barrières tegelijk zwakker maakt.",
+              "goed": true,
+              "waarom": "Goed kritisch gezien: weinig mensen betekent minder controle en een tragere reactie, dus gaten in meerdere plakken."
+            }
+          ]
         }
       ]
     },
@@ -282,6 +894,7 @@
       "id": "h3",
       "titel": "Arbo",
       "samenvatting": "De Arbowet is een kaderwet: ze stelt doelen, die verder zijn uitgewerkt in het Arbobesluit en de Arboregeling. In de Arbocatalogus maken werkgevers en werknemers per branche afspraken over hoe ze die doelen halen. Elke werkgever met personeel moet een RI&E met plan van aanpak hebben en een preventiemedewerker. Toezicht: Nederlandse Arbeidsinspectie (voorheen Inspectie SZW).",
+      "vakjes": 6,
       "vragen": [
         {
           "id": "h3-1",
@@ -400,6 +1013,291 @@
             "Persoonlijke beschermingsmiddelen (PBM)"
           ],
           "uitleg": "Eerst de bron aanpakken, dan collectief, dan individueel, en pas als laatste PBM. Een lager niveau mag alleen als een hoger niveau redelijkerwijs niet kan."
+        },
+        {
+          "id": "h3-7",
+          "niveau": 1,
+          "type": "meerdere",
+          "vraag": "Aan welke kenmerken moet een arbozorgsysteem volgens je boek voldoen? Kies alle juiste antwoorden.",
+          "opties": [
+            "Een systematische werkwijze, bijv. met vastgestelde procedures",
+            "Gebaseerd op onder meer de Wet verbetering poortwachter en de Arbowet",
+            "Continue verbetering",
+            "Het systeem wordt gecertificeerd",
+            "De werkgever stelt het alleen op, zonder overleg met werknemers"
+          ],
+          "goed": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "uitleg": "De vier kenmerken staan op blz. 50. Een arbozorgsysteem is altijd maatwerk en komt juist in goed overleg tussen werkgever en werknemers tot stand (blz. 49)."
+        },
+        {
+          "id": "h3-8",
+          "niveau": 1,
+          "type": "volgorde",
+          "vraag": "Zet de fasen van het invoeren van een arbozorgsysteem in de goede volgorde.",
+          "stappen": [
+            "De nodige expertise verwerven",
+            "Een RI&E uitvoeren",
+            "Overleg tussen werkgever en werknemers over de arbeidsomstandigheden",
+            "De middelen vaststellen",
+            "Operationele planning: voorlichting, training, BHV opleiden, calamiteitenplan",
+            "Een arbojaarplan opstellen",
+            "Het jaar afsluiten met een arbojaarverslag",
+            "Het arbozorgsysteem zo nodig bijstellen"
+          ],
+          "uitleg": "Je boek zet hier drie uitroeptekens bij (blz. 51–52). Eerst kennis en de RI&E, dan overleg en middelen, dan uitvoeren, en via jaarverslag en bijstelling ontstaat een PDCA-cirkel."
+        },
+        {
+          "id": "h3-9",
+          "niveau": 1,
+          "type": "meerdere",
+          "vraag": "Wat valt volgens artikel 3 lid 2 van de Arbowet onder psychosociale arbeidsbelasting (PSA)? Kies alle juiste antwoorden.",
+          "opties": [
+            "Seksuele intimidatie",
+            "Agressie en geweld",
+            "Pesten",
+            "Werkdruk",
+            "Lawaai van machines",
+            "Tillen van zware dozen"
+          ],
+          "goed": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "uitleg": "PSA = factoren in de arbeidssituatie die stress veroorzaken: seksuele intimidatie, agressie en geweld, pesten en werkdruk (boek § 3.4). Lawaai en tillen zijn fysieke belasting."
+        },
+        {
+          "id": "h3-10",
+          "niveau": 1,
+          "type": "koppel",
+          "vraag": "Koppel elk onderwerp aan het juiste artikel van de Arbowet.",
+          "groepen": [
+            "Art. 3",
+            "Art. 11",
+            "Art. 14",
+            "Art. 18"
+          ],
+          "items": [
+            {
+              "tekst": "Verplichtingen van de werkgever (veiligheid en gezondheid waarborgen)",
+              "groep": 0
+            },
+            {
+              "tekst": "Verplichtingen van de werknemer",
+              "groep": 1
+            },
+            {
+              "tekst": "Deskundige bijstand op het gebied van preventie en bescherming",
+              "groep": 2
+            },
+            {
+              "tekst": "Periodiek arbeidsgezondheidskundig onderzoek (PAGO)",
+              "groep": 3
+            }
+          ],
+          "uitleg": "Open boek: je hoeft de nummers niet uit je hoofd te kennen, maar je moet ze wel snel kunnen vinden (boek § 3.4, blz. 56–60). Art. 12 en 13 gaan over samenwerking en overleg."
+        },
+        {
+          "id": "h3-11",
+          "niveau": 1,
+          "type": "mc",
+          "vraag": "Wat is het verschil tussen de vangnetregeling en de maatwerkregeling?",
+          "opties": [
+            "Vangnet: de werkgever sluit een overeenkomst met een arbodienst, zonder afspraken in cao of met OR. Maatwerk: de werkgever kiest zelf zijn arbodeskundige, en OR of personeelsvertegenwoordiging krijgt een grotere rol",
+            "Vangnet geldt voor grote bedrijven, maatwerk voor kleine",
+            "Bij maatwerk is geen RI&E nodig",
+            "Vangnet is voor zieke werknemers, maatwerk voor gezonde"
+          ],
+          "antwoord": 0,
+          "uitleg": "Boek blz. 64–65. Bij de maatwerkregeling hoeft de werkgever niet in alle gevallen een arbodienst in te schakelen."
+        },
+        {
+          "id": "h3-12",
+          "niveau": 1,
+          "type": "mc",
+          "vraag": "Wat is het verschil tussen het Arbobesluit en de Arboregeling?",
+          "opties": [
+            "Het Arbobesluit bevat specifiekere voorschriften dan de Arbowet; de Arboregeling werkt die voorschriften in detail uit, met dezelfde hoofdstukindeling",
+            "Het Arbobesluit geldt voor overheden, de Arboregeling voor bedrijven",
+            "De Arboregeling is ouder en vervangen door het Arbobesluit",
+            "Er is geen verschil"
+          ],
+          "antwoord": 0,
+          "uitleg": "Van algemeen naar gedetailleerd: Arbowet (kaderwet) → Arbobesluit → Arboregeling (boek blz. 68)."
+        },
+        {
+          "id": "h3-13",
+          "niveau": 1,
+          "type": "mc",
+          "vraag": "Wat is het hoofddoel van de Wet verbetering poortwachter?",
+          "opties": [
+            "Zieke werknemers sneller en beter laten re-integreren, door werkgever én werknemer meer verantwoordelijkheid te geven",
+            "Bepalen wie het bedrijfsterrein op mag",
+            "Werknemers recht geven op thuiswerken",
+            "Maximale arbeidstijden vastleggen"
+          ],
+          "antwoord": 0,
+          "uitleg": "De wet beoogt een effectievere re-integratie, met betere samenwerking tussen de re-integratiemarkt en het UWV, en uiteindelijk minder arbeidsgehandicapten (boek blz. 78)."
+        },
+        {
+          "id": "h3-14",
+          "niveau": 1,
+          "type": "mc",
+          "vraag": "Welke norm heeft OHSAS 18001 vervangen?",
+          "opties": [
+            "ISO 9001",
+            "ISO 14001",
+            "ISO 45001",
+            "ISO 26000"
+          ],
+          "antwoord": 2,
+          "uitleg": "ISO 45001 biedt een systematische benadering voor arbeidsveiligheid, gezondheid en welzijn, en vervangt OHSAS 18001 (boek blz. 61)."
+        },
+        {
+          "id": "h3-15",
+          "niveau": 2,
+          "type": "mc",
+          "vraag": "Bij Fietsenmakerij Spaak (8 werknemers) vraagt een medewerker om twee dagen per week thuis de administratie te doen, met een beroep op de Wet flexibel werken. Wat klopt?",
+          "opties": [
+            "De werkgever moet het verzoek volgens de wet behandelen",
+            "De Wet flexibel werken geldt niet voor bedrijven met minder dan tien werknemers; Spaak kan wel een eigen regeling maken",
+            "Thuiswerken is bij wet verboden in de detailhandel",
+            "De OR beslist hierover"
+          ],
+          "antwoord": 1,
+          "uitleg": "De WFW geeft werknemers het recht een verzoek te doen om arbeidstijd, -duur en -plaats aan te passen, maar geldt niet voor bedrijven met minder dan tien werknemers (boek blz. 76–77)."
+        },
+        {
+          "id": "h3-16",
+          "niveau": 2,
+          "type": "mc",
+          "vraag": "Een metaalbedrijf wijkt af van een NEN-norm voor geluidsisolatie, omdat het een eigen oplossing heeft. Mag dat?",
+          "opties": [
+            "Nee, NEN-normen zijn altijd verplicht",
+            "Ja, als de eigen oplossing hetzelfde beschermingsniveau bereikt",
+            "Ja, als de OR het goedkeurt, ook als het minder beschermt",
+            "Alleen met toestemming van de ILO"
+          ],
+          "antwoord": 1,
+          "uitleg": "De werkgever mag van NEN-normen afwijken als hij zelf een oplossing heeft waarmee hetzelfde niveau van arbeidsomstandigheden wordt bereikt (boek § 3.6)."
+        },
+        {
+          "id": "h3-17",
+          "niveau": 2,
+          "type": "koppel",
+          "vraag": "Koppel elke situatie aan het Arbo-onderwerp dat erbij hoort.",
+          "groepen": [
+            "Plicht werkgever (art. 3)",
+            "Plicht werknemer (art. 11)",
+            "Psychosociale arbeidsbelasting",
+            "Wet verbetering poortwachter"
+          ],
+          "items": [
+            {
+              "tekst": "De werkgever zorgt voor goede afzuiging bij de laswerkplek",
+              "groep": 0
+            },
+            {
+              "tekst": "Een monteur haalt de beschermkap niet van de slijpmachine, ook al gaat het dan sneller",
+              "groep": 1
+            },
+            {
+              "tekst": "Een nieuwe collega wordt structureel buitengesloten en uitgelachen",
+              "groep": 2
+            },
+            {
+              "tekst": "Een langdurig zieke medewerker en de werkgever maken samen een plan voor terugkeer",
+              "groep": 3
+            }
+          ],
+          "uitleg": "Werkgever en werknemer hebben allebei plichten. Pesten valt onder PSA (art. 3 lid 2). Re-integratie van zieke werknemers regelt de Wet verbetering poortwachter."
+        },
+        {
+          "id": "h3-18",
+          "niveau": 2,
+          "type": "mc",
+          "vraag": "Schildersbedrijf Kwast werkt met verf die oplosmiddelen bevat. Medewerkers krijgen hoofdpijn. Welke maatregel moet Kwast volgens de arbeidshygiënische strategie als eerste overwegen?",
+          "opties": [
+            "Iedere schilder een ademhalingsmasker geven",
+            "Overstappen op verf op waterbasis zonder oplosmiddelen",
+            "Afzuiging plaatsen in de werkplaats",
+            "De werktijd met oplosmiddelen per persoon beperken"
+          ],
+          "antwoord": 1,
+          "uitleg": "Eerst de bron aanpakken: het gevaar wegnemen of vervangen. Daarna collectief (afzuiging), dan individueel (werktijd beperken) en pas als laatste een PBM (masker)."
+        },
+        {
+          "id": "h3-19",
+          "niveau": 2,
+          "type": "mc",
+          "vraag": "Drukkerij Inkt heeft 40 medewerkers. De directeur wil zelf preventiemedewerker zijn, 'dat scheelt een functie'. Wat is je advies?",
+          "opties": [
+            "Prima, dat mag bij elke bedrijfsgrootte",
+            "Dat mag niet: boven de 25 werknemers moet de preventiemedewerker een werknemer zijn; alleen bij 25 of minder mag de werkgever het zelf doen",
+            "Een preventiemedewerker is pas verplicht vanaf 100 medewerkers",
+            "Dat moet de arbodienst doen, niet iemand van het bedrijf"
+          ],
+          "antwoord": 1,
+          "uitleg": "Let op: je boeksamenvatting zegt 'in bedrijven met minstens 25 medewerkers'. De wet (art. 13 Arbowet) zegt: elke werkgever heeft een preventiemedewerker; bij 25 of minder werknemers mag de werkgever het zelf zijn. Bij 40 dus niet."
+        },
+        {
+          "id": "h3-20",
+          "niveau": 2,
+          "type": "mc",
+          "vraag": "Logistiek bedrijf Snelweg heeft met de ondernemingsraad afgesproken dat het zelf een arbodeskundige kiest in plaats van een contract met een arbodienst. Welke regeling is dit, en wat is het gevolg?",
+          "opties": [
+            "Vangnetregeling; de OR heeft daarna geen rol meer",
+            "Maatwerkregeling; de OR krijgt juist een grotere rol in het arbobeleid",
+            "Maatwerkregeling; de RI&E vervalt",
+            "Vangnetregeling; de werkgever hoeft geen deskundige meer in te schakelen"
+          ],
+          "antwoord": 1,
+          "uitleg": "Bij de maatwerkregeling kiest de werkgever zelf zijn deskundige; daar staat een grotere rol voor de OR of personeelsvertegenwoordiging tegenover (boek blz. 64–65)."
+        },
+        {
+          "id": "h3-21",
+          "niveau": 3,
+          "type": "casus",
+          "casus": "Pieter is vestigingsleider bij bouwmaterialengroothandel Stenen & Co in Gouda (35 vaste medewerkers). In het voorjaar komen er elke maand zo'n zes uitzendkrachten bij. Inwerken gaat nu zo: de nieuwe medewerker leest een map met veiligheidsregels en tekent dat hij die gelezen heeft. In drie maanden waren er twee bijna-ongevallen met een heftruck, allebei met een nieuwe medewerker. Ervaren collega's zeggen dat ze 'geen tijd hebben om iemand mee te nemen'. Persoonlijke beschermingsmiddelen liggen in een kast, maar niemand controleert of ze gedragen worden.",
+          "vraag": "(a) Leg uit welke verantwoordelijkheid Pieter heeft volgens de Arbowet (werkgever én werknemer). (b) Beschrijf in stappen een inwerkprogramma volgens PDCA dat ervoor zorgt dat nieuwe medewerkers de veiligheidsvoorschriften kennen én toepassen. (c) Hoe toont Pieter aan dat het werkt? Sluit af met een kritische conclusie.",
+          "modelantwoord": "(a) Verantwoordelijkheid\nDe werkgever moet de veiligheid en gezondheid van álle werknemers waarborgen (art. 3 Arbowet), ook van uitzendkrachten die bij hem werken. Daar hoort voorlichting en instructie over de risico's bij. De werknemer moet zich aan de instructies houden en de beschermingsmiddelen gebruiken (art. 11). Maar de werkgever moet eerst zorgen dat hij dat kán.\n\n(b) Inwerkprogramma volgens PDCA\n• Plan: haal uit de RI&E de risico's voor nieuwe medewerkers (heftrucks, vallende lasten, tillen). Leg vast wat iemand moet weten en kunnen voordat hij zelfstandig werkt. Doel: nul bijna-ongevallen door nieuwe medewerkers in het volgende kwartaal.\n• Do: een vast introductieprogramma met uitleg over werk, risico's, veiligheidsregels en PBM. Een ervaren buddy loopt de eerste week mee, en Pieter maakt daar tijd voor vrij in de planning. Pieter geeft zelf het goede voorbeeld.\n• Check: na de eerste week kijkt de buddy of leidinggevende in de praktijk of de medewerker de regels kent en toepast (bijv. looproutes, PBM dragen). Pas daarna mag hij zelfstandig werken.\n• Act: bijna-ongevallen en onduidelijkheden gebruiken om het programma te verbeteren; vaste toolboxmeetings om de kennis op peil te houden.\n\n(c) Aantonen dat het werkt: drie soorten bewijs\n• Documenten: inwerkprogramma, RI&E, instructiekaarten.\n• Registraties: aftekenlijst per onderdeel (uitgelegd én in de praktijk gezien), toolbox-presentielijsten, aantal bijna-ongevallen.\n• Waarneming: rondgangen waarin Pieter ziet of nieuwe medewerkers veilig werken en PBM dragen.\n\nTheorie: art. 3 en 11 Arbowet, RI&E, PDCA, arbeidshygiënische strategie (PBM is het laatste middel), en Swiss Cheese: 'geen tijd' en geen controle zijn latente fouten.\n\nConclusie: een handtekening onder 'gelezen' bewijst niet dat iemand de regels begrijpt of toepast. Pieter is pas klaar als hij in de praktijk ziet dat nieuwe medewerkers veilig werken, en als hij de ervaren collega's daar echt tijd voor geeft.",
+          "checklist": [
+            "(a) Zorgplicht van de werkgever (art. 3), ook voor uitzendkrachten, met voorlichting en instructie",
+            "(a) Ook de werknemer heeft plichten (art. 11), maar de werkgever moet dat mogelijk maken",
+            "(b) Plan: risico's uit de RI&E en een meetbaar doel",
+            "(b) Do en Check: buddy met vrijgemaakte tijd, en in de praktijk controleren vóór zelfstandig werken",
+            "(c) Bewijs uit documenten, registraties en waarneming",
+            "Kritische conclusie: tekenen voor 'gelezen' is geen bewijs van kennen en toepassen"
+          ],
+          "nodig": 5,
+          "valkuilen": [
+            {
+              "antwoord": "Iedere nieuwe medewerker tekent voor de veiligheidsregels, dus Pieter heeft zijn plicht gedaan.",
+              "goed": false,
+              "waarom": "Een handtekening is geen bewijs dat iemand de regels begrijpt of toepast. Dat is precies wat hier misgaat."
+            },
+            {
+              "antwoord": "Uitzendkrachten zijn niet in dienst, dus het uitzendbureau is verantwoordelijk.",
+              "goed": false,
+              "waarom": "De werkgever bij wie iemand feitelijk werkt, moet zorgen voor veilige arbeidsomstandigheden op de werkplek."
+            },
+            {
+              "antwoord": "Een buddy loopt mee, en pas na een praktijkcheck mag de nieuwe medewerker zelfstandig heftruck rijden.",
+              "goed": true,
+              "waarom": "Je controleert toepassen in de praktijk (Check) vóórdat iemand zelfstandig werkt."
+            },
+            {
+              "antwoord": "We hangen extra bordjes 'draag je veiligheidsschoenen' op.",
+              "goed": false,
+              "waarom": "Alleen een bordje verandert weinig. Zonder controle en voorbeeldgedrag blijft het latente gat bestaan."
+            }
+          ]
         }
       ]
     },
@@ -408,6 +1306,7 @@
       "id": "h4",
       "titel": "Milieu",
       "samenvatting": "Een milieuzorgsysteem helpt een bedrijf milieurisico's systematisch te beheersen. ISO 14001 is de internationale, certificeerbare norm. EMAS is een Europese regeling die verder gaat: het bedrijf moet een openbare, gevalideerde milieuverklaring publiceren.",
+      "vakjes": 4,
       "vragen": [
         {
           "id": "h4-1",
@@ -495,6 +1394,317 @@
             2
           ],
           "uitleg": "EMAS is Europees en draait om openheid: een openbare, extern gevalideerde milieuverklaring. Het ontslaat je nooit van de wet, en het gaat over milieu, niet over arbeidsveiligheid."
+        },
+        {
+          "id": "h4-5",
+          "niveau": 1,
+          "type": "koppel",
+          "vraag": "Koppel elk voorbeeld aan de juiste vorm van milieuverontreiniging.",
+          "groepen": [
+            "Luchtverontreiniging",
+            "Waterverontreiniging",
+            "Bodemverontreiniging"
+          ],
+          "items": [
+            {
+              "tekst": "Fijnstof en stikstofoxiden uit het verkeer",
+              "groep": 0
+            },
+            {
+              "tekst": "Meststoffen van een akker spoelen een sloot in",
+              "groep": 1
+            },
+            {
+              "tekst": "Illegaal gestort afval op een braakliggend terrein",
+              "groep": 2
+            },
+            {
+              "tekst": "Zwaveloxiden uit de schoorsteen van een fabriek",
+              "groep": 0
+            },
+            {
+              "tekst": "Een fabriek loost afvalwater op een rivier",
+              "groep": 1
+            }
+          ],
+          "uitleg": "Drie vormen: lucht (o.a. stikstof- en zwaveloxiden, VOC, fijnstof), water (zee, rivieren, meren) en bodem (vooral door het storten van afval) (boek blz. 85)."
+        },
+        {
+          "id": "h4-6",
+          "niveau": 1,
+          "type": "mc",
+          "vraag": "Wat is het verschil tussen het Kyoto-protocol en het Akkoord van Parijs?",
+          "opties": [
+            "Kyoto: de uitstootafspraak kan per land verschillen, en landen mogen een deel in het buitenland realiseren. Parijs: de aarde mag niet meer dan 1,5 à 2 graden opwarmen, en zo snel mogelijk stoppen met fossiele brandstoffen",
+            "Kyoto gaat over zwerfafval, Parijs over stikstof",
+            "Kyoto is een ISO-norm, Parijs een EU-verordening",
+            "Er is geen verschil, Parijs is alleen de nieuwe naam"
+          ],
+          "antwoord": 0,
+          "uitleg": "Boek blz. 88–89. COP is de jaarlijkse klimaatconferentie waar zulke afspraken worden gemaakt."
+        },
+        {
+          "id": "h4-7",
+          "niveau": 1,
+          "type": "koppel",
+          "vraag": "Kim Alter onderscheidt zes soorten organisaties. Koppel elk voorbeeld aan het juiste type.",
+          "groepen": [
+            "Traditionele non-profit",
+            "Non-profit met eigen inkomsten",
+            "Sociale onderneming",
+            "MVO-onderneming",
+            "Ondersteunt maatschappelijke activiteiten (strategische filantropie)",
+            "Traditionele winstgerichte onderneming"
+          ],
+          "items": [
+            {
+              "tekst": "Een goed doel dat volledig draait op giften en subsidie",
+              "groep": 0
+            },
+            {
+              "tekst": "Een natuurfonds dat knuffels verkoopt om zijn doel te financieren",
+              "groep": 1
+            },
+            {
+              "tekst": "Een koffiebedrijf dat winst maakt en een deel gebruikt om boeren uit armoede te helpen",
+              "groep": 2
+            },
+            {
+              "tekst": "Een bedrijf dat naast winst kernwaarden heeft over ethisch en ecologisch handelen",
+              "groep": 3
+            },
+            {
+              "tekst": "Een bank die jeugdvoetbal sponsort voor naamsbekendheid en imago",
+              "groep": 4
+            },
+            {
+              "tekst": "Een bedrijf zonder principes of kernwaarden over maatschappelijk handelen",
+              "groep": 5
+            }
+          ],
+          "uitleg": "Het verschil zit in waar het geld vandaan komt en hoe centraal het maatschappelijke doel staat. Sponsoring met een eigen doel (imago, naamsbekendheid) noemt Kim Alter strategische filantropie (boek blz. 97–98)."
+        },
+        {
+          "id": "h4-8",
+          "niveau": 1,
+          "type": "mc",
+          "vraag": "Wat is het verschil tussen ISO 26000 en de MVO Prestatieladder?",
+          "opties": [
+            "ISO 26000 is een richtlijn en niet certificeerbaar; de MVO Prestatieladder is wél geschikt voor certificatie",
+            "Beide zijn certificeerbaar",
+            "ISO 26000 is certificeerbaar, de Prestatieladder niet",
+            "De Prestatieladder gaat over veiligheid, ISO 26000 over milieu"
+          ],
+          "antwoord": 0,
+          "uitleg": "ISO 26000 (Guidance on Social Responsibility) helpt MVO in te voeren, maar stelt geen eisen. De MVO Prestatieladder (sinds 2010, 5 treden) is gebaseerd op ISO 26000, AA1000 en GRI, en is wél certificeerbaar (boek blz. 99–101)."
+        },
+        {
+          "id": "h4-9",
+          "niveau": 1,
+          "type": "koppel",
+          "vraag": "De MVO Prestatieladder is gebaseerd op drie internationale richtlijnen. Koppel elke richtlijn aan waar hij over gaat.",
+          "groepen": [
+            "ISO 26000",
+            "AA1000",
+            "GRI (Global Reporting Initiative)"
+          ],
+          "items": [
+            {
+              "tekst": "Hoe je MVO in je organisatie invoert en verankert",
+              "groep": 0
+            },
+            {
+              "tekst": "Stakeholdermanagement: rekening houden met alle belanghebbenden",
+              "groep": 1
+            },
+            {
+              "tekst": "Richtlijnen voor duurzaamheidsverslaggeving",
+              "groep": 2
+            }
+          ],
+          "uitleg": "Boek blz. 100."
+        },
+        {
+          "id": "h4-10",
+          "niveau": 1,
+          "type": "meerdere",
+          "vraag": "Welke basiscomponenten moet een goed milieuzorgsysteem volgens je boek hebben? Kies alle juiste antwoorden.",
+          "opties": [
+            "Milieu-inventarisatie",
+            "Milieubeleidsverklaring",
+            "Milieudoelstellingen",
+            "Milieu-evaluatie",
+            "Een ISO 45001-certificaat",
+            "Een MVO-sponsorplan"
+          ],
+          "goed": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "uitleg": "Inventarisatie, beleidsverklaring, doelstellingen en evaluatie (boek blz. 113). Het systeem is gebaseerd op de principes van kwaliteitsmanagement en op een RI&E."
+        },
+        {
+          "id": "h4-11",
+          "niveau": 1,
+          "type": "meerdere",
+          "vraag": "Welke voordelen van een milieuzorgsysteem noemt je boek? Kies alle juiste antwoorden.",
+          "opties": [
+            "Inzicht in de milieuprestaties van de organisatie",
+            "Milieurisico's worden kleiner en beter beheerst",
+            "Systematischer inzicht in wettelijke eisen en ontwikkelingen",
+            "Afnemers geven soms de voorkeur aan leveranciers met een (gecertificeerd) milieuzorgsysteem",
+            "De milieuwetgeving geldt daarna niet meer voor het bedrijf",
+            "Het bedrijf heeft geen vergunning meer nodig"
+          ],
+          "goed": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "uitleg": "Plus: de organisatie onderscheidt zich bij afnemers van de concurrentie (boek blz. 115). Een systeem ontslaat je nooit van de wet."
+        },
+        {
+          "id": "h4-12",
+          "niveau": 1,
+          "type": "mc",
+          "vraag": "Waar komt de ISO 14000-serie vandaan?",
+          "opties": [
+            "Uit de VN-Conferentie voor Milieu en Ontwikkeling, vanuit het streven naar 'duurzame ontwikkeling'",
+            "Uit het Amerikaanse leger",
+            "Uit de Nederlandse Omgevingswet",
+            "Uit het Kyoto-protocol"
+          ],
+          "antwoord": 0,
+          "uitleg": "Boek blz. 117. Let op het verschil met ISO 9001: die normen vinden hun oorsprong in militaire kwaliteitseisen (H6)."
+        },
+        {
+          "id": "h4-13",
+          "niveau": 1,
+          "type": "mc",
+          "vraag": "Waarop moet een milieuzorgsysteem volgens je boek gebaseerd zijn?",
+          "opties": [
+            "Op de principes van kwaliteitsmanagement en op een risico-inventarisatie en -evaluatie (RI&E)",
+            "Alleen op de wensen van de aandeelhouders",
+            "Op de MVO Prestatieladder",
+            "Op het Akkoord van Parijs"
+          ],
+          "antwoord": 0,
+          "uitleg": "Een milieuzorgsysteem is onderdeel van het managementsysteem en helpt milieudoelen te halen en milieurisico's te beheersen (boek blz. 113)."
+        },
+        {
+          "id": "h4-14",
+          "niveau": 2,
+          "type": "koppel",
+          "vraag": "Drukkerij Groen bouwt een milieuzorgsysteem op. Koppel elke activiteit aan de juiste basiscomponent.",
+          "groepen": [
+            "Milieu-inventarisatie",
+            "Milieubeleidsverklaring",
+            "Milieudoelstellingen",
+            "Milieu-evaluatie"
+          ],
+          "items": [
+            {
+              "tekst": "In kaart brengen hoeveel inkt, papierafval, energie en uitstoot de drukkerij veroorzaakt",
+              "groep": 0
+            },
+            {
+              "tekst": "De directie ondertekent: 'Wij streven naar zo min mogelijk belasting van het milieu'",
+              "groep": 1
+            },
+            {
+              "tekst": "Vóór 2028 30% minder papierafval dan in 2026",
+              "groep": 2
+            },
+            {
+              "tekst": "Elk jaar nagaan of de doelen zijn gehaald en zo nodig bijsturen",
+              "groep": 3
+            }
+          ],
+          "uitleg": "Eerst weten waar je staat (inventarisatie), dan richting geven (beleidsverklaring), meetbaar maken (doelstellingen) en controleren (evaluatie): weer een PDCA-cirkel."
+        },
+        {
+          "id": "h4-15",
+          "niveau": 2,
+          "type": "mc",
+          "vraag": "Schoonmaakbedrijf Glans wil bij een grote opdrachtgever met een certificaat aantonen dat het maatschappelijk verantwoord onderneemt. Wat adviseer je?",
+          "opties": [
+            "ISO 26000, want dat is de bekendste MVO-norm",
+            "De MVO Prestatieladder, want ISO 26000 is een richtlijn en niet certificeerbaar",
+            "ISO 14001, want dat dekt MVO helemaal",
+            "Geen certificaat, MVO kun je niet aantonen"
+          ],
+          "antwoord": 1,
+          "uitleg": "Wie een certificaat wil, kan niet bij ISO 26000 terecht. De Prestatieladder is gebaseerd op ISO 26000 en wél certificeerbaar. ISO 14001 gaat alleen over milieu, niet over het hele MVO-terrein."
+        },
+        {
+          "id": "h4-16",
+          "niveau": 2,
+          "type": "mc",
+          "vraag": "Een land haalt een deel van zijn afgesproken CO₂-reductie door een windpark in een ander land te financieren. Bij welke klimaatafspraak hoort deze mogelijkheid volgens je boek?",
+          "opties": [
+            "Het Kyoto-protocol",
+            "Het Akkoord van Parijs",
+            "ISO 14001",
+            "De EMAS-verordening"
+          ],
+          "antwoord": 0,
+          "uitleg": "In het Kyoto-protocol kan de uitstootafspraak per land verschillen, en landen kregen de mogelijkheid de reductie gedeeltelijk in het buitenland te realiseren (boek blz. 88)."
+        },
+        {
+          "id": "h4-17",
+          "niveau": 2,
+          "type": "mc",
+          "vraag": "Supermarktketen Vers selecteert alleen nog leveranciers met een gecertificeerd milieuzorgsysteem. Welk voordeel van een milieuzorgsysteem zie je hier?",
+          "opties": [
+            "Afnemers geven de voorkeur aan leveranciers met een (gecertificeerd) milieuzorgsysteem; de leverancier onderscheidt zich van de concurrentie",
+            "De leverancier hoeft zich niet meer aan de milieuwet te houden",
+            "Het milieuzorgsysteem vervangt de RI&E",
+            "Er hoeft geen milieu-evaluatie meer te gebeuren"
+          ],
+          "antwoord": 0,
+          "uitleg": "Milieuzorg is een van de aspecten waarop bedrijven hun leveranciers selecteren (boek blz. 7–8 en 115)."
+        },
+        {
+          "id": "h4-18",
+          "niveau": 3,
+          "type": "casus",
+          "casus": "Koffiebranderij Bonenberg (45 medewerkers) noemt zich in haar reclame 'een sociale onderneming'. Feiten: Bonenberg sponsort de plaatselijke hockeyclub 'voor de naamsbekendheid'. Er zijn geen vastgelegde kernwaarden over ethisch of ecologisch handelen, en er gaat geen deel van de winst naar een sociaal doel. Niemand weet hoeveel energie het branden kost of hoeveel afval er is. Supermarktketen Vers, de grootste klant (40% van de omzet), eist binnen één jaar een certificaat waaruit blijkt dat Bonenberg maatschappelijk verantwoord onderneemt. De directeur wil daarom 'snel een ISO 26000-certificaat halen'.",
+          "vraag": "(a) Welk type organisatie volgens Kim Alter is Bonenberg nu? Leg uit waarom het géén sociale onderneming is. (b) Geef advies over het certificaat: ISO 26000 of MVO Prestatieladder? (c) Welke vier basiscomponenten van een milieuzorgsysteem moet Bonenberg opzetten? Maak ze concreet voor deze casus. Sluit af met een kritische conclusie.",
+          "modelantwoord": "(a) Type volgens Kim Alter\nBonenberg is nu een onderneming die maatschappelijke activiteiten ondersteunt (strategische filantropie): het sponsort de hockeyclub met een eigen doel (naamsbekendheid). Het is geen sociale onderneming, want daarvoor moet het een sociaal doel nastreven en een deel van de winst daarvoor gebruiken. Het is ook (nog) geen MVO-onderneming, want er zijn geen kernwaarden over ethisch en ecologisch handelen.\n\n(b) Certificaat\nISO 26000 is een richtlijn ('guidance') en kan niet gecertificeerd worden. De directeur kan dus geen ISO 26000-certificaat halen. Advies: de MVO Prestatieladder. Die is gebaseerd op ISO 26000, AA1000 (stakeholders) en GRI (verslaggeving) en is wél certificeerbaar. ISO 26000 kan Bonenberg wel gebruiken als handleiding om MVO in te voeren.\n\n(c) Milieuzorgsysteem\n• Milieu-inventarisatie: meten hoeveel energie het branden kost, hoeveel afval (koffiezakken, schillen) en uitstoot er is.\n• Milieubeleidsverklaring: de directie legt vast wat Bonenberg wil met het milieu en ondertekent dat.\n• Milieudoelstellingen: SMART, bijv. '15% minder gas per kilo gebrande koffie vóór eind 2027'.\n• Milieu-evaluatie: elk jaar nagaan of de doelen gehaald zijn en bijsturen (PDCA).\n\nTheorie: zes organisatietypen van Kim Alter, ISO 26000 versus MVO Prestatieladder, basiscomponenten van een milieuzorgsysteem.\n\nConclusie: Bonenberg belooft in de reclame meer dan het doet. Zichzelf 'sociale onderneming' noemen zonder sociaal doel is misleidend en kan de klant kosten als Vers het controleert. Eerst inventariseren en echte doelen stellen, dan pas certificeren.",
+          "checklist": [
+            "(a) Strategische filantropie / ondersteunt maatschappelijke activiteiten, met de sponsoring als feit",
+            "(a) Geen sociale onderneming: geen sociaal doel en geen winst naar dat doel",
+            "(b) ISO 26000 is niet certificeerbaar",
+            "(b) Advies MVO Prestatieladder (certificeerbaar, gebaseerd op ISO 26000, AA1000, GRI)",
+            "(c) Vier componenten concreet gemaakt: inventarisatie, beleidsverklaring, doelstellingen, evaluatie",
+            "Kritische conclusie: de reclame belooft meer dan er gebeurt"
+          ],
+          "nodig": 5,
+          "valkuilen": [
+            {
+              "antwoord": "Bonenberg sponsort een club, dus het is een sociale onderneming.",
+              "goed": false,
+              "waarom": "Sponsoring voor naamsbekendheid is strategische filantropie. Een sociale onderneming heeft een sociaal doel als kern en gebruikt winst daarvoor."
+            },
+            {
+              "antwoord": "Bonenberg moet een ISO 26000-certificaat halen.",
+              "goed": false,
+              "waarom": "ISO 26000 is een richtlijn en is niet certificeerbaar."
+            },
+            {
+              "antwoord": "Eerst meten hoeveel energie en afval er is, dan pas doelen stellen.",
+              "goed": true,
+              "waarom": "Juist: zonder inventarisatie weet je niet waar je staat, en zijn doelen giswerk."
+            },
+            {
+              "antwoord": "Met de MVO Prestatieladder toont Bonenberg MVO aan, met ISO 26000 als handleiding.",
+              "goed": true,
+              "waarom": "Goede combinatie: de richtlijn helpt bij het invoeren, de ladder levert het certificaat."
+            }
+          ]
         }
       ]
     },
@@ -503,6 +1713,7 @@
       "id": "h5",
       "titel": "Kwaliteit, IKZ en PDCA",
       "samenvatting": "Kwaliteit kun je op meerdere manieren definiëren (o.a. voldoen aan specificaties, voldoen aan de wens van de gebruiker, prijs-kwaliteitverhouding). Integrale kwaliteitszorg (IKZ) bestaat uit beleid, systeem en borging. Verbeteren gaat via de PDCA-cirkel van Deming. Andere goeroes: Juran (Big Q), Crosby (Maturity Grid, zero defects), Ishikawa (visgraatdiagram), Imai (Kaizen), Kano (klanteisen).",
+      "vakjes": 6,
       "vragen": [
         {
           "id": "h5-1",
@@ -538,13 +1749,13 @@
           "type": "mc",
           "vraag": "Een rederij biedt passagiers gratis wifi aan boord. Dat verwachten ze niet, maar ze worden er wel enthousiast van. Welke Kano-categorie is dit?",
           "opties": [
-            "Basiseis",
-            "Prestatie-eis",
-            "Enthousiasmerende eis (delighter)",
-            "Indifferente eis"
+            "Basisfactor (dissatisfier)",
+            "Prestatiefactor (satisfier)",
+            "Aantrekkelijke factor (delighter)",
+            "Onverschillig attribuut"
           ],
           "antwoord": 2,
-          "uitleg": "Delighters worden niet verwacht, maar verhogen de tevredenheid sterk. Na verloop van tijd kunnen ze basiseisen worden."
+          "uitleg": "Delighters worden niet verwacht, maar verhogen de tevredenheid sterk. Na verloop van tijd kunnen ze een basisfactor worden (boek blz. 157–159)."
         },
         {
           "id": "h5-4",
@@ -613,6 +1824,354 @@
               "waarom": "Goede IKZ-analyse: beleid en systeem ontbreken."
             }
           ]
+        },
+        {
+          "id": "h5-7",
+          "niveau": 1,
+          "type": "koppel",
+          "vraag": "Je boek noemt vijf benaderingen van kwaliteit. Koppel elke omschrijving aan de juiste benadering.",
+          "groepen": [
+            "Transcendent",
+            "Productgericht",
+            "Gebruikersgericht",
+            "Productiegericht",
+            "Waardegericht"
+          ],
+          "items": [
+            {
+              "tekst": "Kwaliteit is universeel herkenbaar, een gevoel; niet precies te meten",
+              "groep": 0
+            },
+            {
+              "tekst": "Kwaliteit zit in meetbare eigenschappen of kenmerken van het product",
+              "groep": 1
+            },
+            {
+              "tekst": "Kwaliteit hangt af van het oordeel van de gebruiker en diens verwachtingen",
+              "groep": 2
+            },
+            {
+              "tekst": "De eisen van het productieproces staan centraal",
+              "groep": 3
+            },
+            {
+              "tekst": "Kwaliteit vergeleken met de betaalde prijs: de toegevoegde waarde voor de koper",
+              "groep": 4
+            }
+          ],
+          "uitleg": "Boek blz. 123–126."
+        },
+        {
+          "id": "h5-8",
+          "niveau": 1,
+          "type": "koppel",
+          "vraag": "Koppel elke kwaliteitsgoeroe aan zijn belangrijkste idee.",
+          "groepen": [
+            "Shewhart",
+            "Deming",
+            "Juran",
+            "Crosby",
+            "Feigenbaum",
+            "Taguchi"
+          ],
+          "items": [
+            {
+              "tekst": "In processen treden altijd variaties op; met statistiek kun je ze monitoren en beheersen",
+              "groep": 0
+            },
+            {
+              "tekst": "PDCA-cirkel; als eerste: de hele organisatie moet bij het verbeteren betrokken zijn",
+              "groep": 1
+            },
+            {
+              "tekst": "Het concept 'interne klant'; Big Q en little q",
+              "groep": 2
+            },
+            {
+              "tekst": "Zero defects; tegen het 'geaccepteerde kwaliteitsniveau'",
+              "groep": 3
+            },
+            {
+              "tekst": "Total Quality Control: de afnemer staat centraal, niet het product",
+              "groep": 4
+            },
+            {
+              "tekst": "Robuust ontwerp en de kwaliteitsverliesfunctie",
+              "groep": 5
+            }
+          ],
+          "uitleg": "Amerikaans: Shewhart, Deming, Juran, Crosby, Feigenbaum (boek blz. 137–148). Japans: Ishikawa, Imai, Kano, Taguchi (blz. 152–159)."
+        },
+        {
+          "id": "h5-9",
+          "niveau": 1,
+          "type": "mc",
+          "vraag": "Hoe omschrijft je boek een audit?",
+          "opties": [
+            "Een systematisch en onafhankelijk onderzoek om vast te stellen of de kwaliteitsactiviteiten en resultaten overeenkomen met wat in het kwaliteitshandboek staat",
+            "Een gesprek waarin de manager een medewerker beoordeelt",
+            "Een controle door de belastingdienst",
+            "Een klanttevredenheidsonderzoek"
+          ],
+          "antwoord": 0,
+          "uitleg": "Met een audit bepaal je objectief of het kwaliteitssysteem functioneert volgens de eisen (boek blz. 132)."
+        },
+        {
+          "id": "h5-10",
+          "niveau": 1,
+          "type": "meerdere",
+          "vraag": "Welke soorten audits noemt je boek? Kies alle juiste antwoorden.",
+          "opties": [
+            "Kwaliteitssysteemaudit",
+            "Procesaudit",
+            "Productaudit",
+            "Dienstaudit",
+            "Persoonlijkheidsaudit",
+            "Marketingaudit"
+          ],
+          "goed": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "uitleg": "Boek blz. 132. In een audit beoordeel je het systeem, het proces, het product of de dienst, nooit de persoon."
+        },
+        {
+          "id": "h5-11",
+          "niveau": 1,
+          "type": "koppel",
+          "vraag": "Wie test de producten? Koppel elk voorbeeld aan het juiste soort laboratorium.",
+          "groepen": [
+            "First-party",
+            "Second-party",
+            "Third-party"
+          ],
+          "items": [
+            {
+              "tekst": "De fabriek test haar eigen fietshelmen in het eigen lab",
+              "groep": 0
+            },
+            {
+              "tekst": "Een supermarktketen test de producten die ze inkoopt",
+              "groep": 1
+            },
+            {
+              "tekst": "Een onafhankelijke keuringsinstantie test de helmen",
+              "groep": 2
+            }
+          ],
+          "uitleg": "First = producent zelf, second = koper of gebruiker, third = onafhankelijke organisatie (boek blz. 133)."
+        },
+        {
+          "id": "h5-12",
+          "niveau": 1,
+          "type": "mc",
+          "vraag": "Wat bedoelde Juran met Big Q en little q?",
+          "opties": [
+            "Big Q: kwaliteit in ieder aspect van de organisatie; little q: het ad hoc oplossen van problemen",
+            "Big Q: grote bedrijven; little q: kleine bedrijven",
+            "Big Q: kwantiteit; little q: kwaliteit",
+            "Big Q: de klant; little q: de leverancier"
+          ],
+          "antwoord": 0,
+          "uitleg": "Voor Juran is kwaliteit een totaalconcept en onderdeel van het managementproces, met nadruk op de menselijke factor (boek blz. 140–144)."
+        },
+        {
+          "id": "h5-13",
+          "niveau": 1,
+          "type": "mc",
+          "vraag": "Hoe definieert Taguchi slechte kwaliteit?",
+          "opties": [
+            "Als het verlies dat een product veroorzaakt voor de maatschappij vanaf het moment dat het verstuurd wordt",
+            "Als elk product dat niet door de eindcontrole komt",
+            "Als een product dat duurder is dan dat van de concurrent",
+            "Als alles wat de klant niet mooi vindt"
+          ],
+          "antwoord": 0,
+          "uitleg": "Volgens Taguchi ontstaat kwaliteitsverlies door te veel spreiding, en nemen de kosten kwadratisch toe met de afwijking van de ideale waarde (kwaliteitsverliesfunctie, boek § 5.7)."
+        },
+        {
+          "id": "h5-14",
+          "niveau": 1,
+          "type": "meerdere",
+          "vraag": "Welke vijf factoren bepalen volgens je boek de klanttevredenheid? Kies alle juiste antwoorden.",
+          "opties": [
+            "Kwaliteit",
+            "Nakomen van afspraken",
+            "Prijs",
+            "Service",
+            "Klantgerichtheid van de leverancier",
+            "Het aantal medewerkers",
+            "Het logo van het bedrijf"
+          ],
+          "goed": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "uitleg": "Boek blz. 128. Een klanttevredenheidsonderzoek (KTO) leert je wat je goed doet en wat beter kan."
+        },
+        {
+          "id": "h5-15",
+          "niveau": 1,
+          "type": "mc",
+          "vraag": "Welke ISO-norm gaat over klachtenmanagement?",
+          "opties": [
+            "ISO 9001",
+            "ISO 10002",
+            "ISO 19011",
+            "ISO 14001"
+          ],
+          "antwoord": 1,
+          "uitleg": "ISO 10002 = klachtenmanagement (boek blz. 129). ISO 19011 is de richtlijn voor audits."
+        },
+        {
+          "id": "h5-16",
+          "niveau": 2,
+          "type": "koppel",
+          "vraag": "Hotel Duinzicht onderzoekt wat gasten belangrijk vinden. Koppel elke eigenschap aan de juiste Kano-categorie.",
+          "groepen": [
+            "Basisfactor (dissatisfier)",
+            "Prestatiefactor (satisfier)",
+            "Aantrekkelijke factor (delighter)",
+            "Onverschillig",
+            "Omgekeerd"
+          ],
+          "items": [
+            {
+              "tekst": "Schone handdoeken: niemand bedankt je ervoor, maar ontbreken geeft woede",
+              "groep": 0
+            },
+            {
+              "tekst": "Snelheid van de wifi: hoe sneller, hoe tevredener",
+              "groep": 1
+            },
+            {
+              "tekst": "Een onverwacht welkomstcadeautje op de kamer",
+              "groep": 2
+            },
+            {
+              "tekst": "De kleur van de deurklinken",
+              "groep": 3
+            },
+            {
+              "tekst": "Een pratende robot bij de receptie, terwijl de gasten juist rust zoeken",
+              "groep": 4
+            }
+          ],
+          "uitleg": "Basisfactoren zijn minimumeisen; prestatiefactoren geven meer tevredenheid naarmate ze beter zijn; delighters verrassen. Onverschillig: de klant geeft er niet om. Omgekeerd: de klant wil juist het tegenovergestelde (boek blz. 157–159)."
+        },
+        {
+          "id": "h5-17",
+          "niveau": 2,
+          "type": "mc",
+          "vraag": "Een productieleider zet elke fout met naam op een bord in de kantine. Sindsdien melden medewerkers veel minder fouten, maar de klachten van klanten stijgen. Welk principe van Deming wordt hier geschonden?",
+          "opties": [
+            "Verdrijf angst (drive out fear)",
+            "Zero defects",
+            "Big Q",
+            "Robuust ontwerp"
+          ],
+          "antwoord": 0,
+          "uitleg": "Demings 8e punt: verdrijf angst. Wie bang is, verstopt fouten; de oorzaken blijven, en de manager krijgt onbetrouwbare informatie. (Zero defects is van Crosby, Big Q van Juran, robuust ontwerp van Taguchi.)"
+        },
+        {
+          "id": "h5-18",
+          "niveau": 2,
+          "type": "mc",
+          "vraag": "Een fabriek spreekt af: '2% fouten is acceptabel.' Wat zou Crosby hiervan zeggen?",
+          "opties": [
+            "Prima, een realistische norm motiveert",
+            "Fout: als je een aantal fouten toestaat, worden die fouten ook echt gemaakt; streef naar zero defects",
+            "Goed, zolang de 2% statistisch wordt bewaakt",
+            "Crosby had geen mening over normen"
+          ],
+          "antwoord": 1,
+          "uitleg": "Crosby zette zich met het zero-defectsprogramma af tegen het Accepted Quality Level (AQL): toegestane fouten worden een doel op zich (boek blz. 144–147)."
+        },
+        {
+          "id": "h5-19",
+          "niveau": 2,
+          "type": "mc",
+          "vraag": "Bij Machinebouwer Pols levert het magazijn de onderdelen steeds te laat en incompleet aan de assemblage. 'Wij hebben geen klanten, alleen collega's,' zegt de magazijnchef. Welk concept helpt hier?",
+          "opties": [
+            "Juran: de interne klant, waarbij elke afdeling de volgende afdeling behandelt als een echte klant",
+            "Taguchi: de kwaliteitsverliesfunctie",
+            "Kano: delighters",
+            "Shewhart: statistische procesbeheersing"
+          ],
+          "antwoord": 0,
+          "uitleg": "Juran bracht het interneklantconcept onder de aandacht: afdelingen moeten rekening houden met elkaars wensen en specificaties (boek blz. 140)."
+        },
+        {
+          "id": "h5-20",
+          "niveau": 2,
+          "type": "mc",
+          "vraag": "Een auditor volgt één echte order van binnenkomst tot aflevering, en controleert bij elke stap of er volgens de procedure is gewerkt. Welke soort audit is dit?",
+          "opties": [
+            "Procesaudit",
+            "Productaudit",
+            "Kwaliteitssysteemaudit",
+            "Dienstaudit"
+          ],
+          "antwoord": 0,
+          "uitleg": "Je volgt één proces van begin tot eind (een 'audit trail'), zoals in je eigen audit-document. Een productaudit kijkt naar het eindproduct; een systeemaudit naar het hele kwaliteitssysteem."
+        },
+        {
+          "id": "h5-21",
+          "niveau": 2,
+          "type": "mc",
+          "vraag": "Een consumentenprogramma test stofzuigers en roept een middenklassemodel van €149 uit tot 'beste koop'. Welke benadering van kwaliteit gebruikt het programma?",
+          "opties": [
+            "Waardegericht",
+            "Transcendent",
+            "Productiegericht",
+            "Productgericht"
+          ],
+          "antwoord": 0,
+          "uitleg": "'Beste koop' weegt de kwaliteit af tegen de prijs: dat is de waardegerichte benadering."
+        },
+        {
+          "id": "h5-22",
+          "niveau": 3,
+          "type": "casus",
+          "casus": "Autoleverancier Remco Parts maakt remschijven. Productieleider Henk hangt sinds januari elke fout met de naam van de medewerker op een bord in de kantine. Feiten: het aantal interne foutmeldingen daalde van 40 naar 6 per maand, maar de klachten van de autofabrikant stegen van 3 naar 11 per maand. Het magazijn levert regelmatig verkeerde gietstukken aan de lijn; de operators passen het dan zelf aan 'om geen gedoe te krijgen'. Henk zegt: 'Kijk, minder meldingen. Mijn aanpak werkt.'",
+          "vraag": "(a) Welk principe van Deming schendt Henk? Leg uit waarom het aantal meldingen daalt, maar het aantal fouten niet. (b) Pas Jurans interneklantconcept toe op het magazijn en de productielijn. (c) Beschrijf in stappen hoe Henk een open meldcultuur opbouwt, en hoe hij meet of het werkt. Sluit af met een kritische conclusie.",
+          "modelantwoord": "(a) Deming: verdrijf angst\nHenk schendt Demings 8e principe, 'drive out fear'. Medewerkers die bang zijn voor een naam op het bord, melden fouten niet meer. De fouten verdwijnen uit beeld, maar de oorzaken blijven, zoals het verkeerde gietstuk. Dat zie je aan de klachten: die stegen van 3 naar 11. Henk krijgt dus onbetrouwbare informatie en kan niet verbeteren.\n\n(b) Juran: de interne klant\nDe productielijn is de interne klant van het magazijn. Het magazijn moet de lijn behandelen als een echte klant: het juiste gietstuk, op tijd en volgens specificatie. Nu lost de lijn het zelf stilletjes op. Daardoor hoort het magazijn nooit dat het fout gaat, en de oorzaak blijft. Afspraak: verkeerde leveringen altijd terugmelden aan het magazijn.\n\n(c) Open meldcultuur in stappen (PDCA)\n• Plan: het bord weghalen. Met het team uitleggen dat het om het proces gaat, niet om de persoon. Doel: minder klachten van de klant, gemeten per maand.\n• Do: medewerkers bedanken voor elke melding. Fouten samen onderzoeken: welke omstandigheid of welk procesprobleem maakte de fout mogelijk? Instructies, training of de aanlevering verbeteren.\n• Check: kijk naar klantklachten, herhaling van dezelfde fout en uitvoering van verbeteracties, niet alleen naar het aantal meldingen.\n• Act: werkende verbeteringen vastleggen in de werkwijze, en op elke melding terugkoppelen wat ermee gebeurd is.\n\nTheorie: Deming (verdrijf angst, hele organisatie betrekken, PDCA), Juran (interne klant), Swiss Cheese (latente fouten blijven verborgen).\n\nConclusie: Henk meet het verkeerde. In het begin zal het aantal meldingen stijgen. Dat is een goed teken: medewerkers krijgen weer vertrouwen. Succes zie je aan dalende klantklachten en aan fouten die niet terugkomen.",
+          "checklist": [
+            "(a) Demings principe 'verdrijf angst' genoemd",
+            "(a) Uitgelegd: angst leidt tot minder melden, niet tot minder fouten (klachten 3 → 11)",
+            "(b) De productielijn is de interne klant van het magazijn, met de gevolgen van stil zelf oplossen",
+            "(c) Stappen: bord weg, melden bedanken, samen oorzaak in het proces zoeken, terugkoppelen",
+            "(c) Meten met klantklachten en herhaling van fouten, niet alleen met het aantal meldingen",
+            "Kritische conclusie: een stijging van meldingen kan juist een goed teken zijn"
+          ],
+          "nodig": 5,
+          "valkuilen": [
+            {
+              "antwoord": "Minder meldingen betekent dat de kwaliteit beter is geworden.",
+              "goed": false,
+              "waarom": "De klachten van de klant stegen. Minder meldingen betekent hier minder durven melden."
+            },
+            {
+              "antwoord": "Henk moet de straffen nog strenger maken, dan let iedereen beter op.",
+              "goed": false,
+              "waarom": "Meer angst leidt tot nog meer verstoppen. Dat is het tegenovergestelde van Deming."
+            },
+            {
+              "antwoord": "Als het aantal meldingen eerst stijgt, krijgen medewerkers weer vertrouwen.",
+              "goed": true,
+              "waarom": "Juist: meer meldingen betekent meer zicht op problemen, en dus kans om te verbeteren."
+            },
+            {
+              "antwoord": "De operators lossen het verkeerde gietstuk zelf op, dus er is geen probleem.",
+              "goed": false,
+              "waarom": "Zo leert het magazijn nooit iets (geen interne klantrelatie) en blijft de oorzaak bestaan."
+            }
+          ]
         }
       ]
     },
@@ -621,6 +2180,7 @@
       "id": "h6",
       "titel": "Certificering en ISO-normen",
       "samenvatting": "Normen leggen eisen vast; een externe certificerende instelling toetst via een audit of een bedrijf eraan voldoet. Belangrijke normen: ISO 9001 (kwaliteit), ISO 14001 (milieu), ISO 45001 (arbo/veiligheid), ISO 27001 (informatiebeveiliging). Niet alle normen zijn certificeerbaar: ISO 27002 en ISO 26000 (MVO) zijn richtlijnen.",
+      "vakjes": 7,
       "vragen": [
         {
           "id": "h6-1",
@@ -791,6 +2351,276 @@
             }
           ],
           "uitleg": "Ezelsbruggetje: 9001 = kwaliteit, 14001 = milieu, 45001 = arbo, 27001 = informatie. ISO 26000 geeft richting voor MVO, maar je kunt je er niet voor laten certificeren."
+        },
+        {
+          "id": "h6-8",
+          "niveau": 1,
+          "type": "mc",
+          "vraag": "Wat is volgens je boek het nut van certificering?",
+          "opties": [
+            "De organisatie laat afnemers en andere belanghebbenden zien dat ze een systeem heeft waarin processen, procedures, verantwoordelijkheden en informatiestromen zijn vastgelegd en gecontroleerd",
+            "Een certificaat garandeert dat elk product foutloos is",
+            "Met een certificaat hoeft een bedrijf geen wetten meer te volgen",
+            "Een certificaat vervangt de interne audits"
+          ],
+          "antwoord": 0,
+          "uitleg": "De klant weet dan dat het bedrijf zich op zijn minst inspant om kwaliteit te leveren. Een garantie op een perfect product is het niet (boek blz. 166–167)."
+        },
+        {
+          "id": "h6-9",
+          "niveau": 1,
+          "type": "mc",
+          "vraag": "Waar vinden de ISO-kwaliteitsnormen hun oorsprong?",
+          "opties": [
+            "In het Amerikaanse leger: militaire kwaliteitsnormen (MIL-Q-9858A), later de AQAP-normen voor leveranciers",
+            "In de Japanse auto-industrie",
+            "In de Europese Unie",
+            "In de zorgsector"
+          ],
+          "antwoord": 0,
+          "uitleg": "Om niet afhankelijk te zijn van wisselende kwaliteit per leverancier, maakte het leger normen. AQAP (Allied Quality Assurance Publication) was eerst bedoeld om leveranciers te beoordelen (boek blz. 168)."
+        },
+        {
+          "id": "h6-10",
+          "niveau": 1,
+          "type": "meerdere",
+          "vraag": "Wat veranderde er met ISO 9001:2015? Kies alle juiste antwoorden.",
+          "opties": [
+            "Ook overheden en concurrenten zijn van belang",
+            "Risicomanagement speelt een belangrijke rol",
+            "De High Level Structure (HLS) werd ingevoerd",
+            "Een certificaat geldt voortaan voor altijd",
+            "Interne audits zijn niet meer nodig"
+          ],
+          "goed": [
+            0,
+            1,
+            2
+          ],
+          "uitleg": "Boek blz. 169. Door de HLS hebben ISO-managementsysteemnormen dezelfde opbouw, wat integreren (SHEQ) makkelijker maakt."
+        },
+        {
+          "id": "h6-11",
+          "niveau": 1,
+          "type": "meerdere",
+          "vraag": "Welke onderdelen van de High Level Structure (HLS) noemt je boek? Kies alle juiste antwoorden.",
+          "opties": [
+            "Leiderschap",
+            "Risicomanagement",
+            "Compliance management",
+            "Procesmanagement",
+            "Verbetermanagement",
+            "Borging en aantoonbaarheid",
+            "Marketingmanagement",
+            "Salarisbeheer"
+          ],
+          "goed": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "uitleg": "Je boek noemt zes onderdelen (blz. 169–170). Let op: de officiële HLS-norm heeft tien hoofdstukken. Gebruik op het tentamen de indeling uit je boek."
+        },
+        {
+          "id": "h6-12",
+          "niveau": 1,
+          "type": "koppel",
+          "vraag": "Koppel elke voedselnorm of -regeling aan de juiste omschrijving.",
+          "groepen": [
+            "ISO 22000",
+            "BRC",
+            "IFS",
+            "GMP",
+            "IKB",
+            "GFSI"
+          ],
+          "items": [
+            {
+              "tekst": "Eisen aan een managementsysteem voor voedselveiligheid, gericht op alle schakels in de keten",
+              "groep": 0
+            },
+            {
+              "tekst": "Brits voedselveiligheidsplan, gebaseerd op de volledige HACCP-methodiek",
+              "groep": 1
+            },
+            {
+              "tekst": "Lijkt voor 90–95% op BRC; beperkt de risico's van private labels in alle stadia van de productie",
+              "groep": 2
+            },
+            {
+              "tekst": "Kwaliteitszorg rond de productie in de voedings-, farmaceutische en gezondheidsmiddelenindustrie",
+              "groep": 3
+            },
+            {
+              "tekst": "Nederlandse ketensystemen die kwaliteit en herkomst van vlees garanderen",
+              "groep": 4
+            },
+            {
+              "tekst": "Initiatief om standaarden voor voedselveiligheid te maken",
+              "groep": 5
+            }
+          ],
+          "uitleg": "Boek blz. 174–177. HACCP = Hazard Analysis and Critical Control Point."
+        },
+        {
+          "id": "h6-13",
+          "niveau": 1,
+          "type": "mc",
+          "vraag": "Waar gaat ISO 17021 over?",
+          "opties": [
+            "Eisen aan certificerende instellingen (de organisaties die certificeren)",
+            "Eisen aan voedselveiligheid",
+            "Klachtenmanagement",
+            "Informatiebeveiliging"
+          ],
+          "antwoord": 0,
+          "uitleg": "Ook de keurder wordt gekeurd: ISO 17021 specificeert eisen voor certificerende instellingen (boek blz. 171–172)."
+        },
+        {
+          "id": "h6-14",
+          "niveau": 1,
+          "type": "mc",
+          "vraag": "Wat doet HKZ in de zorg?",
+          "opties": [
+            "In overleg met belangrijke stakeholders kwaliteitseisen opstellen voor deelgebieden van zorg en welzijn",
+            "Ziekenhuizen financieren",
+            "Artsen hun diploma geven",
+            "De voedselveiligheid in ziekenhuiskeukens controleren"
+          ],
+          "antwoord": 0,
+          "uitleg": "HKZ = Harmonisatie Kwaliteitsbeoordeling in Zorg en Welzijn. Qualicor Europe accrediteert zorginstellingen in Nederland en Vlaanderen (boek blz. 172–173)."
+        },
+        {
+          "id": "h6-15",
+          "niveau": 1,
+          "type": "volgorde",
+          "vraag": "Zet de stappen van een procesgerichte audit in de goede volgorde (zie je audit-document).",
+          "stappen": [
+            "Openingsgesprek: doel, scope en planning uitleggen",
+            "Een echt proces volgen van input tot output (audit trail)",
+            "Per auditvraag bewijs verzamelen: interview, observatie en document",
+            "Bevindingen noteren: conform, kleine afwijking, grote afwijking of verbeterpunt",
+            "Slotgesprek: bevindingen terugkoppelen en laten bevestigen",
+            "Rapport en opvolging: corrigerende maatregelen met deadline, later controleren"
+          ],
+          "uitleg": "In het openingsgesprek benadruk je dat het proces wordt beoordeeld, niet de persoon. In het slotgesprek discussieer je niet over oplossingen. Opvolging sluit de PDCA-cirkel."
+        },
+        {
+          "id": "h6-16",
+          "niveau": 2,
+          "type": "mc",
+          "vraag": "Vleesverwerker Holtvlees wil supermarkten kunnen garanderen waar het vlees vandaan komt en hoe het in alle schakels, van boer tot slachterij, is geproduceerd. Welk systeem past het best?",
+          "opties": [
+            "IKB (Integrale Keten Beheersing)",
+            "ISO 27001",
+            "ISO 26000",
+            "ISO 17021"
+          ],
+          "antwoord": 0,
+          "uitleg": "IKB-systemen geven garanties over kwaliteit en herkomst van vlees in alle schakels van de keten (boek blz. 176–177)."
+        },
+        {
+          "id": "h6-17",
+          "niveau": 2,
+          "type": "mc",
+          "vraag": "Een klant zegt: 'Jullie zijn ISO 9001-gecertificeerd, dus jullie producten zijn altijd foutloos.' Wat antwoord je?",
+          "opties": [
+            "Klopt, dat garandeert het certificaat",
+            "Nee, het certificaat laat zien dat we een gecontroleerd systeem hebben en ons inspannen voor kwaliteit; het is geen garantie op elk product",
+            "Nee, ISO 9001 gaat alleen over milieu",
+            "Klopt, anders verliezen we het certificaat direct"
+          ],
+          "antwoord": 1,
+          "uitleg": "Certificering toont aan dat processen en verantwoordelijkheden zijn vastgelegd en dat er gecontroleerd wordt of men volgens de normen werkt. Een foutloos product garandeert het niet."
+        },
+        {
+          "id": "h6-18",
+          "niveau": 2,
+          "type": "mc",
+          "vraag": "Je auditeert het laden van vrachtwagens. Welke vraag is volgens je audit-document de beste?",
+          "opties": [
+            "'U controleert de lading toch altijd?'",
+            "'Kunt u laten zien waar u vastlegt dat de lading is gecontroleerd?'",
+            "'Vindt u zelf dat u goed werkt?'",
+            "'Klopt het dat uw collega de controle vaak overslaat?'"
+          ],
+          "antwoord": 1,
+          "uitleg": "Een laat-zien-vraag levert bewijs op. Vermijd gesloten en sturende vragen ('toch altijd?'). Gebruik verder open vragen en LSD: luisteren, samenvatten, doorvragen."
+        },
+        {
+          "id": "h6-19",
+          "niveau": 2,
+          "type": "mc",
+          "vraag": "Fabrikant Kaasmeester maakt huismerkkaas voor een grote Britse supermarktketen. Die eist een voedselveiligheidsstandaard die gebaseerd is op HACCP. Welke ligt het meest voor de hand?",
+          "opties": [
+            "BRC",
+            "ISO 45001",
+            "MVO Prestatieladder",
+            "ISO 27002"
+          ],
+          "antwoord": 0,
+          "uitleg": "BRC (British Retail Consortium) is gebaseerd op HACCP en bedoeld om de risico's van private labels (huismerken) te beperken. IFS lijkt er sterk op, maar BRC is de Britse standaard."
+        },
+        {
+          "id": "h6-20",
+          "niveau": 2,
+          "type": "meerdere",
+          "vraag": "Je auditeert bij Transportbedrijf Vlot. Welke bevindingen zijn goed genoteerd (feitelijk en herleidbaar)? Kies alle juiste antwoorden.",
+          "opties": [
+            "Controlelijst laden ontbrak bij 2 van de 5 bekeken orders (orders 1124–1128, 14-11)",
+            "De planner maakt een slordige indruk",
+            "Opleidingsmatrix ingezien: alle 12 chauffeurs hebben een geldig code 95-certificaat",
+            "Ik denk dat de chauffeurs de procedure niet serieus nemen",
+            "Interview met chauffeur J. (14-11): kent de procedure bij schade aan de lading niet"
+          ],
+          "goed": [
+            0,
+            2,
+            4
+          ],
+          "uitleg": "Noteer alleen feiten met bron (document, registratie, interview of observatie), geen meningen of indrukken. Zo kan iedereen achteraf nagaan waar je oordeel op berust."
+        },
+        {
+          "id": "h6-21",
+          "niveau": 3,
+          "type": "casus",
+          "casus": "Je bent interne auditor bij Groothandel FrisFood (ISO 9001, 80 medewerkers). Je auditeert het proces 'orders verzamelen en verzenden'. Volgens de procedure scant de orderpicker elk product, telt een tweede medewerker steekproefsgewijs 1 op de 10 orders na, en wordt elke afwijking vastgelegd in het afwijkingenregister. Klanten klaagden het afgelopen kwartaal 27 keer over verkeerde of ontbrekende producten. De teamleider zegt vooraf: 'Bij ons gaat alles volgens de procedure.'",
+          "vraag": "(a) Beschrijf in stappen hoe je deze audit uitvoert, van openingsgesprek tot opvolging. (b) Welk bewijs verzamel je, uit welke drie bronnen? Geef bij elke bron een concreet voorbeeld voor deze casus, en twee goede auditvragen. (c) Je vindt dat de nacontrole bij 6 van de 20 bekeken orders niet is gedaan. Hoe noteer en beoordeel je dat, en hoe zorg je dat het wordt opgelost? Sluit af met een conclusie.",
+          "modelantwoord": "(a) Stappen (procesgerichte audit, ISO 19011)\n1. Openingsgesprek: doel, scope en planning uitleggen, en benadrukken dat het proces wordt beoordeeld, niet de persoon.\n2. Proces volgen: een paar echte orders volgen van binnenkomst tot verzending (audit trail).\n3. Bewijs verzamelen per auditvraag.\n4. Bevindingen noteren: conform, kleine afwijking, grote afwijking of verbeterpunt. Alleen feiten.\n5. Slotgesprek: bevindingen terugkoppelen en laten bevestigen, zonder te discussiëren over oplossingen.\n6. Rapport en opvolging: corrigerende maatregelen met een verantwoordelijke en een deadline, en later controleren of ze werken.\n\n(b) Bewijs uit drie bronnen\n• Document: de procedure orderverzamelen en het afwijkingenregister.\n• Registratie: scanlogs van de orders en de aftekenlijst van de nacontrole. Komen de 27 klachten terug in het register?\n• Interview en observatie: meekijken bij het verzamelen en praten met orderpickers.\nGoede auditvragen: 'Hoe gaat u te werk als een product niet scant?' (open) en 'Kunt u laten zien waar de nacontrole wordt vastgelegd?' (laat-zien). Niet: 'U telt toch altijd na?' (sturend).\n\n(c) De bevinding\nNoteren als feit met bron: 'Nacontrole niet uitgevoerd bij 6 van de 20 bekeken orders (aftekenlijst week 46, orders …).' Dit is een afwijking van de eigen procedure. Omdat het om 30% gaat en er 27 klachten zijn, is er een duidelijk verband met de klantkwaliteit; ik beoordeel dit als een (grote) afwijking. Hoe zwaar precies, hangt af van de regels van de organisatie. In het slotgesprek laat ik het bevestigen. De afdeling stelt een corrigerende maatregel op met een verantwoordelijke en een deadline, bijv. de oorzaak onderzoeken (tijdsdruk? onduidelijk wie het doet?). Bij de vervolgaudit controleer ik of de maatregel werkt (PDCA).\n\nTheorie: ISO 19011, procesgerichte audit, drie bronnen van bewijs, interviewtechniek (open vragen, laat-zien, LSD), PDCA.\n\nConclusie: 'alles gaat volgens de procedure' is een bewering, geen bewijs. De audit laat met feiten zien dat de praktijk afwijkt van het papier, en dat verklaart de klachten. Pas met opvolging levert de audit verbetering op.",
+          "checklist": [
+            "(a) Stappen van openingsgesprek tot opvolging in de goede volgorde",
+            "(a) Het proces wordt beoordeeld, niet de persoon",
+            "(b) Bewijs uit drie bronnen (document, registratie, interview of observatie), concreet voor FrisFood",
+            "(b) Twee goede auditvragen (open of laat-zien), geen sturende vraag",
+            "(c) Bevinding feitelijk en herleidbaar genoteerd, en beoordeeld als afwijking",
+            "(c) Corrigerende maatregel met verantwoordelijke en deadline, en later controleren of hij werkt"
+          ],
+          "nodig": 5,
+          "valkuilen": [
+            {
+              "antwoord": "De teamleider zegt dat alles volgens de procedure gaat, dus het proces is conform.",
+              "goed": false,
+              "waarom": "Een bewering is geen bewijs. Je moet het zelf vaststellen in documenten, registraties en de praktijk."
+            },
+            {
+              "antwoord": "'U telt toch altijd 1 op de 10 orders na?'",
+              "goed": false,
+              "waarom": "Een sturende, gesloten vraag: het antwoord is bijna altijd 'ja'."
+            },
+            {
+              "antwoord": "Nacontrole niet uitgevoerd bij 6 van de 20 orders (aftekenlijst week 46).",
+              "goed": true,
+              "waarom": "Feitelijk, met getal en bron, dus herleidbaar."
+            },
+            {
+              "antwoord": "In het slotgesprek vertel ik precies hoe ze het moeten oplossen.",
+              "goed": false,
+              "waarom": "De auditor stelt vast; de afdeling zelf bedenkt de corrigerende maatregel. Anders keur je later je eigen oplossing."
+            }
+          ]
         }
       ]
     },
@@ -799,6 +2629,7 @@
       "id": "h7",
       "titel": "Procesmanagement",
       "samenvatting": "Processen deel je in als primair (voegt direct waarde toe voor de klant), secundair (ondersteunend) en tertiair (besturend). Verbeteren kan stapsgewijs (BPI) of door radicaal herontwerp (BPR). Afspraken leg je vast in een documenthiërarchie: handboek → procedure → werkinstructie. Een flowchart (stroomloopschema) maakt het proces zichtbaar.",
+      "vakjes": 6,
       "vragen": [
         {
           "id": "h7-1",
@@ -932,6 +2763,295 @@
             }
           ],
           "uitleg": "Primair levert direct waarde voor de klant (de container verplaatsen of bewaren). Secundair maakt dat mogelijk (onderhoud, HR). Tertiair stuurt de organisatie (plannen, beoordelen)."
+        },
+        {
+          "id": "h7-7",
+          "niveau": 1,
+          "type": "mc",
+          "vraag": "Wat is procesmanagement volgens je boek?",
+          "opties": [
+            "Het vastleggen, inrichten, managen en actief beheersen van de bedrijfsprocessen",
+            "Het eenmalig tekenen van een organogram",
+            "Het beheren van rechtszaken (processen)",
+            "Het inkopen van grondstoffen"
+          ],
+          "antwoord": 0,
+          "uitleg": "Procesmanagement geeft inzicht in hoe processen verlopen en helpt doelen te halen, met de PDCA-cirkel (boek blz. 182)."
+        },
+        {
+          "id": "h7-8",
+          "niveau": 1,
+          "type": "koppel",
+          "vraag": "Bij procesmanagement heeft elke stap van PDCA eigen activiteiten. Koppel elke activiteit aan de juiste stap.",
+          "groepen": [
+            "Plan",
+            "Do",
+            "Check",
+            "Act"
+          ],
+          "items": [
+            {
+              "tekst": "Beleid vaststellen en een planning opstellen",
+              "groep": 0
+            },
+            {
+              "tekst": "Organiseren en medewerkers activeren en motiveren",
+              "groep": 1
+            },
+            {
+              "tekst": "Het proces beheersen: komen de producten overeen met de specificaties?",
+              "groep": 2
+            },
+            {
+              "tekst": "Bijsturen bij afwijkingen, zodat er een verbetercyclus ontstaat",
+              "groep": 3
+            }
+          ],
+          "uitleg": "Boek blz. 182."
+        },
+        {
+          "id": "h7-9",
+          "niveau": 1,
+          "type": "koppel",
+          "vraag": "Koppel elke omschrijving aan de juiste goederenstroom.",
+          "groepen": [
+            "Convergent",
+            "Divergent",
+            "Parallel",
+            "Serie"
+          ],
+          "items": [
+            {
+              "tekst": "Onderdelen van verschillende bedrijven worden samengebracht en tot een nieuw product geassembleerd",
+              "groep": 0
+            },
+            {
+              "tekst": "Uit één grondstof worden diverse producten gemaakt",
+              "groep": 1
+            },
+            {
+              "tekst": "Verschillende goederenstromen lopen onafhankelijk van elkaar door het bedrijf",
+              "groep": 2
+            },
+            {
+              "tekst": "Identieke producten worden achter elkaar gemaakt, met per stap steeds één handeling",
+              "groep": 3
+            }
+          ],
+          "uitleg": "Boek blz. 184–185."
+        },
+        {
+          "id": "h7-10",
+          "niveau": 1,
+          "type": "meerdere",
+          "vraag": "Welke voordelen van procedures noemt je boek? Kies alle juiste antwoorden.",
+          "opties": [
+            "Nieuwe medewerkers helder instrueren",
+            "Mondelinge instructies ondersteunen",
+            "Verantwoordelijkheden in het productieproces duidelijk vaststellen",
+            "Uitvoeringsfouten voorkomen",
+            "Vertrouwen wekken bij afnemers, leveranciers en andere betrokkenen",
+            "Leidinggevenden zijn niet meer nodig"
+          ],
+          "goed": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "uitleg": "Een procedure is een serie instructies die in een bepaalde volgorde worden uitgevoerd (boek § 7.2)."
+        },
+        {
+          "id": "h7-11",
+          "niveau": 1,
+          "type": "meerdere",
+          "vraag": "Aan welke eisen moet een kwaliteitshandboek voldoen? Kies alle juiste antwoorden.",
+          "opties": [
+            "Het is gemakkelijk voorhanden",
+            "Het is gebruiksvriendelijk",
+            "Het wordt voortdurend up-to-date gehouden",
+            "Het is overzichtelijk voor een buitenstaander",
+            "Het is alleen bestemd voor de directie",
+            "Het is zo dik mogelijk"
+          ],
+          "goed": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "uitleg": "Het handboek is in de eerste plaats voor de medewerkers: zij moeten de procedures en instructies tijdens het werk kunnen raadplegen (boek blz. 192)."
+        },
+        {
+          "id": "h7-12",
+          "niveau": 1,
+          "type": "volgorde",
+          "vraag": "Zet de documenten van het kwaliteitssysteem in de goede volgorde, van het hoogste niveau (algemeen) naar het laagste (gedetailleerd).",
+          "stappen": [
+            "Kwaliteitshandboek",
+            "Procedures",
+            "Werkinstructies"
+          ],
+          "uitleg": "1e niveau: kwaliteitshandboek (beleid, het geheel). 2e niveau: procedures (wie doet wat in welke volgorde). 3e niveau: werkinstructies (hoe voer je één taak precies uit) (boek blz. 193)."
+        },
+        {
+          "id": "h7-13",
+          "niveau": 1,
+          "type": "mc",
+          "vraag": "Waar is Quick Response Manufacturing (QRM) op gericht?",
+          "opties": [
+            "Het verkorten van de doorlooptijd van een proces",
+            "Het verlagen van de lonen",
+            "Het halen van ISO-certificaten",
+            "Het sneller beantwoorden van klachten"
+          ],
+          "antwoord": 0,
+          "uitleg": "QRM = de doorlooptijd van een proces verminderen (boek blz. 187)."
+        },
+        {
+          "id": "h7-14",
+          "niveau": 1,
+          "type": "mc",
+          "vraag": "Wat laat een flowchart (stroomdiagram) zien?",
+          "opties": [
+            "Welke activiteiten er zijn, hoe ze logisch op elkaar volgen, waar controles zijn ingebouwd en waar go/no-go-beslissingen vallen",
+            "Alleen wie de baas is van wie",
+            "De financiële resultaten per kwartaal",
+            "Hoe tevreden klanten zijn"
+          ],
+          "antwoord": 0,
+          "uitleg": "Een flowchart geeft werkstromen visueel weer, met vaste symbolen (boek blz. 193–194). Een organogram laat de hiërarchie zien."
+        },
+        {
+          "id": "h7-15",
+          "niveau": 1,
+          "type": "mc",
+          "vraag": "Wat zijn tertiaire processen?",
+          "opties": [
+            "Bestuurlijke processen die de primaire en secundaire processen aansturen, zoals visie, missie en strategie formuleren",
+            "Processen die direct waarde toevoegen voor de klant",
+            "Ondersteunende processen zoals administratie en personeelszaken",
+            "Processen die worden uitbesteed"
+          ],
+          "antwoord": 0,
+          "uitleg": "Primair = kernproces, voegt waarde toe voor de klant. Secundair = ondersteunend. Tertiair = besturend (boek blz. 185)."
+        },
+        {
+          "id": "h7-16",
+          "niveau": 2,
+          "type": "koppel",
+          "vraag": "Koppel elk bedrijf aan de goederenstroom die erbij past.",
+          "groepen": [
+            "Convergent",
+            "Divergent",
+            "Parallel",
+            "Serie"
+          ],
+          "items": [
+            {
+              "tekst": "Een autofabriek zet onderdelen van tientallen leveranciers samen tot een auto",
+              "groep": 0
+            },
+            {
+              "tekst": "Een zuivelfabriek maakt van melk yoghurt, kaas en boter",
+              "groep": 1
+            },
+            {
+              "tekst": "Een drukkerij werkt tegelijk aan folders, boeken en visitekaartjes van verschillende klanten",
+              "groep": 2
+            },
+            {
+              "tekst": "Een bottelarij vult de hele dag identieke flessen frisdrank",
+              "groep": 3
+            }
+          ],
+          "uitleg": "Het soort goederenstroom bepaalt waar je kwaliteitscontroles het best inbouwt. Bij convergent bijvoorbeeld bij de ontvangst van onderdelen van toeleveranciers."
+        },
+        {
+          "id": "h7-17",
+          "niveau": 2,
+          "type": "mc",
+          "vraag": "Een ziekenhuisafdeling verkort de wachttijd door het aanmeldformulier te vereenvoudigen. De organisatie en de afdelingen blijven precies hetzelfde. Is dit BPI of BPR?",
+          "opties": [
+            "BPI: de structuur blijft gelijk, een deelproces wordt efficiënter",
+            "BPR: elke procesverbetering is BPR",
+            "BPR: omdat er een formulier verandert",
+            "Geen van beide"
+          ],
+          "antwoord": 0,
+          "uitleg": "BPI verbetert deelprocessen zonder de organisatie structureel te veranderen. BPR herziet het hele proces grondig, vaak met moderne informatietechnologie (boek blz. 185–187)."
+        },
+        {
+          "id": "h7-18",
+          "niveau": 2,
+          "type": "meerdere",
+          "vraag": "Het kwaliteitshandboek van Installatiebedrijf Warmte telt 400 pagina's, staat alleen op de laptop van de kwaliteitsmanager en is voor het laatst bijgewerkt in 2019. Aan welke eisen voldoet het níet? Kies alle juiste antwoorden.",
+          "opties": [
+            "Gemakkelijk voorhanden",
+            "Up-to-date gehouden",
+            "Gebruiksvriendelijk",
+            "Ondertekend door elke klant"
+          ],
+          "goed": [
+            0,
+            1,
+            2
+          ],
+          "uitleg": "Monteurs kunnen het niet raadplegen (niet voorhanden), het is verouderd, en 400 pagina's is niet gebruiksvriendelijk. 'Ondertekend door elke klant' is geen eis uit je boek."
+        },
+        {
+          "id": "h7-19",
+          "niveau": 2,
+          "type": "mc",
+          "vraag": "Welk proces is in een ziekenhuis secundair?",
+          "opties": [
+            "Operaties uitvoeren",
+            "Verpleegkundige zorg aan het bed",
+            "Salarisadministratie",
+            "De meerjarenstrategie bepalen"
+          ],
+          "antwoord": 2,
+          "uitleg": "Operaties en verpleging zijn primair (waarde voor de patiënt). Salarisadministratie ondersteunt (secundair). De strategie bepalen is besturend (tertiair)."
+        },
+        {
+          "id": "h7-20",
+          "niveau": 3,
+          "type": "casus",
+          "casus": "Autobedrijf Van Leeuwen levert elke maand zo'n 120 auto's af. Bij 18% van de afleveringen klaagt de klant: de auto is niet schoon, de tweede sleutel ontbreekt of de papieren zijn niet compleet. De werkplaats denkt dat de verkoper alles controleert, en de verkoper denkt dat de werkplaats dat doet. Er is geen vastgelegde procedure: iedere verkoper heeft zijn eigen werkwijze, en nieuwe medewerkers leren het 'van horen zeggen'.",
+          "vraag": "(a) Wat voor soort proces is afleveren (primair, secundair of tertiair), en waarom is dat belangrijk? (b) Verbeter de afleverkwaliteit met de vier stappen van PDCA, met een meetbaar doel en de getallen uit de casus. (c) Hoe leg je de nieuwe werkwijze vast zodat hij blijft werken? Gebruik de documenthiërarchie, een flowchart en minstens twee voordelen van procedures. Sluit af met een conclusie.",
+          "modelantwoord": "(a) Soort proces\nAfleveren is een primair proces: het is het moment waarop de klant de waarde ontvangt. Primaire processen dragen het meest bij aan de klanttevredenheid, dus fouten hier wegen zwaar.\n\n(b) PDCA\n• Plan: klachten verzamelen en indelen (vuil, sleutel, papieren). Doel: het aandeel afleveringen met een klacht daalt van 18% naar maximaal 5% binnen zes maanden.\n• Do: een gezamenlijke afleverchecklist (schoon, twee sleutels, papieren compleet, uitleg aan de klant). Eén eindverantwoordelijke per aflevering. Eerst op kleine schaal testen, bijv. één verkoper of één maand.\n• Check: maandelijks het percentage afleveringen met een klacht meten en vergelijken met 18%. Nagaan of de checklist echt wordt gebruikt, en klanten naar hun ervaring vragen.\n• Act: werkt het, dan vastleggen in de standaardprocedure en het inwerkprogramma. Werkt het niet, dan de oorzaak opnieuw onderzoeken. Daarna begint de cirkel opnieuw met het volgende probleem.\n\n(c) Vastleggen\n• Documenthiërarchie: in het kwaliteitshandboek het beleid ('elke auto wordt compleet en schoon afgeleverd'), in een procedure wie wat doet bij de overdracht van werkplaats naar verkoop, en in een werkinstructie of checklist hoe je de auto precies controleert.\n• Flowchart: de stappen van de afleverdag, met controlepunten en een go/no-go-beslissing ('checklist compleet? zo niet, dan geen aflevering').\n• Voordelen van procedures: nieuwe medewerkers helder instrueren (in plaats van 'van horen zeggen'), verantwoordelijkheden duidelijk vaststellen (de werkplaats-verkoopkwestie), uitvoeringsfouten voorkomen.\n\nTheorie: primaire processen, PDCA in procesmanagement, documenthiërarchie, flowchart, voordelen van procedures, interne klant (de verkoop is klant van de werkplaats).\n\nConclusie: het probleem is niet dat mensen slecht werken, maar dat de overdracht nergens is vastgelegd. Met één eigenaar, een checklist en een go/no-go-moment wordt kwaliteit geborgd.",
+          "checklist": [
+            "(a) Primair proces, met uitleg waarom dat zwaar weegt voor de klant",
+            "(b) Plan met een meetbaar doel uitgaand van 18%",
+            "(b) Do, Check en Act concreet (checklist, eerst klein testen, meten, vastleggen of opnieuw onderzoeken)",
+            "(c) Documenthiërarchie: handboek, procedure, werkinstructie of checklist",
+            "(c) Flowchart met controle- of go/no-go-moment",
+            "(c) Minstens twee voordelen van procedures, gekoppeld aan de casus"
+          ],
+          "nodig": 5,
+          "valkuilen": [
+            {
+              "antwoord": "De verkopers moeten gewoon beter opletten.",
+              "goed": false,
+              "waarom": "De oorzaak zit in het proces: niemand is verantwoordelijk en niets is vastgelegd."
+            },
+            {
+              "antwoord": "We schrijven een procedure en dan is het klaar.",
+              "goed": false,
+              "waarom": "Zonder Check (meten, controleren of hij gebruikt wordt) en Act blijft de procedure een papieren tijger."
+            },
+            {
+              "antwoord": "Eén eindverantwoordelijke per aflevering en een go/no-go-moment in de flowchart.",
+              "goed": true,
+              "waarom": "Dat lost precies het gat in de overdracht op: iedereen dacht dat de ander het deed."
+            },
+            {
+              "antwoord": "Afleveren is secundair, want het gebeurt na de verkoop.",
+              "goed": false,
+              "waarom": "Afleveren is het moment waarop de klant zijn waarde krijgt: primair."
+            }
+          ]
         }
       ]
     }

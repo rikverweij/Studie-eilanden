@@ -73,6 +73,8 @@ export type Laag = {
   id: string;
   titel: string;
   samenvatting: string;
+  // Hoeveel vakjes deze laag op het pad heeft. Elk vakje trekt een rondje uit "vragen" (de pot).
+  vakjes?: number;
   vragen: Vraag[];
 };
 
