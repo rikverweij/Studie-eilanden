@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import { SITE_URL } from "@/lib/site";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -12,9 +13,20 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+// Wat Google en WhatsApp laten zien als iemand je site vindt of deelt
 export const metadata: Metadata = {
-  title: "Studie-eilanden",
-  description: "Oefen je tentamenstof en strijd tegen je klasgenoten.",
+  metadataBase: new URL(SITE_URL),
+  title: "Studie-eilanden: oefen je tentamens door een berg te beklimmen",
+  description:
+    "Gratis oefensite voor hbo-tentamens. Beklim per vak een 3D-berg met oefenvragen, flitskaarten, quizzen en een oefententamen met casussen. Begint met Kwaliteitsmanagement (KWA).",
+  openGraph: {
+    title: "Studie-eilanden",
+    description: "Oefen je tentamenstof door een berg te beklimmen. Gratis, zonder account.",
+    url: SITE_URL,
+    siteName: "Studie-eilanden",
+    locale: "nl_NL",
+    type: "website",
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
