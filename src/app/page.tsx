@@ -17,7 +17,8 @@ export default function Home() {
             Welkom op Studie-eilanden!
           </h1>
           <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-          Oefen je tentamenstof en strijd tegen je klasgenoten. </p>
+          Oefen je tentamenstof en strijd tegen je klasgenoten.
+          </p>
         </div>
         <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
           <a
