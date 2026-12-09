@@ -58,3 +58,7 @@ Een gratis oefensite waarop studenten (eerst mijn opleiding, later misschien and
 
 ## Vragen en lesstof
 De echte vragen komen later, uit mijn eigen materiaal (samenvattingen, ppt's, boeken). Vragen moeten **inhoudelijk kloppen**; bij twijfel aan mij vragen in plaats van gokken.
+- **Inhoud en code gescheiden**: elk vak is één JSON-bestand in `src/data/vakken/` (vorm: zie `types.ts`; voorbeeld `kwa.json`). Nieuw vak = nieuw bestand + in `index.ts` zetten.
+- `kwa.json` is nu een **proefversie** om te testen of alles werkt; de echte tentameninformatie volgt later.
+- Altijd ook **casusvragen met modelantwoord** (mijn tentamens zijn casus-gebaseerd), niet alleen meerkeuze.
+- Een laag telt pas als **beklommen** na meerdere sessies goed, en oudere lagen komen af en toe terug (herhaling), zodat de berg geen kortetermijngeheugen meet.

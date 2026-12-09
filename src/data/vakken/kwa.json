@@ -1,0 +1,375 @@
+{
+  "vak": "Kwaliteitsmanagement",
+  "afkorting": "KWA",
+  "versie": "oefenmodel-1",
+  "let_op": "Inhoud is opgesteld op basis van je samenvatting en studiegids P3.1 en algemene vakkennis. Controleer begrippen en paginanummers tegen je eigen boek voordat je ervan leert.",
+  "top": {
+    "naam": "Verkeerstoren containerterminal Maasvlakte",
+    "beschrijving": "Alle lagen komen samen: veiligheid van kranen en personeel, Arbo, milieu, ISO-certificering en procesbesturing."
+  },
+  "tentamen": {
+    "vorm": "Open boek, casus",
+    "toetst": ["kennis", "begrip", "toepassing", "analytisch vermogen"],
+    "kernvraag": "Beschrijf hoe integrale kwaliteitszorg (IKZ) bij een bedrijf geregeld is en doe verbetervoorstellen, rekening houdend met cultuur, structuur en het soort proces.",
+    "taal": "NL",
+    "tijd_minuten": null
+  },
+  "lagen": [
+    {
+      "nr": 1,
+      "id": "h1",
+      "titel": "SHEQ en historie",
+      "samenvatting": "SHEQ staat voor Safety, Health, Environment en Quality. Bedrijven brengen deze vier gebieden steeds vaker onder in één geïntegreerd managementsysteem, omdat de normen dezelfde opbouw hebben (beleid, risico's, PDCA, audits).",
+      "vragen": [
+        {
+          "id": "h1-1",
+          "type": "mc",
+          "vraag": "Waar staat SHEQ voor?",
+          "opties": [
+            "Safety, Health, Environment, Quality",
+            "Security, Hygiene, Efficiency, Quality",
+            "Safety, Hazard, Emission, Quality",
+            "Standard, Health, Environment, Quantity"
+          ],
+          "antwoord": 0,
+          "uitleg": "Veiligheid, gezondheid, milieu en kwaliteit: de vier gebieden die in het vak samenkomen."
+        },
+        {
+          "id": "h1-2",
+          "type": "mc",
+          "vraag": "Wat is het belangrijkste argument om S, H, E en Q in één managementsysteem onder te brengen?",
+          "opties": [
+            "Het is wettelijk verplicht",
+            "De systemen overlappen sterk (beleid, risicoanalyse, PDCA, audits), dus integratie voorkomt dubbel werk",
+            "Certificering is dan gratis",
+            "Dan is er geen preventiemedewerker meer nodig"
+          ],
+          "antwoord": 1,
+          "uitleg": "Integratie is niet verplicht. Het voordeel is efficiëntie: één beleid, één auditcyclus, één documentstructuur."
+        },
+        {
+          "id": "h1-3",
+          "type": "casus",
+          "vraag": "Een rederij heeft aparte afdelingen voor kwaliteit, veiligheid en milieu, elk met eigen procedures en audits. Noem één voordeel en één risico van samenvoegen tot één SHEQ-afdeling.",
+          "modelantwoord": "Voordeel: minder dubbel werk en tegenstrijdige procedures; één auditcyclus en één plek waar medewerkers terechtkunnen. Risico: specialistische kennis (bijv. milieuwetgeving) kan ondersneeuwen, en één gebied (vaak kwaliteit of veiligheid) kan de aandacht gaan domineren."
+        }
+      ]
+    },
+    {
+      "nr": 2,
+      "id": "h2",
+      "titel": "Veiligheid: Swiss Cheese, Bow Tie, SCL",
+      "samenvatting": "Swiss Cheese (Reason) verklaart waarom een ongeval kon gebeuren: gaten in meerdere beschermingslagen liggen op één lijn. Bow Tie brengt oorzaken, het centrale ongewenste voorval en gevolgen in kaart, met preventieve en herstelbarrières. De Safety Culture Ladder (gebaseerd op de ladder van Hudson) meet hoe volwassen de veiligheidscultuur is in 5 treden.",
+      "vragen": [
+        {
+          "id": "h2-1",
+          "type": "mc",
+          "vraag": "Volgens het Swiss Cheese-model ontstaat een ongeval wanneer...",
+          "opties": [
+            "één medewerker een fout maakt",
+            "de gaten in meerdere beschermingslagen tegelijk op één lijn liggen",
+            "het management geen ISO-certificaat heeft",
+            "er geen RI&E is uitgevoerd"
+          ],
+          "antwoord": 1,
+          "uitleg": "Eén gat wordt normaal door de volgende laag opgevangen. Pas als alle lagen falen, gaat het mis."
+        },
+        {
+          "id": "h2-2",
+          "type": "mc",
+          "vraag": "Een kraanmachinist werkt vermoeid na een dubbele dienst omdat de planning dat zo regelt. Wat voor fout is de planning in het Swiss Cheese-model?",
+          "opties": ["Actieve fout", "Latente fout", "Geen fout", "Menselijke fout van de machinist"],
+          "antwoord": 1,
+          "uitleg": "Latente fouten liggen verborgen in de organisatie (planning, toezicht, beleid). De actieve fout is de handeling op het moment zelf."
+        },
+        {
+          "id": "h2-3",
+          "type": "mc",
+          "vraag": "Wat staat in het midden van een Bow Tie-diagram?",
+          "opties": [
+            "De oorzaken",
+            "Het centrale ongewenste voorval (top event)",
+            "De gevolgen",
+            "De herstelmaatregelen"
+          ],
+          "antwoord": 1,
+          "uitleg": "Links staan de oorzaken met preventieve barrières, rechts de gevolgen met herstelbarrières. Het knooppunt is het top event."
+        },
+        {
+          "id": "h2-4",
+          "type": "mc",
+          "vraag": "Een terminal stelt na elk incident netjes een rapport op, maar alleen omdat de auditor en de procedure erom vragen. Op welke trede van de Safety Culture Ladder staat dit bedrijf waarschijnlijk?",
+          "opties": ["1 Pathologisch", "2 Reactief", "3 Calculatief", "4 Proactief"],
+          "antwoord": 2,
+          "uitleg": "Calculatief: er zijn systemen en procedures, maar men volgt ze vanuit externe druk (extrinsiek), niet vanuit eigen overtuiging."
+        },
+        {
+          "id": "h2-5",
+          "type": "casus",
+          "vraag": "Op een containerterminal zwaait een container bijna tegen een medewerker aan. Analyseer dit bijna-ongeval met het Swiss Cheese-model: noem per laag een mogelijk 'gat'.",
+          "modelantwoord": "1) Organisatie: bezuinigd op training, planning gaat voor veiligheid (latent). 2) Toezicht: ploegleider controleert niet of de hijsprocedure wordt gevolgd (latent). 3) Voorwaarden: vermoeidheid na dubbele dienst, slecht zicht door regen (latent). 4) Onveilig handelen: medewerker loopt onder de last door, machinist hijst zonder vrij signaal (actief). Conclusie: niet alleen de medewerker aanspreken, maar ook de latente lagen verbeteren."
+        }
+      ]
+    },
+    {
+      "nr": 3,
+      "id": "h3",
+      "titel": "Arbo",
+      "samenvatting": "De Arbowet is een kaderwet: ze stelt doelen, die verder zijn uitgewerkt in het Arbobesluit en de Arboregeling. In de Arbocatalogus maken werkgevers en werknemers per branche afspraken over hoe ze die doelen halen. Elke werkgever met personeel moet een RI&E met plan van aanpak hebben en een preventiemedewerker. Toezicht: Nederlandse Arbeidsinspectie (voorheen Inspectie SZW).",
+      "vragen": [
+        {
+          "id": "h3-1",
+          "type": "mc",
+          "vraag": "Waarom heet de Arbowet een kaderwet?",
+          "opties": [
+            "Omdat ze alleen voor kaderleden geldt",
+            "Omdat ze doelen en verplichtingen stelt, en de uitwerking in besluiten, regelingen en de Arbocatalogus staat",
+            "Omdat ze per branche verschillend is",
+            "Omdat ze geen sancties kent"
+          ],
+          "antwoord": 1,
+          "uitleg": "De wet geeft het kader; Arbobesluit, Arboregeling en Arbocatalogus vullen het in."
+        },
+        {
+          "id": "h3-2",
+          "type": "mc",
+          "vraag": "Welke werkgever moet een preventiemedewerker hebben?",
+          "opties": [
+            "Alleen werkgevers met meer dan 25 medewerkers",
+            "Elke werkgever met personeel; bij 25 of minder medewerkers mag de werkgever die rol zelf vervullen",
+            "Alleen bedrijven met gevaarlijke stoffen",
+            "Alleen bedrijven met een ondernemingsraad"
+          ],
+          "antwoord": 1,
+          "uitleg": "Dit stond fout in je samenvatting. De plicht geldt voor iedereen; alleen de invulling verschilt."
+        },
+        {
+          "id": "h3-3",
+          "type": "mc",
+          "vraag": "Wat hoort altijd bij een RI&E?",
+          "opties": ["Een ISO 45001-certificaat", "Een plan van aanpak", "Een milieuverklaring", "Een Bow Tie-analyse"],
+          "antwoord": 1,
+          "uitleg": "De RI&E inventariseert de risico's; het plan van aanpak zegt wie wat wanneer doet om ze te beheersen."
+        },
+        {
+          "id": "h3-4",
+          "type": "casus",
+          "vraag": "Een jachtwerf met 18 medewerkers heeft nooit iets aan Arbo gedaan. Wat moet de eigenaar wettelijk minimaal regelen?",
+          "modelantwoord": "Een RI&E met plan van aanpak (risico's zoals werken met antifouling/oplosmiddelen, tillen, werken op hoogte). Een preventiemedewerker; met 18 medewerkers mag de eigenaar dat zelf zijn. Een contract met een arbodienst of bedrijfsarts voor verzuim en arbeidsgezondheid. Voorlichting en instructie aan medewerkers. Controleer of er een Arbocatalogus voor de branche is."
+        }
+      ]
+    },
+    {
+      "nr": 4,
+      "id": "h4",
+      "titel": "Milieu",
+      "samenvatting": "Een milieuzorgsysteem helpt een bedrijf milieurisico's systematisch te beheersen. ISO 14001 is de internationale, certificeerbare norm. EMAS is een Europese regeling die verder gaat: het bedrijf moet een openbare, gevalideerde milieuverklaring publiceren.",
+      "vragen": [
+        {
+          "id": "h4-1",
+          "type": "mc",
+          "vraag": "Wat is het belangrijkste verschil tussen EMAS en ISO 14001?",
+          "opties": [
+            "EMAS is niet certificeerbaar",
+            "EMAS vereist een openbare, extern gevalideerde milieuverklaring",
+            "ISO 14001 geldt alleen in Nederland",
+            "ISO 14001 gaat over veiligheid"
+          ],
+          "antwoord": 1,
+          "uitleg": "EMAS legt de nadruk op openheid en rapportage naar buiten; ISO 14001 verplicht geen publieke verklaring."
+        },
+        {
+          "id": "h4-2",
+          "type": "casus",
+          "vraag": "Een tankterminal wil omwonenden en de gemeente laten zien dat ze haar uitstoot serieus aanpakt. Adviseer: ISO 14001 of EMAS? Onderbouw.",
+          "modelantwoord": "EMAS, omdat de terminal juist naar buiten wil aantonen wat ze doet: EMAS verplicht een openbare, gevalideerde milieuverklaring. ISO 14001 regelt het systeem intern, maar geeft omwonenden geen inzicht in de prestaties. Kanttekening: EMAS kost meer werk; als het doel alleen klanteisen is, volstaat ISO 14001."
+        }
+      ]
+    },
+    {
+      "nr": 5,
+      "id": "h5",
+      "titel": "Kwaliteit, IKZ en PDCA",
+      "samenvatting": "Kwaliteit kun je op meerdere manieren definiëren (o.a. voldoen aan specificaties, voldoen aan de wens van de gebruiker, prijs-kwaliteitverhouding). Integrale kwaliteitszorg (IKZ) bestaat uit beleid, systeem en borging. Verbeteren gaat via de PDCA-cirkel van Deming. Andere goeroes: Juran (Big Q), Crosby (Maturity Grid, zero defects), Ishikawa (visgraatdiagram), Imai (Kaizen), Kano (klanteisen).",
+      "vragen": [
+        {
+          "id": "h5-1",
+          "type": "mc",
+          "vraag": "Wat is de juiste volgorde van de PDCA-cirkel?",
+          "opties": ["Plan, Do, Check, Act", "Plan, Design, Control, Audit", "Prepare, Do, Correct, Act", "Plan, Check, Do, Act"],
+          "antwoord": 0,
+          "uitleg": "Plannen, uitvoeren, controleren of het werkt, en bijsturen of borgen. Daarna begint de cirkel opnieuw."
+        },
+        {
+          "id": "h5-2",
+          "type": "mc",
+          "vraag": "Uit welke drie onderdelen bestaat integrale kwaliteitszorg (IKZ)?",
+          "opties": [
+            "Plan, uitvoering, evaluatie",
+            "Beleid, systeem, borging",
+            "Mensen, middelen, methoden",
+            "Norm, audit, certificaat"
+          ],
+          "antwoord": 1,
+          "uitleg": "Dit is het hoofddoel van het vak: in een casus per onderdeel aanwijzen wat goed gaat en wat ontbreekt."
+        },
+        {
+          "id": "h5-3",
+          "type": "mc",
+          "vraag": "Een rederij biedt passagiers gratis wifi aan boord. Dat verwachten ze niet, maar ze worden er wel enthousiast van. Welke Kano-categorie is dit?",
+          "opties": ["Basiseis", "Prestatie-eis", "Enthousiasmerende eis (delighter)", "Indifferente eis"],
+          "antwoord": 2,
+          "uitleg": "Delighters worden niet verwacht, maar verhogen de tevredenheid sterk. Na verloop van tijd kunnen ze basiseisen worden."
+        },
+        {
+          "id": "h5-4",
+          "type": "mc",
+          "vraag": "Wat onderscheidt Kaizen van innovatie?",
+          "opties": [
+            "Kaizen is een radicale doorbraak",
+            "Kaizen is continu verbeteren in kleine stappen door iedereen",
+            "Kaizen is alleen voor het management",
+            "Kaizen vervangt PDCA"
+          ],
+          "antwoord": 1,
+          "uitleg": "Innovatie is een grote sprong; Kaizen is een doorlopend proces van kleine verbeteringen, vaak met PDCA als werkwijze."
+        },
+        {
+          "id": "h5-5",
+          "type": "casus",
+          "vraag": "Een veerdienst vertrekt structureel te laat. Werk een verbetervoorstel uit volgens PDCA.",
+          "modelantwoord": "Plan: oorzaken analyseren (bijv. met een visgraatdiagram: laden van auto's, personeelsbezetting, kaartcontrole), doel stellen (90% op tijd binnen 3 maanden). Do: maatregel testen op één route, bijv. online inchecken en vaste laadvolgorde. Check: vertrektijden meten en vergelijken met het doel. Act: werkt het, dan vastleggen in de procedure en uitrollen naar alle routes; zo niet, terug naar Plan."
+        }
+      ]
+    },
+    {
+      "nr": 6,
+      "id": "h6",
+      "titel": "Certificering en ISO-normen",
+      "samenvatting": "Normen leggen eisen vast; een externe certificerende instelling toetst via een audit of een bedrijf eraan voldoet. Belangrijke normen: ISO 9001 (kwaliteit), ISO 14001 (milieu), ISO 45001 (arbo/veiligheid), ISO 27001 (informatiebeveiliging). Niet alle normen zijn certificeerbaar: ISO 27002 en ISO 26000 (MVO) zijn richtlijnen.",
+      "vragen": [
+        {
+          "id": "h6-1",
+          "type": "mc",
+          "vraag": "Welke norm gaat over gezond en veilig werken?",
+          "opties": ["ISO 9001", "ISO 14001", "ISO 45001", "ISO 27001"],
+          "antwoord": 2,
+          "uitleg": "9001 = kwaliteit, 14001 = milieu, 45001 = arbo, 27001 = informatiebeveiliging."
+        },
+        {
+          "id": "h6-2",
+          "type": "mc",
+          "vraag": "Wat is het verschil tussen ISO 27001 en ISO 27002?",
+          "opties": [
+            "27002 is de nieuwere versie van 27001",
+            "27001 stelt certificeerbare eisen; 27002 geeft adviezen voor het uitvoeren van de maatregelen",
+            "27001 is voor overheden, 27002 voor bedrijven",
+            "Er is geen verschil"
+          ],
+          "antwoord": 1,
+          "uitleg": "27001 zegt wát je moet organiseren en is certificeerbaar; 27002 zegt hóé, en is niet certificeerbaar."
+        },
+        {
+          "id": "h6-3",
+          "type": "mc",
+          "vraag": "Waar staat BIV voor bij informatiebeveiliging?",
+          "opties": [
+            "Beschikbaarheid, Integriteit, Vertrouwelijkheid",
+            "Beheer, Integratie, Veiligheid",
+            "Beveiliging, Inspectie, Verificatie",
+            "Beschikbaarheid, Integratie, Vertrouwelijkheid"
+          ],
+          "antwoord": 0,
+          "uitleg": "Integriteit, niet integratie: dit stond fout in je samenvatting. Integriteit = informatie is juist en niet ongemerkt aangepast."
+        },
+        {
+          "id": "h6-4",
+          "type": "mc",
+          "vraag": "Kan een bedrijf zich laten certificeren voor ISO 26000 (MVO)?",
+          "opties": ["Ja", "Nee, het is een richtlijn", "Alleen in Europa", "Alleen samen met ISO 9001"],
+          "antwoord": 1,
+          "uitleg": "ISO 26000 geeft richting voor maatschappelijk verantwoord ondernemen, maar stelt geen certificeerbare eisen."
+        },
+        {
+          "id": "h6-5",
+          "type": "casus",
+          "vraag": "Een sleepdienst wil een contract binnenhalen bij een grote oliemaatschappij, die eist dat leveranciers aantoonbaar veilig en milieubewust werken. Welke normen adviseer je en waarom?",
+          "modelantwoord": "ISO 45001 om veilig en gezond werken aan te tonen, en ISO 14001 voor milieuzorg (olie, brandstof, emissies). Eventueel een trede op de Safety Culture Ladder als de opdrachtgever die eist. Combineer ze in één geïntegreerd systeem met ISO 9001 als basis, om dubbel werk te voorkomen."
+        }
+      ]
+    },
+    {
+      "nr": 7,
+      "id": "h7",
+      "titel": "Procesmanagement",
+      "samenvatting": "Processen deel je in als primair (voegt direct waarde toe voor de klant), secundair (ondersteunend) en tertiair (besturend). Verbeteren kan stapsgewijs (BPI) of door radicaal herontwerp (BPR). Afspraken leg je vast in een documenthiërarchie: handboek → procedure → werkinstructie. Een flowchart (stroomloopschema) maakt het proces zichtbaar.",
+      "vragen": [
+        {
+          "id": "h7-1",
+          "type": "mc",
+          "vraag": "Welk proces is bij een containerterminal primair?",
+          "opties": ["Salarisadministratie", "Laden en lossen van schepen", "Opstellen van de jaarstrategie", "Onderhoud van de kantine"],
+          "antwoord": 1,
+          "uitleg": "Primair = direct waarde voor de klant. HR en onderhoud zijn ondersteunend (secundair), strategie is besturend (tertiair)."
+        },
+        {
+          "id": "h7-2",
+          "type": "mc",
+          "vraag": "Wanneer kies je voor BPR in plaats van BPI?",
+          "opties": [
+            "Als het proces grotendeels goed loopt en kleine verbeteringen volstaan",
+            "Als het proces fundamenteel niet meer werkt en radicaal herontworpen moet worden",
+            "Als er een audit aankomt",
+            "Als er geen budget is"
+          ],
+          "antwoord": 1,
+          "uitleg": "BPI = bestaand proces stapsgewijs verbeteren (lager risico). BPR = opnieuw ontwerpen vanaf nul (grote winst, groot risico)."
+        },
+        {
+          "id": "h7-3",
+          "type": "mc",
+          "vraag": "Welk document beschrijft precies hóé een medewerker één taak uitvoert, stap voor stap?",
+          "opties": ["Kwaliteitshandboek", "Procedure", "Werkinstructie", "Beleidsverklaring"],
+          "antwoord": 2,
+          "uitleg": "Handboek = beleid en opzet, procedure = wie doet wat wanneer, werkinstructie = hoe precies."
+        },
+        {
+          "id": "h7-4",
+          "type": "casus",
+          "vraag": "Een terminal gebruikt nog papieren vrachtbrieven, waardoor vrachtwagens lang wachten. Kies tussen BPI en BPR en onderbouw.",
+          "modelantwoord": "BPR is te verdedigen: het probleem zit in de opzet van het proces (papier), niet in de uitvoering. Een digitaal aanmeldsysteem met tijdsloten herontwerpt het proces vanaf de basis. Kies je BPI, dan verbeter je bijvoorbeeld de balie (extra loket, vaste volgorde), maar het knelpunt blijft. Benoem het risico van BPR: investering, weerstand bij personeel en vervoerders, en tijdelijke verstoring."
+        }
+      ]
+    }
+  ],
+  "eindcasus": {
+    "titel": "De top: Terminal Maasmond",
+    "casus": "Terminal Maasmond (220 medewerkers) laadt en lost containerschepen op de Maasvlakte. Ze is ISO 9001-gecertificeerd. Vorig jaar waren er drie bijna-ongevallen met hangende lasten; die werden pas gemeld nadat een klant ernaar vroeg. Incidentrapporten worden ingevuld 'omdat het moet'. Het management wil een contract met een grote rederij binnenhalen die ISO 45001 en ISO 14001 eist. Vrachtwagens wachten gemiddeld 90 minuten bij de poort door papieren vrachtbrieven.",
+    "vragen": [
+      {
+        "id": "top-1",
+        "type": "casus",
+        "vraag": "Op welke trede van de Safety Culture Ladder staat Maasmond? Onderbouw met twee feiten uit de casus.",
+        "modelantwoord": "Tussen trede 2 (reactief) en 3 (calculatief). Reactief: bijna-ongevallen worden pas gemeld na druk van de klant. Calculatief: er is een rapportagesysteem, maar het wordt ingevuld 'omdat het moet', dus vanuit externe druk en niet vanuit overtuiging."
+      },
+      {
+        "id": "top-2",
+        "type": "casus",
+        "vraag": "Beschrijf de IKZ van Maasmond aan de hand van beleid, systeem en borging. Wat ontbreekt?",
+        "modelantwoord": "Beleid: kwaliteit is geregeld (9001), maar veiligheid en milieu hebben geen eigen beleid. Systeem: er is een kwaliteitssysteem en een incidentrapport, maar geen veiligheids- of milieusysteem. Borging: meldingen worden niet gebruikt om te leren; er zit geen verbetercyclus achter. Wat ontbreekt: geïntegreerd SHEQ-beleid en een werkende PDCA op veiligheid."
+      },
+      {
+        "id": "top-3",
+        "type": "casus",
+        "vraag": "Doe twee verbetervoorstellen volgens PDCA: één voor veiligheid en één voor het poortproces.",
+        "modelantwoord": "Veiligheid: Plan: Bow Tie maken voor hangende lasten, doel 100% melding van bijna-ongevallen. Do: laagdrempelig meldsysteem en wekelijkse toolbox. Check: aantal meldingen en opvolging meten. Act: vastleggen in procedure, ISO 45001 als kader. Poort: Plan: wachttijd terug naar 20 minuten. Do: digitale vrachtbrief en tijdsloten testen met enkele vervoerders (BPR). Check: wachttijd meten. Act: uitrollen naar alle vervoerders en vastleggen in werkinstructies."
+      },
+      {
+        "id": "top-4",
+        "type": "casus",
+        "vraag": "Adviseer Maasmond hoe ze ISO 45001 en 14001 invoert zonder drie losse systemen te krijgen.",
+        "modelantwoord": "Bouw voort op het bestaande ISO 9001-systeem en integreer 45001 en 14001 daarin, omdat de normen dezelfde opbouw hebben (beleid, risico's, PDCA, interne audit, directiebeoordeling). Eén SHEQ-handboek, één auditcyclus, gezamenlijke procedures waar mogelijk. Verbind het met de RI&E die er wettelijk al moet zijn. Let op cultuur: zonder hogere SCL-trede blijft het een papieren systeem."
+      }
+    ]
+  }
+}

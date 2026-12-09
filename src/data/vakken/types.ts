@@ -1,0 +1,45 @@
+// De "vorm" van een vak-bestand (zoals kwa.json).
+// TypeScript controleert hiermee of elk vak-bestand de juiste onderdelen heeft.
+
+export type MeerkeuzeVraag = {
+  id: string;
+  type: "mc";
+  vraag: string;
+  opties: string[];
+  antwoord: number; // welke optie goed is (0 = de eerste)
+  uitleg: string;
+};
+
+export type CasusVraag = {
+  id: string;
+  type: "casus";
+  vraag: string;
+  modelantwoord: string;
+};
+
+export type Vraag = MeerkeuzeVraag | CasusVraag;
+
+export type Laag = {
+  nr: number;
+  id: string;
+  titel: string;
+  samenvatting: string;
+  vragen: Vraag[];
+};
+
+export type Vak = {
+  vak: string;
+  afkorting: string;
+  versie: string;
+  let_op?: string;
+  top: { naam: string; beschrijving: string };
+  tentamen: {
+    vorm: string;
+    toetst: string[];
+    kernvraag: string;
+    taal: string;
+    tijd_minuten: number | null;
+  };
+  lagen: Laag[];
+  eindcasus: { titel: string; casus: string; vragen: Vraag[] };
+};
