@@ -2,10 +2,13 @@
 // Onthoudt je voortgang in het geheugen van je browser ("localStorage"):
 // - welke vakjes je al gehaald hebt (de pion klimt); oude voortgang bevat hier vraag-id's, zie pot.ts;
 // - op welke dagen je elke vraag goed had (voor herhaling, zie herhaling.ts).
-// Later, als er accounts zijn, verhuist dit naar de database (Supabase).
+// Doe je mee aan het klassement (ingelogd), dan komen je gehaalde vakjes van de server (Supabase),
+// zodat je voortgang op elke laptop terugkomt en niemand zijn score kan vervalsen.
 
-import { useCallback, useMemo, useSyncExternalStore } from "react";
+import { useCallback, useEffect, useMemo, useSyncExternalStore } from "react";
 import { vandaag } from "./herhaling";
+import { useSpeler } from "./speler";
+import { supabase } from "./supabase";
 
 const SEINTJE = "studie-eilanden-voortgang";
 
@@ -30,18 +33,76 @@ function lees<T>(ruw: string | null, leeg: T): T {
 
 export type Dagen = Record<string, string[]>; // vraag-id -> datums waarop hij goed was
 
+const seintje = () => window.dispatchEvent(new Event(SEINTJE));
+
+// ---------- Met klassement: de server is de baas over je gehaalde vakjes ----------
+// "speler"-sleutel = kopie van wat de server weet; "wacht"-sleutel = net gehaald, nog niet gemeld.
+
+const spelerSleutel = (vak: string) => `studie-eilanden:${vak}:speler:v1`;
+const wachtSleutel = (vak: string) => `studie-eilanden:${vak}:wacht:v1`;
+const bezig = new Set<string>(); // vakken waarvan de wachtrij nu verstuurd wordt
+
+// Haal je voortgang van de server (bijv. op een andere laptop) en meld wat nog wacht
+async function synchroniseer(vak: string) {
+  if (!supabase) return;
+  const { data, error } = await supabase.rpc("mijn_vakjes", { p_vak: vak });
+  if (error || !Array.isArray(data)) return;
+  localStorage.setItem(spelerSleutel(vak), JSON.stringify(data));
+  seintje();
+  await stuurWachtrij(vak);
+}
+
+// Meld de wachtende vakjes één voor één. De server laat maar één nieuw vakje per 15 seconden toe.
+async function stuurWachtrij(vak: string) {
+  if (!supabase || bezig.has(vak)) return;
+  bezig.add(vak);
+  try {
+    for (;;) {
+      const wacht = lees<string[]>(localStorage.getItem(wachtSleutel(vak)), []);
+      if (wacht.length === 0) return;
+      const vakje = wacht[0];
+      const { data, error } = await supabase.rpc("meld_vakje", { p_vak: vak, p_vakje: vakje });
+      if (error || data === "geen_speler") return; // later opnieuw (bij het volgende bezoek)
+      if (data === "te_snel") {
+        setTimeout(() => stuurWachtrij(vak), 16_000);
+        return;
+      }
+      // ok / al = de server heeft hem; ongeldig = bestaat niet (meer): weggooien
+      const rest = lees<string[]>(localStorage.getItem(wachtSleutel(vak)), []).filter((v) => v !== vakje);
+      localStorage.setItem(wachtSleutel(vak), JSON.stringify(rest));
+      if (data !== "ongeldig") {
+        const server = lees<string[]>(localStorage.getItem(spelerSleutel(vak)), []);
+        if (!server.includes(vakje)) localStorage.setItem(spelerSleutel(vak), JSON.stringify([...server, vakje]));
+      }
+      seintje();
+    }
+  } finally {
+    bezig.delete(vak);
+  }
+}
+
 export function useVoortgang(vakCode: string) {
-  const sleutel = `studie-eilanden:${vakCode}:v1`;
+  const speler = useSpeler();
+  const ingelogd = speler.status === "in";
+  // Ingelogd: je voortgang van de server. Niet ingelogd: het kladblokje van deze browser.
+  const sleutel = ingelogd ? spelerSleutel(vakCode) : `studie-eilanden:${vakCode}:v1`;
   const dagenSleutel = `studie-eilanden:${vakCode}:dagen:v1`;
 
   // De opgeslagen tekst lezen (op de server bestaat localStorage niet: dan "leeg")
   const ruw = useSyncExternalStore(abonneer, () => localStorage.getItem(sleutel), () => null);
+  const ruwWacht = useSyncExternalStore(abonneer, () => (ingelogd ? localStorage.getItem(wachtSleutel(vakCode)) : null), () => null);
   const ruwDagen = useSyncExternalStore(abonneer, () => localStorage.getItem(dagenSleutel), () => null);
 
-  const gehaald = useMemo(() => new Set<string>(lees<string[]>(ruw, [])), [ruw]);
+  const gehaald = useMemo(
+    () => new Set<string>([...lees<string[]>(ruw, []), ...lees<string[]>(ruwWacht, [])]),
+    [ruw, ruwWacht],
+  );
   const dagen = useMemo(() => lees<Dagen>(ruwDagen, {}), [ruwDagen]);
 
-  const seintje = () => window.dispatchEvent(new Event(SEINTJE));
+  // Net ingelogd (of de pagina geopend terwijl je ingelogd bent): voortgang ophalen
+  useEffect(() => {
+    if (ingelogd) synchroniseer(vakCode);
+  }, [ingelogd, vakCode]);
 
   // Vraag goed: vandaag toevoegen aan de goede dagen van die vraag (één keer per dag).
   // We lezen de opslag hier vers, zodat twee keer kort na elkaar opslaan elkaar niet overschrijft.
@@ -62,10 +123,18 @@ export function useVoortgang(vakCode: string) {
     (vakjeId: string) => {
       const alle = lees<string[]>(localStorage.getItem(sleutel), []);
       if (alle.includes(vakjeId)) return;
+      if (ingelogd) {
+        // In de wachtrij zetten en naar de server sturen (die telt je score)
+        const wacht = lees<string[]>(localStorage.getItem(wachtSleutel(vakCode)), []);
+        if (!wacht.includes(vakjeId)) localStorage.setItem(wachtSleutel(vakCode), JSON.stringify([...wacht, vakjeId]));
+        seintje();
+        stuurWachtrij(vakCode);
+        return;
+      }
       localStorage.setItem(sleutel, JSON.stringify([...alle, vakjeId]));
       seintje();
     },
-    [sleutel],
+    [sleutel, ingelogd, vakCode],
   );
 
   const reset = useCallback(() => {
@@ -74,5 +143,5 @@ export function useVoortgang(vakCode: string) {
     seintje();
   }, [sleutel, dagenSleutel]);
 
-  return { gehaald, dagen, markeerGoed, markeerVakje, reset };
+  return { gehaald, dagen, markeerGoed, markeerVakje, reset, ingelogd };
 }

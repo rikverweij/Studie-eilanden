@@ -9,8 +9,13 @@ import { aantalVakjes, laagBeklommen, trekRondje, vakjeId, vakjesGehaald, VRAGEN
 import { Berg3D, LAAGKLEUREN } from "./Berg3D";
 import { VraagKaart } from "./VraagKaart";
 import { OefenScherm, type Vorm } from "../oefenen/OefenScherm";
+import { uitloggen, useSpeler } from "@/lib/speler";
+import { AanmeldScherm } from "../klassement/AanmeldScherm";
+import { KlassementPaneel } from "../klassement/KlassementPaneel";
 
 const geenAbonnement = () => () => {};
+// Heeft deze browser het aanmeldscherm al eens weggeklikt? Dan niet steeds opnieuw tonen.
+const AANMELD_OVERGESLAGEN = "studie-eilanden:aanmelden-overgeslagen";
 
 // Na hoeveel nieuwe vakjes er (als het kan) een herhaalrondje tussendoor komt
 const HERHAAL_ELKE = 2;
@@ -32,7 +37,18 @@ export function BergWeergave({ vak, boek }: { vak: Vak; boek?: Boek }) {
   // Het oefenscherm (flitskaarten, quiz, tentamen); "zaad" = willekeurig getal om te schudden
   const [oefenen, setOefenen] = useState<{ start: Vorm; zaad: string } | null>(null);
   const openOefenen = (start: Vorm) => setOefenen({ start, zaad: String(Math.random()) });
-  const { gehaald, dagen, markeerGoed, markeerVakje, reset } = useVoortgang(vak.afkorting.toLowerCase());
+  const vakCode = vak.afkorting.toLowerCase();
+  const { gehaald, dagen, markeerGoed, markeerVakje, reset, ingelogd } = useVoortgang(vakCode);
+  const speler = useSpeler();
+  // Aanmeldscherm: vanzelf bij het eerste bezoek, of als je op "Doe mee" klikt
+  const overgeslagen = useSyncExternalStore(geenAbonnement, () => localStorage.getItem(AANMELD_OVERGESLAGEN) === "1", () => true);
+  const [aanmelden, setAanmelden] = useState<boolean | null>(null); // null = nog niet zelf gekozen
+  const toonAanmelden = aanmelden ?? (speler.status === "uit" && !overgeslagen);
+  const sluitAanmelden = () => {
+    localStorage.setItem(AANMELD_OVERGESLAGEN, "1");
+    setAanmelden(false);
+  };
+  const [klassement, setKlassement] = useState(false);
   const [teller, setTeller] = useState(0); // nieuwe vakjes sinds de laatste herhaling
   const recent = useRef(new Set<string>()); // vragen die je deze sessie al kreeg (liever niet meteen weer)
   const fout = useRef(new Set<string>()); // vragen die je in dit rondje eerst fout had
@@ -90,7 +106,15 @@ export function BergWeergave({ vak, boek }: { vak: Vak; boek?: Boek }) {
 
   // Kies wat er na een rondje komt: een herhaalrondje of het volgende nieuwe vakje.
   // "netVragen" en "netVakje" = wat je net af had (de opslag is in deze klik nog niet bijgewerkt).
-  function gaVerder(nieuweTeller: number, netVragen: string[] = [], netVakje = -1) {
+  function gaVerder(nieuweTeller: number, netVragen: string[] = [], netVakje = -1, opnieuw = false) {
+    // Een oud vakje opnieuw gespeeld? Dan door met het volgende vakje van datzelfde hoofdstuk,
+    // zonder terug te springen naar je pion. Hoofdstuk klaar = terug naar de berg.
+    if (opnieuw) {
+      const volgend = netVakje + 1;
+      if (volgend < pad.length && pad[volgend].laag === pad[netVakje].laag && gehaaldLijst[volgend]) startVakje(volgend);
+      else setGekozen(null);
+      return;
+    }
     const herhaal = teHerhalen.filter((h) => !netVragen.includes(h.vraag.id));
     const open = gehaaldLijst.findIndex((g, i) => !g && i !== netVakje);
     if (herhaal.length > 0 && (nieuweTeller >= HERHAAL_ELKE || open === -1)) {
@@ -115,8 +139,9 @@ export function BergWeergave({ vak, boek }: { vak: Vak; boek?: Boek }) {
     const ids = gekozen.vragen.map((v) => v.vraag.id);
     if (gekozen.soort === "vakje") {
       const { laag, k } = pad[gekozen.index];
+      const opnieuw = gehaaldLijst[gekozen.index]; // had je dit vakje al?
       markeerVakje(vakjeId(vak.lagen[laag], k));
-      gaVerder(teller + 1, ids, gekozen.index);
+      gaVerder(opnieuw ? teller : teller + 1, ids, gekozen.index, opnieuw);
     } else {
       gaVerder(0, ids);
     }
@@ -156,7 +181,20 @@ export function BergWeergave({ vak, boek }: { vak: Vak; boek?: Boek }) {
           {aantalBeklommen}/{vak.lagen.length} beklommen
           {teHerhalen.length > 0 && <span className="text-amber-200"> · {teHerhalen.length} te herhalen</span>}
         </p>
-        {aantalGehaald > 0 && (
+        {speler.status === "in" && (
+          <p className="mt-2 border-t border-white/15 pt-2 text-xs text-slate-300">
+            👤 {speler.naam} · {speler.klas} ·{" "}
+            <button onClick={() => uitloggen()} className="underline hover:text-white">
+              Uitloggen
+            </button>
+          </p>
+        )}
+        {speler.status === "uit" && (
+          <button onClick={() => setAanmelden(true)} className="mt-2 block text-xs font-semibold text-amber-200 underline hover:text-white">
+            🏆 Doe mee aan het klassement
+          </button>
+        )}
+        {aantalGehaald > 0 && !ingelogd && (
           <button
             onClick={() => window.confirm("Weet je zeker dat je opnieuw wilt beginnen? Je voortgang wordt gewist.") && reset()}
             className="mt-2 text-xs text-slate-400 underline hover:text-white"
@@ -192,6 +230,14 @@ export function BergWeergave({ vak, boek }: { vak: Vak; boek?: Boek }) {
             >
               🃏 Oefenen
             </button>
+            {(speler.status === "in" || speler.status === "uit") && (
+              <button
+                onClick={() => setKlassement(true)}
+                className="rounded-full bg-amber-300 px-6 py-3 text-base font-semibold text-slate-900 shadow-lg hover:bg-amber-200"
+              >
+                🏆 Klassement
+              </button>
+            )}
             {alles && (
               <button
                 onClick={() => setGekozen({ soort: "top" })}
@@ -237,6 +283,18 @@ export function BergWeergave({ vak, boek }: { vak: Vak; boek?: Boek }) {
       )}
 
       {gekozen?.soort === "top" && <TopPaneel vak={vak} open={alles} onSluit={() => setGekozen(null)} />}
+
+      {klassement && gekozen === null && (
+        <KlassementPaneel
+          vakCode={vakCode}
+          vakNaam={vak.vak}
+          totaal={pad.length}
+          mijnKlas={speler.status === "in" ? speler.klas : null}
+          onSluit={() => setKlassement(false)}
+        />
+      )}
+
+      {toonAanmelden && <AanmeldScherm onSluit={sluitAanmelden} />}
 
       {oefenen && (
         <OefenScherm vak={vak} boek={boek} start={oefenen.start} zaad={oefenen.zaad} markeerGoed={markeerGoed} onSluit={() => setOefenen(null)} />
