@@ -13,9 +13,11 @@ export const LAAGKLEUREN = ["#c9a227", "#d9822b", "#c4553f", "#9b4f8f", "#5a6fbf
 
 type Props = {
   vragenPerLaag: number[];
-  voortgang: number; // hoeveel vakjes je al gehaald hebt
-  gekozenLaag: number | "top" | null;
-  onKiesLaag: (laag: number | "top") => void;
+  gehaald: boolean[]; // per vakje: al goed beantwoord?
+  pionIndex: number; // op welk vakje de pion staat
+  gekozenLaag: number | "top" | null; // welke laag oplicht
+  onKiesVakje: (index: number) => void;
+  onKiesTop: () => void;
 };
 
 export function Berg3D(props: Props) {
@@ -26,7 +28,7 @@ export function Berg3D(props: Props) {
   );
 }
 
-function BergScene({ vragenPerLaag, voortgang, gekozenLaag, onKiesLaag }: Props) {
+function BergScene({ vragenPerLaag, gehaald, pionIndex, gekozenLaag, onKiesVakje, onKiesTop }: Props) {
   const aantalLagen = vragenPerLaag.length;
   const vakjes = useMemo(() => vakjesPad(vragenPerLaag), [vragenPerLaag]);
   const zon: [number, number, number] = [18, 26, 10];
@@ -52,8 +54,8 @@ function BergScene({ vragenPerLaag, voortgang, gekozenLaag, onKiesLaag }: Props)
       <Terrein aantalLagen={aantalLagen} />
       <Water />
       <Bomen aantalLagen={aantalLagen} vakjes={vakjes} />
-      <Pad vakjes={vakjes} voortgang={voortgang} gekozenLaag={gekozenLaag} onKiesLaag={onKiesLaag} />
-      <Verkeerstoren aantalLagen={aantalLagen} gekozen={gekozenLaag === "top"} onKies={() => onKiesLaag("top")} />
+      <Pad vakjes={vakjes} gehaald={gehaald} pionIndex={pionIndex} gekozenLaag={gekozenLaag} onKiesVakje={onKiesVakje} />
+      <Verkeerstoren aantalLagen={aantalLagen} gekozen={gekozenLaag === "top"} onKies={onKiesTop} />
       <Containers />
 
       <CameraAfstand />
@@ -156,24 +158,26 @@ function Water() {
 // ---------- Het pad met vakjes ----------
 function Pad({
   vakjes,
-  voortgang,
+  gehaald: gehaaldLijst,
+  pionIndex,
   gekozenLaag,
-  onKiesLaag,
+  onKiesVakje,
 }: {
   vakjes: Vakje[];
-  voortgang: number;
+  gehaald: boolean[];
+  pionIndex: number;
   gekozenLaag: number | "top" | null;
-  onKiesLaag: (laag: number) => void;
+  onKiesVakje: (index: number) => void;
 }) {
   const [hover, setHover] = useState<number | null>(null);
-  const huidig = vakjes[Math.min(voortgang, vakjes.length - 1)];
+  const huidig = vakjes[Math.min(pionIndex, vakjes.length - 1)];
 
   return (
     <group>
       {vakjes.map((v, i) => {
         const kleur = LAAGKLEUREN[v.laag % LAAGKLEUREN.length];
-        const gehaald = i < voortgang;
-        const opgelicht = hover === v.laag || gekozenLaag === v.laag;
+        const gehaald = gehaaldLijst[i] ?? false;
+        const opgelicht = hover === i || gekozenLaag === v.laag;
         return (
           <group key={i} position={[v.x, v.y + (opgelicht ? 0.12 : 0), v.z]} rotation-y={-v.hoek}>
             {/* gekleurde rand */}
@@ -183,11 +187,11 @@ function Pad({
               receiveShadow
               onClick={(e: ThreeEvent<MouseEvent>) => {
                 e.stopPropagation();
-                onKiesLaag(v.laag);
+                onKiesVakje(i);
               }}
               onPointerOver={(e) => {
                 e.stopPropagation();
-                setHover(v.laag);
+                setHover(i);
                 document.body.style.cursor = "pointer";
               }}
               onPointerOut={() => {
