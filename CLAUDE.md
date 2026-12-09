@@ -24,10 +24,11 @@ Een gratis oefensite waarop studenten (eerst mijn opleiding, later misschien and
 - Zeg precies **welk bestand**, **waar ongeveer** en **wat** ik moet doen, en hoe ik het resultaat zie. Geef niet meteen het hele antwoord; geef een hint als ik vastloop.
 - **Controleer daarna mijn werk**, zeg wat goed ging en leg fouten vriendelijk uit.
 - Grote of lastige stukken bouw jij, maar **leg kort uit hoe het werkt** zodat ik het kan volgen.
+- Bewerken in het bestandspaneel van de Claude-app is lastig voor mij (meerdere regels selecteren/verwijderen lukt niet goed). Houd opdrachten daarom bij **typen/aanpassen op één regel**, tot ik VS Code heb; grote stukken weghalen of verplaatsen doe jij.
 - Houd onderaan dit bestand bij wat ik al geleerd heb (sectie "Wat Rik al kan"), zodat de opdrachten steeds een stapje moeilijker worden.
 
 ## Wat Rik al kan
-- (nog leeg)
+- Een bestand openen, tekst aanpassen in `page.tsx`, opslaan (Ctrl+S) en het resultaat zien via hot reload (9-12-2026).
 
 ## Wat de site moet doen
 - **Niet live**: iedereen speelt wanneer hij wil; wedstrijd via scoreborden (per toets, per klas).
