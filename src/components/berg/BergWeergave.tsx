@@ -211,6 +211,7 @@ export function BergWeergave({ vak }: { vak: Vak }) {
           }
           onGoed={volgende}
           onFout={() => fout.current.add(huidig.vraag.id)}
+          vak={vak.vak}
           onSluit={() => setGekozen(null)}
         />
       )}
@@ -257,6 +258,7 @@ function TopPaneel({ vak, open, onSluit }: { vak: Vak; open: boolean; onSluit: (
         vraag={vragen[index]}
         kop={`Top · casus ${index + 1}/${vragen.length}`}
         kleur="#1f3b57"
+        vak={vak.vak}
         onGoed={() => (index + 1 < vragen.length ? setIndex(index + 1) : onSluit())}
         onSluit={onSluit}
       />

@@ -6,6 +6,7 @@
 
 import { useState } from "react";
 import type { CasusVraag, MeerkeuzeVraag, Vraag } from "@/data/vakken/types";
+import { claudeLink, maakHulpVraag } from "@/lib/vraagHulp";
 import { hussel, Koppelen, MeerdereGoed, Volgorde } from "./VraagVormen";
 
 export type VraagProps = {
@@ -16,10 +17,18 @@ export type VraagProps = {
   onSluit: () => void;
   goedTekst?: string; // tekst bij een goed antwoord (standaard: "je pion klimt een vakje")
   onFout?: () => void; // seintje: dit antwoord was fout (telt dan niet als "gekend" voor herhaling)
+  vak?: string; // naam van het vak, voor de AI-hulp
 };
 
 export function VraagKaart(props: VraagProps) {
   const v = props.vraag;
+  // Bij welke vraag had je het fout? Dan tonen we de AI-hulpknop (alleen bij díe vraag)
+  const [foutBij, setFoutBij] = useState<string | null>(null);
+  const meldFout = () => {
+    setFoutBij(v.id);
+    props.onFout?.();
+  };
+  const kaartProps = { ...props, onFout: meldFout };
   return (
     <div className="absolute inset-x-3 bottom-3 max-h-[78%] overflow-y-auto rounded-2xl bg-white p-5 shadow-2xl sm:inset-x-auto sm:bottom-5 sm:right-5 sm:w-[460px]">
       <div className="flex items-start justify-between gap-3">
@@ -41,11 +50,40 @@ export function VraagKaart(props: VraagProps) {
       <h2 className="mt-3 text-lg font-semibold leading-snug text-slate-900">{v.vraag}</h2>
 
       {/* "key" zorgt dat de kaart helemaal opnieuw begint bij een nieuwe vraag */}
-      {v.type === "mc" && <Meerkeuze key={v.id} {...props} vraag={v} />}
-      {v.type === "casus" && <Casus key={v.id} {...props} vraag={v} />}
-      {v.type === "koppel" && <Koppelen key={v.id} {...props} vraag={v} />}
-      {v.type === "volgorde" && <Volgorde key={v.id} {...props} vraag={v} />}
-      {v.type === "meerdere" && <MeerdereGoed key={v.id} {...props} vraag={v} />}
+      {v.type === "mc" && <Meerkeuze key={v.id} {...kaartProps} vraag={v} />}
+      {v.type === "casus" && <Casus key={v.id} {...kaartProps} vraag={v} />}
+      {v.type === "koppel" && <Koppelen key={v.id} {...kaartProps} vraag={v} />}
+      {v.type === "volgorde" && <Volgorde key={v.id} {...kaartProps} vraag={v} />}
+      {v.type === "meerdere" && <MeerdereGoed key={v.id} {...kaartProps} vraag={v} />}
+
+      {foutBij === v.id && <VraagHetClaude vraag={v} vak={props.vak ?? "dit vak"} hoofdstuk={props.kop} />}
+    </div>
+  );
+}
+
+// Knop die Claude opent met de vraag, het goede antwoord en de uitleg al ingevuld.
+// De tekst gaat ook naar het klembord: werkt het invullen niet, dan plak je hem met Ctrl+V.
+function VraagHetClaude({ vraag, vak, hoofdstuk }: { vraag: Vraag; vak: string; hoofdstuk: string }) {
+  const [gekopieerd, setGekopieerd] = useState(false);
+  const tekst = maakHulpVraag(vraag, vak, hoofdstuk);
+  return (
+    <div className="mt-4 rounded-xl border-2 border-dashed border-violet-300 bg-violet-50 px-4 py-3">
+      <a
+        href={claudeLink(tekst)}
+        target="_blank"
+        rel="noopener noreferrer"
+        onClick={() => {
+          navigator.clipboard?.writeText(tekst).then(() => setGekopieerd(true), () => {});
+        }}
+        className="text-sm font-semibold text-violet-900 underline-offset-2 hover:underline"
+      >
+        🤔 Snap je het niet? Vraag het Claude
+      </a>
+      <p className="mt-1 text-xs text-violet-800">
+        {gekopieerd
+          ? "De vraag staat ook op je klembord. Staat hij niet al klaar bij Claude? Plak hem dan met Ctrl+V."
+          : "Opent Claude in een nieuw tabblad, met deze vraag en de uitleg al ingevuld. Vertel erbij wat jij dacht."}
+      </p>
     </div>
   );
 }
