@@ -9,7 +9,11 @@
   },
   "tentamen": {
     "vorm": "Open boek, casus",
-    "toetst": ["begrip", "toepassing", "analytisch vermogen"],
+    "toetst": [
+      "begrip",
+      "toepassing",
+      "analytisch vermogen"
+    ],
     "kernvraag": "Pas de modellen van organisatiepsychologie toe op een nieuwe case: benoem het begrip, onderbouw met feiten uit de case en leg het gevolg uit.",
     "taal": "NL",
     "tijd_minuten": null
@@ -28,9 +32,9 @@
           "vraag": "Waar staat de H in HEXACO voor?",
           "opties": [
             "Honesty-Humility (integriteit)",
-            "Hardheid",
+            "Hardiness (veerkracht onder druk)",
             "Helpfulness (behulpzaamheid)",
-            "Hoop"
+            "Happiness (levensvreugde)"
           ],
           "antwoord": 0,
           "uitleg": "HEXACO is de Big Five (OCEAN) plus een zesde factor: Honesty-Humility, oftewel integriteit. Hoog = oprecht, eerlijk en bescheiden."
@@ -49,12 +53,30 @@
             "Openheid (O)"
           ],
           "items": [
-            { "tekst": "Eerlijk en bescheiden; misbruikt vertrouwen niet", "groep": 0 },
-            { "tekst": "Wordt snel nerveus en zoekt steun bij anderen", "groep": 1 },
-            { "tekst": "Praat graag, is enthousiast en assertief", "groep": 2 },
-            { "tekst": "Vergeeft snel en laat ruimte voor anderen", "groep": 3 },
-            { "tekst": "Ordelijk en ijverig; plant alles", "groep": 4 },
-            { "tekst": "Nieuwsgierig en denkt out-of-the-box", "groep": 5 }
+            {
+              "tekst": "Eerlijk en bescheiden; misbruikt vertrouwen niet",
+              "groep": 0
+            },
+            {
+              "tekst": "Wordt snel nerveus en zoekt steun bij anderen",
+              "groep": 1
+            },
+            {
+              "tekst": "Praat graag, is enthousiast en assertief",
+              "groep": 2
+            },
+            {
+              "tekst": "Vergeeft snel en laat ruimte voor anderen",
+              "groep": 3
+            },
+            {
+              "tekst": "Ordelijk en ijverig; plant alles",
+              "groep": 4
+            },
+            {
+              "tekst": "Nieuwsgierig en denkt out-of-the-box",
+              "groep": 5
+            }
           ],
           "uitleg": "Let vooral op Emotionaliteit: hoog betekent nerveus en angstig, niet 'gevoelig voor anderen'. Inleven en vergevingsgezind zijn hoort bij Verdraagzaamheid."
         },
@@ -65,9 +87,9 @@
           "vraag": "Een medewerker scoort laag op Emotionaliteit. Wat betekent dat?",
           "opties": [
             "Hij blijft kalm en stabiel onder stress",
-            "Hij is snel nerveus en angstig",
+            "Hij is snel nerveus, angstig en bezorgd over fouten",
             "Hij heeft weinig gevoel voor anderen",
-            "Hij is verlegen en gereserveerd"
+            "Hij is verlegen en gereserveerd in groepen"
           ],
           "antwoord": 0,
           "uitleg": "Laag Emotionaliteit = emotioneel stabiel, kalm in stress. Dit wordt vaak omgedraaid. Weinig gevoel voor anderen hoort bij lage Verdraagzaamheid, verlegen bij lage Extraversie."
@@ -85,7 +107,12 @@
             "Creativity (creativiteit)",
             "Connection (verbinding)"
           ],
-          "goed": [0, 1, 2, 3],
+          "goed": [
+            0,
+            1,
+            2,
+            3
+          ],
           "uitleg": "Een sterke situatie heeft duidelijke regels (clarity), die steeds hetzelfde gelden (consistency), weinig ruimte laten (constraints) en gevolgen hebben (consequences). Dan bepaalt persoonlijkheid het gedrag nauwelijks."
         },
         {
@@ -112,12 +139,30 @@
             "Situation Strength"
           ],
           "items": [
-            { "tekst": "Een reclamebureau trekt vooral creatieve sollicitanten aan, en wie niet past vertrekt binnen een jaar", "groep": 0 },
-            { "tekst": "Na tien jaar lijken alle medewerkers van een start-up sterk op elkaar", "groep": 0 },
-            { "tekst": "Een stille boekhouder blijkt pas assertief als hij een project moet leiden", "groep": 1 },
-            { "tekst": "Een nieuwsgierige medewerker laat zijn openheid pas zien bij een innovatieproject", "groep": 1 },
-            { "tekst": "Op een olieplatform met strenge regels en sancties gedraagt iedereen zich ongeveer hetzelfde", "groep": 2 },
-            { "tekst": "Op een kantoor zonder vaste regels werkt iedereen heel verschillend", "groep": 2 }
+            {
+              "tekst": "Een reclamebureau trekt vooral creatieve sollicitanten aan, en wie niet past vertrekt binnen een jaar",
+              "groep": 0
+            },
+            {
+              "tekst": "Na tien jaar lijken alle medewerkers van een start-up sterk op elkaar",
+              "groep": 0
+            },
+            {
+              "tekst": "Een stille boekhouder blijkt pas assertief als hij een project moet leiden",
+              "groep": 1
+            },
+            {
+              "tekst": "Een nieuwsgierige medewerker laat zijn openheid pas zien bij een innovatieproject",
+              "groep": 1
+            },
+            {
+              "tekst": "Op een olieplatform met strenge regels en sancties gedraagt iedereen zich ongeveer hetzelfde",
+              "groep": 2
+            },
+            {
+              "tekst": "Op een kantoor zonder vaste regels werkt iedereen heel verschillend",
+              "groep": 2
+            }
           ],
           "uitleg": "ASA gaat over wie binnenkomt en wie vertrekt. Trait Activation: een eigenschap toont zich pas als de situatie haar triggert. Situation Strength: sterke situaties onderdrukken verschillen, zwakke situaties laten ze zien."
         },

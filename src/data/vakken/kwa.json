@@ -47,10 +47,10 @@
           "type": "mc",
           "vraag": "Wat is het belangrijkste argument om S, H, E en Q in één managementsysteem onder te brengen?",
           "opties": [
-            "Het is wettelijk verplicht",
-            "De systemen overlappen sterk (beleid, risicoanalyse, PDCA, audits), dus integratie voorkomt dubbel werk",
-            "Certificering is dan gratis",
-            "Dan is er geen preventiemedewerker meer nodig"
+            "Het is sinds de invoering van ISO 45001 wettelijk verplicht om S, H, E en Q in één systeem te regelen",
+            "De systemen overlappen (beleid, risicoanalyse, PDCA, audits), dus integratie voorkomt dubbel werk",
+            "De certificerende instelling eist dat veiligheid, milieu en kwaliteit samen worden geaudit",
+            "Dan is er geen preventiemedewerker of milieucoördinator meer nodig in de organisatie"
           ],
           "antwoord": 1,
           "uitleg": "Integratie is niet verplicht. Het voordeel is efficiëntie: één beleid, één auditcyclus, één documentstructuur."
@@ -143,10 +143,10 @@
           "type": "mc",
           "vraag": "Wat betekent 'borging' in de kwaliteitszorg?",
           "opties": [
-            "Een borgsom die de klant vooraf betaalt",
-            "Een stelsel van activiteiten dat bewijs levert en zekerheid geeft dat de afgesproken werkzaamheden ook echt worden uitgevoerd",
-            "Het eenmalig behalen van een certificaat",
-            "Het opsporen van de schuldige na een fout"
+            "Een borgsom die de klant vooraf betaalt als garantie dat de afgesproken kwaliteit wordt geleverd",
+            "Activiteiten die bewijs leveren en zekerheid geven dat de afgesproken werkzaamheden echt worden uitgevoerd",
+            "Het eenmalig behalen van een certificaat, waarna de organisatie niets meer hoeft vast te leggen",
+            "Het achteraf opsporen van de verantwoordelijke medewerker zodra er een fout is gemaakt"
           ],
           "antwoord": 1,
           "uitleg": "Borging = vastleggen hoe je je toezeggingen nakomt (doelen, kritische processen, taken en verantwoordelijkheden) en aantonen dat het ook gebeurt (boek blz. 8–9 en 13)."
@@ -196,7 +196,7 @@
             "Visie = missie + principes",
             "Missie = visie + strategie",
             "Principes = visie + missie",
-            "Ze staan los van elkaar"
+            "Ze staan los van elkaar en hebben geen vaste samenhang"
           ],
           "antwoord": 0,
           "uitleg": "De visie bestaat uit de missie (wat doen we, voor wie, met welke toegevoegde waarde) en de principes (waarden en normen) (boek blz. 17)."
@@ -207,10 +207,10 @@
           "type": "mc",
           "vraag": "Wat is het verschil tussen waarden en normen?",
           "opties": [
-            "Waarden zijn wettelijk vastgelegd, normen niet",
-            "Waarden zijn collectief gedeelde opvattingen over wat juist en wenselijk is; normen zijn de gedragsregels die daaruit voortkomen",
-            "Normen zijn opvattingen, waarden zijn regels",
-            "Er is geen verschil"
+            "Waarden zijn wettelijk vastgelegde regels; normen zijn persoonlijke opvattingen die per medewerker verschillen",
+            "Waarden zijn gedeelde opvattingen over wat juist en wenselijk is; normen zijn de gedragsregels die daaruit volgen",
+            "Normen zijn gedeelde opvattingen over wat juist en wenselijk is; waarden zijn de gedragsregels die daaruit volgen",
+            "Er is geen verschil: beide woorden betekenen in de organisatiekunde hetzelfde"
           ],
           "antwoord": 1,
           "uitleg": "Waarden worden concreet gemaakt in normen. Voorbeeld: waarde 'veiligheid', norm 'we lopen nooit onder een hangende last' (boek blz. 18)."
@@ -223,8 +223,8 @@
           "opties": [
             "Specifiek, Meetbaar, Acceptabel, Realistisch, Tijdsgebonden",
             "Snel, Meetbaar, Actueel, Relevant, Transparant",
-            "Specifiek, Motiverend, Afrekenbaar, Rendabel, Tijdig",
-            "Strategisch, Meetbaar, Ambitieus, Realistisch, Tastbaar"
+            "Specifiek, Motiverend, Afrekenbaar, Realistisch, Tijdsgebonden",
+            "Strategisch, Meetbaar, Ambitieus, Realistisch, Tijdsgebonden"
           ],
           "antwoord": 0,
           "uitleg": "Doelstellingen in de strategie worden vaak SMART geformuleerd (boek blz. 20)."
@@ -271,10 +271,10 @@
           "type": "mc",
           "vraag": "Wat is het Brzo?",
           "opties": [
-            "Het Besluit risico's zware ongevallen: bedrijven met veel gevaarlijke stoffen vallen onder een strenger regime",
-            "Een ISO-norm voor brandveiligheid",
-            "Het bedrijfsregister van zorginstellingen",
-            "Een certificaat voor bedrijfshulpverleners"
+            "Besluit risico's zware ongevallen: strengere regels voor bedrijven met veel gevaarlijke stoffen",
+            "Besluit regionale zorgorganisatie: regels voor de samenwerking tussen ziekenhuizen en zorginstellingen",
+            "Een ISO-norm voor brandveiligheid, verplicht voor alle bedrijven met een eigen BHV-organisatie",
+            "Bedrijfsregeling zware objecten: regels voor het hijsen en verplaatsen van zeer zware lasten"
           ],
           "antwoord": 0,
           "uitleg": "Afhankelijk van de opgeslagen hoeveelheid gevaarlijke stoffen valt een bedrijf onder het Brzo, met strengere maatregelen (boek blz. 5–6)."
@@ -285,10 +285,10 @@
           "type": "mc",
           "vraag": "Hoe omschrijft je boek kwaliteitszorg?",
           "opties": [
-            "Het eindcontroleren van alle producten",
-            "Het aansturen van een continu verbeteringsproces om aan de kwaliteitseisen van de klant te voldoen",
-            "Het behalen van een ISO 9001-certificaat",
-            "Het zo goedkoop mogelijk produceren"
+            "Het eindcontroleren van alle producten, zodat er geen enkel fout product meer bij de klant komt",
+            "Het aansturen van een continu verbeterproces om aan de kwaliteitseisen van de klant te voldoen",
+            "Het behalen en behouden van een ISO 9001-certificaat, zodat klanten vertrouwen hebben in het bedrijf",
+            "Zo goedkoop mogelijk produceren, met precies de minimale kwaliteit die de wet voorschrijft"
           ],
           "antwoord": 1,
           "uitleg": "Het gaat steeds om de relatie tussen de doelstellingen van de organisatie, haar ambities en de borging daarvan via beleid (boek blz. 8)."
@@ -299,10 +299,10 @@
           "type": "mc",
           "vraag": "Waarom maken organisaties bij SHEQ vaak gebruik van deskundigen (advisering)?",
           "opties": [
-            "Omdat deskundigen goedkoper zijn dan eigen personeel",
-            "Omdat de kennis vaak ontbreekt, en omdat men bij Arbo en milieu verplicht is de aanwijzingen van een deskundige op te volgen",
-            "Omdat ISO dat voorschrijft",
-            "Omdat medewerkers geen mening mogen hebben"
+            "Omdat deskundigen goedkoper zijn dan eigen personeel en de organisatie zo kosten bespaart",
+            "Omdat de kennis vaak ontbreekt, en men bij Arbo en milieu verplicht is een deskundige te volgen",
+            "Omdat ISO 9001 voorschrijft dat elk managementsysteem door een externe adviseur wordt opgezet",
+            "Omdat medewerkers zelf geen invloed mogen hebben op het veiligheids- en milieubeleid"
           ],
           "antwoord": 1,
           "uitleg": "Boek blz. 12: kennis ontbreekt vaak in de organisatie, en bij Arbo- en milieusystemen is het opvolgen van deskundige aanwijzingen verplicht."
@@ -330,7 +330,7 @@
             "Specifiek (welke klanten, welk aspect?)",
             "Meetbaar (van welk cijfer naar welk cijfer?)",
             "Tijdsgebonden (wanneer?)",
-            "Geen: het doel is al SMART"
+            "Geen: 'flink verbeteren' en 'klanttevredenheid' maken het doel al specifiek en meetbaar"
           ],
           "goed": [
             0,
@@ -461,9 +461,9 @@
           "type": "mc",
           "vraag": "Volgens het Swiss Cheese-model ontstaat een ongeval wanneer...",
           "opties": [
-            "één medewerker een fout maakt",
+            "één medewerker op de werkvloer een fout maakt die niemand op tijd opmerkt",
             "de gaten in meerdere beschermingslagen tegelijk op één lijn liggen",
-            "het management geen ISO-certificaat heeft",
+            "het management geen ISO 45001-certificaat heeft en er dus geen systeem is",
             "er geen RI&E is uitgevoerd"
           ],
           "antwoord": 1,
@@ -489,10 +489,10 @@
           "type": "mc",
           "vraag": "Wat staat in het midden van een Bow Tie-diagram?",
           "opties": [
-            "De oorzaken",
-            "Het centrale ongewenste voorval (top event)",
-            "De gevolgen",
-            "De herstelmaatregelen"
+            "De oorzaken (bedreigingen)",
+            "Het ongewenste voorval (top event)",
+            "De gevolgen en de schade",
+            "De preventieve en herstellende barrières"
           ],
           "antwoord": 1,
           "uitleg": "Links staan de oorzaken met preventieve barrières, rechts de gevolgen met herstelbarrières. Het knooppunt is het top event."
@@ -505,7 +505,7 @@
           "opties": [
             "1 Pathologisch",
             "2 Reactief",
-            "3 Berekend (calculatief)",
+            "3 Berekend",
             "4 Proactief"
           ],
           "antwoord": 2,
@@ -638,10 +638,10 @@
           "type": "mc",
           "vraag": "Wat is het verschil tussen interne en externe veiligheid?",
           "opties": [
-            "Intern gaat over de eigen medewerkers; extern over gebeurtenissen die effect hebben buiten het bedrijf, op de omgeving",
-            "Intern regelt het bedrijf zelf; extern regelt de overheid",
-            "Intern gaat over cybercrime; extern over brand en inbraak",
-            "Intern gaat over kantoorwerk; extern over werk buiten op het terrein"
+            "Intern gaat over de eigen medewerkers; extern over effecten buiten het bedrijf, op de omgeving",
+            "Intern regelt het bedrijf zelf met de RI&E; extern regelt de overheid met vergunningen en inspecties",
+            "Intern gaat over digitale dreigingen zoals cybercrime; extern over fysieke dreigingen zoals brand en inbraak",
+            "Intern gaat over werk binnen in de gebouwen; extern over werk buiten op het terrein en de kade"
           ],
           "antwoord": 0,
           "uitleg": "Interne veiligheid = veiligheid van de medewerkers (Arbowet, Arbobesluit, Arboregeling). Externe veiligheid = effecten buiten het bedrijf, vooral bij productie, opslag of vervoer van gevaarlijke stoffen (boek blz. 27–28)."
@@ -652,10 +652,10 @@
           "type": "mc",
           "vraag": "Wat is het verschil tussen een SHEQ-officer en een compliance officer?",
           "opties": [
-            "Er is geen verschil, het zijn twee namen voor dezelfde functie",
-            "De SHEQ-officer werkt breed (veiligheid, Arbo, milieu en kwaliteit); de compliance officer is aangesteld voor één taak: zorgen dat het bedrijf aan wettelijke eisen en voorschriften voldoet",
-            "De compliance officer is de baas van de SHEQ-officer",
-            "De SHEQ-officer werkt alleen bij grote bedrijven, de compliance officer alleen bij kleine"
+            "Er is geen verschil: het zijn twee namen voor dezelfde functie, afhankelijk van de branche",
+            "De SHEQ-officer werkt breed (S, H, E en Q); de compliance officer zorgt dat aan wet- en regelgeving wordt voldaan",
+            "De compliance officer is de leidinggevende van de SHEQ-officer en tekent alle veiligheidsrapporten af",
+            "De SHEQ-officer werkt alleen bij grote bedrijven, de compliance officer bij kleine bedrijven zonder SHEQ-systeem"
           ],
           "antwoord": 1,
           "uitleg": "SHEQ-officer: breed scala aan activiteiten binnen de vier SHEQ-aspecten. Compliance officer: specialist voor één specifieke taak, het naleven van wet- en regelgeving (boek blz. 29)."
@@ -733,10 +733,10 @@
           "type": "mc",
           "vraag": "Wat is volgens je boek kenmerkend voor de Safety Culture Ladder (SCL)?",
           "opties": [
-            "Het is een wettelijke plicht voor alle bedrijven met meer dan 25 medewerkers",
-            "Het is een certificatiesysteem dat kijkt naar houding en gedrag; de keten van bedrijven staat centraal, niet het individuele bedrijf",
-            "Het beoordeelt alleen of de machines en installaties veilig zijn",
-            "Het bedrijf beoordeelt zichzelf, zonder audit"
+            "Een wettelijke plicht voor alle bedrijven met meer dan 25 medewerkers, gecontroleerd door de Arbeidsinspectie",
+            "Een certificatiesysteem gericht op houding en gedrag, waarbij de keten van bedrijven centraal staat",
+            "Een keuring die alleen beoordeelt of machines en installaties technisch veilig zijn",
+            "Een zelfevaluatie: het bedrijf bepaalt zelf zijn trede, zonder audit door een externe instelling"
           ],
           "antwoord": 1,
           "uitleg": "SCL is een certificatiesysteem voor bedrijven waar veilig werken essentieel is. Het draait om houding, gedrag en veiligheidscultuur. Onafhankelijke certificerende instellingen beoordelen via audits; de keten staat centraal (boek blz. 39–40)."
@@ -761,10 +761,10 @@
           "type": "mc",
           "vraag": "In welke niveaus van het Swiss Cheese-model komen latente (sluimerende) gebreken voor?",
           "opties": [
-            "Alleen in het niveau 'onveilige handelingen'",
-            "In drie niveaus: invloeden vanuit de organisatie, ontoereikend toezicht en voorwaarden voor onveilig handelen",
-            "In alle vier de niveaus evenveel",
-            "Alleen in het niveau 'organisatie'"
+            "Alleen in het niveau 'onveilige handelingen', omdat daar de fout zichtbaar wordt",
+            "In drie niveaus: organisatie, toezicht en voorwaarden voor onveilig handelen",
+            "In alle vier de niveaus evenveel, ook in de onveilige handeling zelf",
+            "Alleen in het niveau 'organisatie', omdat het management alle beslissingen neemt"
           ],
           "antwoord": 1,
           "uitleg": "Actieve fouten (procedures niet volgen, voorschriften negeren) zitten in één niveau: de onveilige handeling. Latente gebreken zijn problemen in het systeem zelf die er al lang zijn zonder dat iemand ze opmerkt; die zitten in de andere drie niveaus (boek blz. 33–34)."
@@ -775,10 +775,10 @@
           "type": "mc",
           "vraag": "Havenbedrijf Kaaimans gaat volgende maand een transformator van 300 ton verschepen. Het heeft nog nooit zo'n zware lading gehesen. Kan het een Bow Tie gebruiken?",
           "opties": [
-            "Nee, een Bow Tie analyseer je alleen achteraf, na een incident",
-            "Ja, een Bow Tie kan ook vooraf de risico's van een project in kaart brengen, met barrières aan beide kanten",
-            "Nee, daarvoor is alleen een RI&E bedoeld",
-            "Ja, maar alleen als het bedrijf ISO 45001-gecertificeerd is"
+            "Nee, een Bow Tie analyseer je alleen achteraf, om een incident te reconstrueren",
+            "Ja, een Bow Tie kan ook vooraf de risico's van een project in kaart brengen",
+            "Nee, voor nieuwe werkzaamheden is alleen een RI&E met plan van aanpak bedoeld",
+            "Ja, maar alleen als het bedrijf ISO 45001-gecertificeerd is en een SHEQ-officer heeft"
           ],
           "antwoord": 1,
           "uitleg": "Volgens je boek kun je de Bow Tie gebruiken om een incident uit het verleden te analyseren én om de risico's van een project dat binnenkort wordt uitgevoerd in kaart te brengen (blz. 37)."
@@ -828,10 +828,10 @@
           "type": "mc",
           "vraag": "Chemiebedrijf Rijnmond Chloor slaat 50 ton chloor op, 600 meter van een woonwijk. Waar moet de SHEQ-officer hier vooral op letten?",
           "opties": [
-            "Interne veiligheid: alleen het Arbobesluit is van belang",
-            "Externe veiligheid: effecten op de omgeving; afhankelijk van de opgeslagen hoeveelheid valt het bedrijf onder het strengere Brzo",
-            "Alleen milieuzorg: ISO 14001 regelt dit volledig",
-            "Informatiebeveiliging: ISO 27001"
+            "Interne veiligheid: alleen de Arbowet en het Arbobesluit zijn hier van belang",
+            "Externe veiligheid: effecten op de omgeving; afhankelijk van de hoeveelheid geldt het strengere Brzo",
+            "Milieuzorg: met een ISO 14001-certificaat zijn alle risico's voor de woonwijk geregeld",
+            "Informatiebeveiliging: de opslaggegevens van het chloor moeten volgens ISO 27001 beveiligd worden"
           ],
           "antwoord": 1,
           "uitleg": "Gevaarlijke stoffen die buiten het terrein effect kunnen hebben = externe veiligheid. Het Brzo (Besluit risico's zware ongevallen) legt bedrijven met grote hoeveelheden gevaarlijke stoffen een strenger regime op (boek blz. 5–6 en 28). Interne veiligheid speelt ook, maar is hier niet het hoofdpunt."
@@ -844,7 +844,7 @@
           "opties": [
             "1 Pathologisch",
             "2 Reactief",
-            "3 Berekend (calculatief)",
+            "3 Berekend",
             "4 Proactief"
           ],
           "antwoord": 1,
@@ -929,10 +929,10 @@
           "type": "mc",
           "vraag": "Waarom heet de Arbowet een kaderwet?",
           "opties": [
-            "Omdat ze alleen voor kaderleden geldt",
-            "Omdat ze doelen en verplichtingen stelt, en de uitwerking in besluiten, regelingen en de Arbocatalogus staat",
-            "Omdat ze per branche verschillend is",
-            "Omdat ze geen sancties kent"
+            "Omdat ze alleen geldt voor kaderleden en leidinggevenden, niet voor uitvoerend personeel",
+            "Omdat ze doelen en plichten stelt; de uitwerking staat in besluiten, regelingen en de Arbocatalogus",
+            "Omdat ze per branche verschilt en elke sector een eigen versie van de Arbowet heeft",
+            "Omdat ze alleen een kader schetst en geen sancties kent bij overtreding"
           ],
           "antwoord": 1,
           "uitleg": "De wet geeft het kader; Arbobesluit, Arboregeling en Arbocatalogus vullen het in."
@@ -943,10 +943,10 @@
           "type": "mc",
           "vraag": "Welke werkgever moet een preventiemedewerker hebben?",
           "opties": [
-            "Alleen werkgevers met meer dan 25 medewerkers",
-            "Elke werkgever met personeel; bij 25 of minder medewerkers mag de werkgever die rol zelf vervullen",
-            "Alleen bedrijven met gevaarlijke stoffen",
-            "Alleen bedrijven met een ondernemingsraad"
+            "Alleen werkgevers met meer dan 25 medewerkers; kleinere bedrijven zijn helemaal vrijgesteld",
+            "Elke werkgever met personeel; tot en met 25 werknemers mag de werkgever het zelf doen",
+            "Alleen bedrijven die met gevaarlijke stoffen werken en onder het Brzo vallen",
+            "Alleen bedrijven met een ondernemingsraad, want de OR moet de preventiemedewerker kiezen"
           ],
           "antwoord": 1,
           "uitleg": "Dit stond fout in je samenvatting. De plicht geldt voor iedereen; alleen de invulling verschilt."
@@ -960,7 +960,7 @@
             "Een ISO 45001-certificaat",
             "Een plan van aanpak",
             "Een milieuverklaring",
-            "Een Bow Tie-analyse"
+            "Een Bow Tie-analyse per risico"
           ],
           "antwoord": 1,
           "uitleg": "De RI&E inventariseert de risico's; het plan van aanpak zegt wie wat wanneer doet om ze te beheersen."
@@ -1137,10 +1137,10 @@
           "type": "mc",
           "vraag": "Wat is het verschil tussen de vangnetregeling en de maatwerkregeling?",
           "opties": [
-            "Vangnet: de werkgever sluit een overeenkomst met een arbodienst, zonder afspraken in cao of met OR. Maatwerk: de werkgever kiest zelf zijn arbodeskundige, en OR of personeelsvertegenwoordiging krijgt een grotere rol",
-            "Vangnet geldt voor grote bedrijven, maatwerk voor kleine",
-            "Bij maatwerk is geen RI&E nodig",
-            "Vangnet is voor zieke werknemers, maatwerk voor gezonde"
+            "Vangnet: contract met een arbodienst, zonder afspraken in cao of met OR. Maatwerk: eigen arbodeskundige, met een grotere rol voor de OR",
+            "Vangnet: de werkgever kiest zelf een arbodeskundige. Maatwerk: vast contract met een arbodienst, zonder rol voor de OR",
+            "Vangnet geldt voor bedrijven met meer dan 25 werknemers, maatwerk voor kleinere bedrijven zonder OR",
+            "Vangnet is bedoeld voor de begeleiding van zieke werknemers, maatwerk voor preventie bij gezonde werknemers"
           ],
           "antwoord": 0,
           "uitleg": "Boek blz. 64–65. Bij de maatwerkregeling hoeft de werkgever niet in alle gevallen een arbodienst in te schakelen."
@@ -1151,10 +1151,10 @@
           "type": "mc",
           "vraag": "Wat is het verschil tussen het Arbobesluit en de Arboregeling?",
           "opties": [
-            "Het Arbobesluit bevat specifiekere voorschriften dan de Arbowet; de Arboregeling werkt die voorschriften in detail uit, met dezelfde hoofdstukindeling",
-            "Het Arbobesluit geldt voor overheden, de Arboregeling voor bedrijven",
-            "De Arboregeling is ouder en vervangen door het Arbobesluit",
-            "Er is geen verschil"
+            "Het Arbobesluit werkt de Arbowet specifieker uit; de Arboregeling geeft daarvan de details, met dezelfde indeling",
+            "De Arboregeling werkt de Arbowet specifieker uit; het Arbobesluit geeft daarvan de technische details",
+            "Het Arbobesluit geldt voor overheidsorganisaties, de Arboregeling voor private bedrijven",
+            "De Arboregeling is de oude versie en is in 2018 vervangen door het Arbobesluit"
           ],
           "antwoord": 0,
           "uitleg": "Van algemeen naar gedetailleerd: Arbowet (kaderwet) → Arbobesluit → Arboregeling (boek blz. 68)."
@@ -1165,10 +1165,10 @@
           "type": "mc",
           "vraag": "Wat is het hoofddoel van de Wet verbetering poortwachter?",
           "opties": [
-            "Zieke werknemers sneller en beter laten re-integreren, door werkgever én werknemer meer verantwoordelijkheid te geven",
-            "Bepalen wie het bedrijfsterrein op mag",
-            "Werknemers recht geven op thuiswerken",
-            "Maximale arbeidstijden vastleggen"
+            "Zieke werknemers sneller laten re-integreren, met meer verantwoordelijkheid voor werkgever én werknemer",
+            "Bepalen wie het bedrijfsterrein op mag, met een registratie van alle bezoekers bij de poort",
+            "Werknemers met een kantoorbaan het wettelijke recht geven op twee dagen thuiswerken per week",
+            "Maximale arbeidstijden en verplichte rusttijden vastleggen voor werknemers in ploegendienst"
           ],
           "antwoord": 0,
           "uitleg": "De wet beoogt een effectievere re-integratie, met betere samenwerking tussen de re-integratiemarkt en het UWV, en uiteindelijk minder arbeidsgehandicapten (boek blz. 78)."
@@ -1182,7 +1182,7 @@
             "ISO 9001",
             "ISO 14001",
             "ISO 45001",
-            "ISO 26000"
+            "ISO 26000 (MVO)"
           ],
           "antwoord": 2,
           "uitleg": "ISO 45001 biedt een systematische benadering voor arbeidsveiligheid, gezondheid en welzijn, en vervangt OHSAS 18001 (boek blz. 61)."
@@ -1193,10 +1193,10 @@
           "type": "mc",
           "vraag": "Bij Fietsenmakerij Spaak (8 werknemers) vraagt een medewerker om twee dagen per week thuis de administratie te doen, met een beroep op de Wet flexibel werken. Wat klopt?",
           "opties": [
-            "De werkgever moet het verzoek volgens de wet behandelen",
-            "De Wet flexibel werken geldt niet voor bedrijven met minder dan tien werknemers; Spaak kan wel een eigen regeling maken",
-            "Thuiswerken is bij wet verboden in de detailhandel",
-            "De OR beslist hierover"
+            "De werkgever moet het verzoek volgens de Wet flexibel werken behandelen en mag alleen bij zwaarwegend belang weigeren",
+            "De Wet flexibel werken geldt niet onder tien werknemers; Spaak mag wel een eigen regeling maken",
+            "Thuiswerken is in de detailhandel bij wet verboden, ook voor administratief werk",
+            "De ondernemingsraad beslist hierover, omdat het om arbeidsvoorwaarden gaat"
           ],
           "antwoord": 1,
           "uitleg": "De WFW geeft werknemers het recht een verzoek te doen om arbeidstijd, -duur en -plaats aan te passen, maar geldt niet voor bedrijven met minder dan tien werknemers (boek blz. 76–77)."
@@ -1207,9 +1207,9 @@
           "type": "mc",
           "vraag": "Een metaalbedrijf wijkt af van een NEN-norm voor geluidsisolatie, omdat het een eigen oplossing heeft. Mag dat?",
           "opties": [
-            "Nee, NEN-normen zijn altijd verplicht",
+            "Nee, NEN-normen zijn altijd wettelijk verplicht, zonder uitzondering",
             "Ja, als de eigen oplossing hetzelfde beschermingsniveau bereikt",
-            "Ja, als de OR het goedkeurt, ook als het minder beschermt",
+            "Ja, als de ondernemingsraad het goedkeurt, ook als het iets minder beschermt",
             "Alleen met toestemming van de ILO"
           ],
           "antwoord": 1,
@@ -1255,7 +1255,7 @@
             "Iedere schilder een ademhalingsmasker geven",
             "Overstappen op verf op waterbasis zonder oplosmiddelen",
             "Afzuiging plaatsen in de werkplaats",
-            "De werktijd met oplosmiddelen per persoon beperken"
+            "De tijd dat iemand met oplosmiddelen werkt per persoon beperken (roulatie)"
           ],
           "antwoord": 1,
           "uitleg": "Eerst de bron aanpakken: het gevaar wegnemen of vervangen. Daarna collectief (afzuiging), dan individueel (werktijd beperken) en pas als laatste een PBM (masker)."
@@ -1266,10 +1266,10 @@
           "type": "mc",
           "vraag": "Drukkerij Inkt heeft 40 medewerkers. De directeur wil zelf preventiemedewerker zijn, 'dat scheelt een functie'. Wat is je advies?",
           "opties": [
-            "Prima, dat mag bij elke bedrijfsgrootte",
-            "Dat mag niet: boven de 25 werknemers moet de preventiemedewerker een werknemer zijn; alleen bij 25 of minder mag de werkgever het zelf doen",
-            "Een preventiemedewerker is pas verplicht vanaf 100 medewerkers",
-            "Dat moet de arbodienst doen, niet iemand van het bedrijf"
+            "Prima, de werkgever mag het altijd zelf doen, ongeacht de grootte van het bedrijf",
+            "Dat mag niet: boven de 25 werknemers moet de preventiemedewerker een werknemer zijn",
+            "Geen probleem, want een preventiemedewerker is pas verplicht vanaf 100 medewerkers",
+            "Dat moet de arbodienst of de bedrijfsarts doen, niet iemand die in dienst is van het bedrijf"
           ],
           "antwoord": 1,
           "uitleg": "Let op: je boeksamenvatting zegt 'in bedrijven met minstens 25 medewerkers'. De wet (art. 13 Arbowet) zegt: elke werkgever heeft een preventiemedewerker; bij 25 of minder werknemers mag de werkgever het zelf zijn. Bij 40 dus niet."
@@ -1343,10 +1343,10 @@
           "type": "mc",
           "vraag": "Wat is het belangrijkste verschil tussen EMAS en ISO 14001?",
           "opties": [
-            "EMAS is niet certificeerbaar",
+            "EMAS is niet certificeerbaar en daarom alleen een vrijwillige richtlijn",
             "EMAS vereist een openbare, extern gevalideerde milieuverklaring",
-            "ISO 14001 geldt alleen in Nederland",
-            "ISO 14001 gaat over veiligheid"
+            "ISO 14001 geldt alleen in Nederland, EMAS in de hele Europese Unie",
+            "ISO 14001 gaat ook over arbeidsveiligheid, EMAS alleen over het milieu"
           ],
           "antwoord": 1,
           "uitleg": "EMAS legt de nadruk op openheid en rapportage naar buiten; ISO 14001 verplicht geen publieke verklaring."
@@ -1471,10 +1471,10 @@
           "type": "mc",
           "vraag": "Wat is het verschil tussen het Kyoto-protocol en het Akkoord van Parijs?",
           "opties": [
-            "Kyoto: de uitstootafspraak kan per land verschillen, en landen mogen een deel in het buitenland realiseren. Parijs: de aarde mag niet meer dan 1,5 à 2 graden opwarmen, en zo snel mogelijk stoppen met fossiele brandstoffen",
-            "Kyoto gaat over zwerfafval, Parijs over stikstof",
-            "Kyoto is een ISO-norm, Parijs een EU-verordening",
-            "Er is geen verschil, Parijs is alleen de nieuwe naam"
+            "Kyoto: uitstootafspraken per land, deels in het buitenland te halen. Parijs: opwarming beperken tot 1,5 à 2 graden",
+            "Kyoto: alle landen dezelfde reductie, alleen in eigen land. Parijs: landen mogen hun reductie in het buitenland inkopen",
+            "Kyoto is een ISO-norm voor bedrijven; Parijs is een EU-verordening die alleen voor Europese landen geldt",
+            "Er is geen verschil: Parijs is de nieuwe naam van het Kyoto-protocol, met dezelfde afspraken"
           ],
           "antwoord": 0,
           "uitleg": "Boek blz. 88–89. COP is de jaarlijkse klimaatconferentie waar zulke afspraken worden gemaakt."
@@ -1526,10 +1526,10 @@
           "type": "mc",
           "vraag": "Wat is het verschil tussen ISO 26000 en de MVO Prestatieladder?",
           "opties": [
-            "ISO 26000 is een richtlijn en niet certificeerbaar; de MVO Prestatieladder is wél geschikt voor certificatie",
-            "Beide zijn certificeerbaar",
-            "ISO 26000 is certificeerbaar, de Prestatieladder niet",
-            "De Prestatieladder gaat over veiligheid, ISO 26000 over milieu"
+            "ISO 26000 is een richtlijn en niet certificeerbaar; de MVO Prestatieladder wel",
+            "Beide zijn certificeerbaar, maar alleen ISO 26000 wordt internationaal erkend",
+            "ISO 26000 is certificeerbaar; de MVO Prestatieladder is alleen een richtlijn",
+            "De Prestatieladder gaat over veiligheid en ISO 26000 over milieuprestaties"
           ],
           "antwoord": 0,
           "uitleg": "ISO 26000 (Guidance on Social Responsibility) helpt MVO in te voeren, maar stelt geen eisen. De MVO Prestatieladder (sinds 2010, 5 treden) is gebaseerd op ISO 26000, AA1000 en GRI, en is wél certificeerbaar (boek blz. 99–101)."
@@ -1608,10 +1608,10 @@
           "type": "mc",
           "vraag": "Waar komt de ISO 14000-serie vandaan?",
           "opties": [
-            "Uit de VN-Conferentie voor Milieu en Ontwikkeling, vanuit het streven naar 'duurzame ontwikkeling'",
-            "Uit het Amerikaanse leger",
-            "Uit de Nederlandse Omgevingswet",
-            "Uit het Kyoto-protocol"
+            "Uit de VN-Conferentie voor Milieu en Ontwikkeling (duurzame ontwikkeling)",
+            "Uit de militaire kwaliteitsnormen van het Amerikaanse leger, net als ISO 9001",
+            "Uit de Nederlandse Omgevingswet, die bedrijven een milieuzorgsysteem voorschrijft",
+            "Uit het Kyoto-protocol, als hulpmiddel om de CO₂-afspraken te halen"
           ],
           "antwoord": 0,
           "uitleg": "Boek blz. 117. Let op het verschil met ISO 9001: die normen vinden hun oorsprong in militaire kwaliteitseisen (H6)."
@@ -1622,10 +1622,10 @@
           "type": "mc",
           "vraag": "Waarop moet een milieuzorgsysteem volgens je boek gebaseerd zijn?",
           "opties": [
-            "Op de principes van kwaliteitsmanagement en op een risico-inventarisatie en -evaluatie (RI&E)",
-            "Alleen op de wensen van de aandeelhouders",
-            "Op de MVO Prestatieladder",
-            "Op het Akkoord van Parijs"
+            "Op de principes van kwaliteitsmanagement en op een RI&E",
+            "Op de wensen van de aandeelhouders en de jaarlijkse milieubegroting",
+            "Op de treden van de MVO Prestatieladder en de ISO 26000-richtlijn",
+            "Op de afspraken uit het Akkoord van Parijs en het Kyoto-protocol"
           ],
           "antwoord": 0,
           "uitleg": "Een milieuzorgsysteem is onderdeel van het managementsysteem en helpt milieudoelen te halen en milieurisico's te beheersen (boek blz. 113)."
@@ -1667,10 +1667,10 @@
           "type": "mc",
           "vraag": "Schoonmaakbedrijf Glans wil bij een grote opdrachtgever met een certificaat aantonen dat het maatschappelijk verantwoord onderneemt. Wat adviseer je?",
           "opties": [
-            "ISO 26000, want dat is de bekendste MVO-norm",
+            "ISO 26000, want dat is de bekendste internationale MVO-norm en dus certificeerbaar",
             "De MVO Prestatieladder, want ISO 26000 is een richtlijn en niet certificeerbaar",
-            "ISO 14001, want dat dekt MVO helemaal",
-            "Geen certificaat, MVO kun je niet aantonen"
+            "ISO 14001, want een milieuzorgsysteem dekt alle onderdelen van MVO",
+            "Geen certificaat: MVO is een houding die je niet met een certificaat kunt aantonen"
           ],
           "antwoord": 1,
           "uitleg": "Wie een certificaat wil, kan niet bij ISO 26000 terecht. De Prestatieladder is gebaseerd op ISO 26000 en wél certificeerbaar. ISO 14001 gaat alleen over milieu, niet over het hele MVO-terrein."
@@ -1695,10 +1695,10 @@
           "type": "mc",
           "vraag": "Supermarktketen Vers selecteert alleen nog leveranciers met een gecertificeerd milieuzorgsysteem. Welk voordeel van een milieuzorgsysteem zie je hier?",
           "opties": [
-            "Afnemers geven de voorkeur aan leveranciers met een (gecertificeerd) milieuzorgsysteem; de leverancier onderscheidt zich van de concurrentie",
-            "De leverancier hoeft zich niet meer aan de milieuwet te houden",
-            "Het milieuzorgsysteem vervangt de RI&E",
-            "Er hoeft geen milieu-evaluatie meer te gebeuren"
+            "Afnemers kiezen liever leveranciers met een (gecertificeerd) milieuzorgsysteem: je onderscheidt je",
+            "De leverancier hoeft zich niet meer aan de milieuwetgeving te houden, want het certificaat dekt dat af",
+            "Het milieuzorgsysteem vervangt de RI&E, zodat de leverancier minder papierwerk heeft",
+            "Er hoeft geen milieu-evaluatie meer te gebeuren, omdat de supermarkt dat zelf controleert"
           ],
           "antwoord": 0,
           "uitleg": "Milieuzorg is een van de aspecten waarop bedrijven hun leveranciers selecteren (boek blz. 7–8 en 115)."
@@ -1761,7 +1761,7 @@
             "Plan, Do, Check, Act",
             "Plan, Design, Control, Audit",
             "Prepare, Do, Correct, Act",
-            "Plan, Check, Do, Act"
+            "Plan, Check, Do, Adjust"
           ],
           "antwoord": 0,
           "uitleg": "Plannen, uitvoeren, controleren of het werkt, en bijsturen of borgen. Daarna begint de cirkel opnieuw."
@@ -1800,10 +1800,10 @@
           "type": "mc",
           "vraag": "Wat onderscheidt Kaizen van innovatie?",
           "opties": [
-            "Kaizen is een radicale doorbraak",
-            "Kaizen is continu verbeteren in kleine stappen door iedereen",
-            "Kaizen is alleen voor het management",
-            "Kaizen vervangt PDCA"
+            "Kaizen is een radicale doorbraak die het hele proces in één keer vernieuwt",
+            "Kaizen is continu verbeteren in kleine stappen, door iedereen",
+            "Kaizen is alleen voor het management en wordt top-down opgelegd",
+            "Kaizen vervangt PDCA door een vaste Japanse methode"
           ],
           "antwoord": 1,
           "uitleg": "Innovatie is een grote sprong; Kaizen is een doorlopend proces van kleine verbeteringen, vaak met PDCA als werkwijze."
@@ -1952,10 +1952,10 @@
           "type": "mc",
           "vraag": "Hoe omschrijft je boek een audit?",
           "opties": [
-            "Een systematisch en onafhankelijk onderzoek om vast te stellen of de kwaliteitsactiviteiten en resultaten overeenkomen met wat in het kwaliteitshandboek staat",
-            "Een gesprek waarin de manager een medewerker beoordeelt",
-            "Een controle door de belastingdienst",
-            "Een klanttevredenheidsonderzoek"
+            "Een systematisch en onafhankelijk onderzoek of de kwaliteitsactiviteiten overeenkomen met het handboek",
+            "Een beoordelingsgesprek waarin de manager vaststelt of een medewerker zich aan de vastgelegde procedures houdt",
+            "Een jaarlijkse controle van de financiële administratie door een externe accountant",
+            "Een klanttevredenheidsonderzoek waarmee je meet of klanten tevreden zijn over de kwaliteit"
           ],
           "antwoord": 0,
           "uitleg": "Met een audit bepaal je objectief of het kwaliteitssysteem functioneert volgens de eisen (boek blz. 132)."
@@ -2014,9 +2014,9 @@
           "vraag": "Wat bedoelde Juran met Big Q en little q?",
           "opties": [
             "Big Q: kwaliteit in ieder aspect van de organisatie; little q: het ad hoc oplossen van problemen",
-            "Big Q: grote bedrijven; little q: kleine bedrijven",
-            "Big Q: kwantiteit; little q: kwaliteit",
-            "Big Q: de klant; little q: de leverancier"
+            "Big Q: de kwaliteit van het eindproduct; little q: de kwaliteit van de ondersteunende afdelingen",
+            "Big Q: grote, strategische verbeterprojecten van de directie; little q: kleine verbeteringen op de werkvloer",
+            "Big Q: de externe klant; little q: de interne klant"
           ],
           "antwoord": 0,
           "uitleg": "Voor Juran is kwaliteit een totaalconcept en onderdeel van het managementproces, met nadruk op de menselijke factor (boek blz. 140–144)."
@@ -2027,10 +2027,10 @@
           "type": "mc",
           "vraag": "Hoe definieert Taguchi slechte kwaliteit?",
           "opties": [
-            "Als het verlies dat een product veroorzaakt voor de maatschappij vanaf het moment dat het verstuurd wordt",
-            "Als elk product dat niet door de eindcontrole komt",
-            "Als een product dat duurder is dan dat van de concurrent",
-            "Als alles wat de klant niet mooi vindt"
+            "Als het verlies dat een product de maatschappij bezorgt vanaf het moment dat het verstuurd wordt",
+            "Als elk product dat bij de eindcontrole buiten de vastgestelde tolerantiegrenzen valt",
+            "Als het percentage producten dat binnen de garantieperiode door klanten wordt teruggestuurd",
+            "Als alles wat de klant bij het eerste gebruik niet mooi of niet prettig vindt"
           ],
           "antwoord": 0,
           "uitleg": "Volgens Taguchi ontstaat kwaliteitsverlies door te veel spreiding, en nemen de kosten kwadratisch toe met de afwijking van de ideale waarde (kwaliteitsverliesfunctie, boek § 5.7)."
@@ -2064,7 +2064,7 @@
           "type": "mc",
           "vraag": "Welke ISO-norm gaat over klachtenmanagement?",
           "opties": [
-            "ISO 9001",
+            "ISO 9001:2015",
             "ISO 10002",
             "ISO 19011",
             "ISO 14001"
@@ -2115,12 +2115,12 @@
           "vraag": "Een productieleider zet elke fout met naam op een bord in de kantine. Sindsdien melden medewerkers veel minder fouten, maar de klachten van klanten stijgen. Welk principe van Deming wordt hier geschonden?",
           "opties": [
             "Verdrijf angst (drive out fear)",
-            "Zero defects",
-            "Big Q",
-            "Robuust ontwerp"
+            "Zero defects (nul fouten)",
+            "Big Q (kwaliteit overal)",
+            "Vasthoudend doel (constancy of purpose)"
           ],
           "antwoord": 0,
-          "uitleg": "Demings 8e punt: verdrijf angst. Wie bang is, verstopt fouten; de oorzaken blijven, en de manager krijgt onbetrouwbare informatie. (Zero defects is van Crosby, Big Q van Juran, robuust ontwerp van Taguchi.)"
+          "uitleg": "Demings 8e punt: verdrijf angst. Wie bang is, verstopt fouten; de oorzaken blijven, en de manager krijgt onbetrouwbare informatie. (Zero defects is van Crosby en Big Q van Juran. Een vasthoudend doel (constancy of purpose) is wel Demings 1e punt, maar dat wordt hier niet geschonden.)"
         },
         {
           "id": "h5-18",
@@ -2128,10 +2128,10 @@
           "type": "mc",
           "vraag": "Een fabriek spreekt af: '2% fouten is acceptabel.' Wat zou Crosby hiervan zeggen?",
           "opties": [
-            "Prima, een realistische norm motiveert",
-            "Fout: als je een aantal fouten toestaat, worden die fouten ook echt gemaakt; streef naar zero defects",
-            "Goed, zolang de 2% statistisch wordt bewaakt",
-            "Crosby had geen mening over normen"
+            "Prima: een realistische foutnorm motiveert medewerkers meer dan een onhaalbaar doel",
+            "Fout: als je fouten toestaat, worden ze ook gemaakt; streef naar zero defects",
+            "Goed, zolang de 2% met statistische procesbeheersing wordt bewaakt en niet stijgt",
+            "Crosby vond dat de klant de toegestane foutmarge moet bepalen, niet de fabriek"
           ],
           "antwoord": 1,
           "uitleg": "Crosby zette zich met het zero-defectsprogramma af tegen het Accepted Quality Level (AQL): toegestane fouten worden een doel op zich (boek blz. 144–147)."
@@ -2142,10 +2142,10 @@
           "type": "mc",
           "vraag": "Bij Machinebouwer Pols levert het magazijn de onderdelen steeds te laat en incompleet aan de assemblage. 'Wij hebben geen klanten, alleen collega's,' zegt de magazijnchef. Welk concept helpt hier?",
           "opties": [
-            "Juran: de interne klant, waarbij elke afdeling de volgende afdeling behandelt als een echte klant",
-            "Taguchi: de kwaliteitsverliesfunctie",
-            "Kano: delighters",
-            "Shewhart: statistische procesbeheersing"
+            "Juran: de interne klant; elke afdeling behandelt de volgende als een echte klant",
+            "Taguchi: de kwaliteitsverliesfunctie, want elke afwijking kost de maatschappij geld",
+            "Kano: basisfactoren, want op tijd leveren is een minimumeis van de assemblage",
+            "Shewhart: statistische procesbeheersing van de levertijden van het magazijn"
           ],
           "antwoord": 0,
           "uitleg": "Juran bracht het interneklantconcept onder de aandacht: afdelingen moeten rekening houden met elkaars wensen en specificaties (boek blz. 140)."
@@ -2233,7 +2233,7 @@
           "type": "mc",
           "vraag": "Welke norm gaat over gezond en veilig werken?",
           "opties": [
-            "ISO 9001",
+            "ISO 9001:2015",
             "ISO 14001",
             "ISO 45001",
             "ISO 27001"
@@ -2247,10 +2247,10 @@
           "type": "mc",
           "vraag": "Wat is het verschil tussen ISO 27001 en ISO 27002?",
           "opties": [
-            "27002 is de nieuwere versie van 27001",
+            "27002 is de nieuwere versie van 27001 en heeft die in 2022 volledig vervangen",
             "27001 stelt certificeerbare eisen; 27002 geeft adviezen voor het uitvoeren van de maatregelen",
-            "27001 is voor overheden, 27002 voor bedrijven",
-            "Er is geen verschil"
+            "27001 gaat over beveiliging van gebouwen; 27002 over beveiliging van computers en netwerken",
+            "27002 stelt de certificeerbare eisen; 27001 geeft alleen adviezen voor de uitvoering"
           ],
           "antwoord": 1,
           "uitleg": "27001 zegt wát je moet organiseren en is certificeerbaar; 27002 zegt hóé, en is niet certificeerbaar."
@@ -2262,8 +2262,8 @@
           "vraag": "Waar staat BIV voor bij informatiebeveiliging?",
           "opties": [
             "Beschikbaarheid, Integriteit, Vertrouwelijkheid",
-            "Beheer, Integratie, Veiligheid",
-            "Beveiliging, Inspectie, Verificatie",
+            "Betrouwbaarheid, Integriteit, Veiligheid",
+            "Betrouwbaarheid, Identiteitscontrole, Verificatie",
             "Beschikbaarheid, Integratie, Vertrouwelijkheid"
           ],
           "antwoord": 0,
@@ -2275,10 +2275,10 @@
           "type": "mc",
           "vraag": "Kan een bedrijf zich laten certificeren voor ISO 26000 (MVO)?",
           "opties": [
-            "Ja",
+            "Ja, net als ISO 9001 en ISO 14001",
             "Nee, het is een richtlijn",
-            "Alleen in Europa",
-            "Alleen samen met ISO 9001"
+            "Alleen binnen de Europese Unie",
+            "Alleen in combinatie met ISO 9001"
           ],
           "antwoord": 1,
           "uitleg": "ISO 26000 geeft richting voor maatschappelijk verantwoord ondernemen, maar stelt geen certificeerbare eisen."
@@ -2404,10 +2404,10 @@
           "type": "mc",
           "vraag": "Wat is volgens je boek het nut van certificering?",
           "opties": [
-            "De organisatie laat afnemers en andere belanghebbenden zien dat ze een systeem heeft waarin processen, procedures, verantwoordelijkheden en informatiestromen zijn vastgelegd en gecontroleerd",
-            "Een certificaat garandeert dat elk product foutloos is",
-            "Met een certificaat hoeft een bedrijf geen wetten meer te volgen",
-            "Een certificaat vervangt de interne audits"
+            "Afnemers zien dat processen, procedures en verantwoordelijkheden zijn vastgelegd en gecontroleerd",
+            "Een certificaat garandeert afnemers dat elk geleverd product foutloos is en aan alle eisen voldoet",
+            "Het bedrijf toont aan dat het aan alle wetten voldoet, zodat de overheid minder hoeft te controleren",
+            "Een certificaat vervangt de interne audits, omdat de certificerende instelling de controle overneemt"
           ],
           "antwoord": 0,
           "uitleg": "De klant weet dan dat het bedrijf zich op zijn minst inspant om kwaliteit te leveren. Een garantie op een perfect product is het niet (boek blz. 166–167)."
@@ -2418,10 +2418,10 @@
           "type": "mc",
           "vraag": "Waar vinden de ISO-kwaliteitsnormen hun oorsprong?",
           "opties": [
-            "In het Amerikaanse leger: militaire kwaliteitsnormen (MIL-Q-9858A), later de AQAP-normen voor leveranciers",
-            "In de Japanse auto-industrie",
-            "In de Europese Unie",
-            "In de zorgsector"
+            "In het Amerikaanse leger: militaire normen (MIL-Q-9858A), later AQAP voor leveranciers",
+            "In de Japanse auto-industrie, waar Deming na de oorlog statistische kwaliteitsnormen invoerde",
+            "In de Europese Unie, die eind jaren tachtig één kwaliteitsnorm voor de interne markt wilde",
+            "In de zorgsector, waar ziekenhuizen als eerste vaste kwaliteitseisen vastlegden"
           ],
           "antwoord": 0,
           "uitleg": "Om niet afhankelijk te zijn van wisselende kwaliteit per leverancier, maakte het leger normen. AQAP (Allied Quality Assurance Publication) was eerst bedoeld om leveranciers te beoordelen (boek blz. 168)."
@@ -2518,9 +2518,9 @@
           "vraag": "Waar gaat ISO 17021 over?",
           "opties": [
             "Eisen aan certificerende instellingen (de organisaties die certificeren)",
-            "Eisen aan voedselveiligheid",
-            "Klachtenmanagement",
-            "Informatiebeveiliging"
+            "Eisen aan de voedselveiligheid in de hele keten, gebaseerd op HACCP",
+            "Richtlijnen voor klachtenmanagement en het afhandelen van klantklachten",
+            "Eisen aan de beveiliging van informatie (beschikbaarheid, integriteit, vertrouwelijkheid)"
           ],
           "antwoord": 0,
           "uitleg": "Ook de keurder wordt gekeurd: ISO 17021 specificeert eisen voor certificerende instellingen (boek blz. 171–172)."
@@ -2531,10 +2531,10 @@
           "type": "mc",
           "vraag": "Wat doet HKZ in de zorg?",
           "opties": [
-            "In overleg met belangrijke stakeholders kwaliteitseisen opstellen voor deelgebieden van zorg en welzijn",
-            "Ziekenhuizen financieren",
-            "Artsen hun diploma geven",
-            "De voedselveiligheid in ziekenhuiskeukens controleren"
+            "Met stakeholders kwaliteitseisen opstellen voor deelgebieden van zorg en welzijn",
+            "Zorginstellingen financieren op basis van hun kwaliteitsscores en patiënttevredenheid",
+            "Toezicht houden op artsen en verpleegkundigen en hun BIG-registratie controleren",
+            "De voedselveiligheid in ziekenhuiskeukens controleren volgens de HACCP-methode"
           ],
           "antwoord": 0,
           "uitleg": "HKZ = Harmonisatie Kwaliteitsbeoordeling in Zorg en Welzijn. Qualicor Europe accrediteert zorginstellingen in Nederland en Vlaanderen (boek blz. 172–173)."
@@ -2561,12 +2561,12 @@
           "vraag": "Vleesverwerker Holtvlees wil supermarkten kunnen garanderen waar het vlees vandaan komt en hoe het in alle schakels, van boer tot slachterij, is geproduceerd. Welk systeem past het best?",
           "opties": [
             "IKB (Integrale Keten Beheersing)",
-            "ISO 27001",
-            "ISO 26000",
-            "ISO 17021"
+            "GMP (Good Manufacturing Practice)",
+            "ISO 26000 (maatschappelijk verantwoord ondernemen)",
+            "ISO 27001"
           ],
           "antwoord": 0,
-          "uitleg": "IKB-systemen geven garanties over kwaliteit en herkomst van vlees in alle schakels van de keten (boek blz. 176–177)."
+          "uitleg": "IKB-systemen geven garanties over kwaliteit en herkomst van vlees in alle schakels van de keten (boek blz. 176–177). GMP gaat over kwaliteitszorg rond de productie, niet over de herkomst in de hele keten."
         },
         {
           "id": "h6-17",
@@ -2574,10 +2574,10 @@
           "type": "mc",
           "vraag": "Een klant zegt: 'Jullie zijn ISO 9001-gecertificeerd, dus jullie producten zijn altijd foutloos.' Wat antwoord je?",
           "opties": [
-            "Klopt, dat garandeert het certificaat",
-            "Nee, het certificaat laat zien dat we een gecontroleerd systeem hebben en ons inspannen voor kwaliteit; het is geen garantie op elk product",
-            "Nee, ISO 9001 gaat alleen over milieu",
-            "Klopt, anders verliezen we het certificaat direct"
+            "Klopt: een ISO 9001-certificaat garandeert dat elk product aan de eisen van de klant voldoet",
+            "Nee, het laat zien dat we een gecontroleerd systeem hebben en ons inspannen; het garandeert niet elk product",
+            "Nee, ISO 9001 gaat over het milieu; voor productkwaliteit hebben we een ander certificaat nodig",
+            "Klopt, want bij één fout product trekt de certificerende instelling het certificaat direct in"
           ],
           "antwoord": 1,
           "uitleg": "Certificering toont aan dat processen en verantwoordelijkheden zijn vastgelegd en dat er gecontroleerd wordt of men volgens de normen werkt. Een foutloos product garandeert het niet."
@@ -2591,7 +2591,7 @@
             "'U controleert de lading toch altijd?'",
             "'Kunt u laten zien waar u vastlegt dat de lading is gecontroleerd?'",
             "'Vindt u zelf dat u goed werkt?'",
-            "'Klopt het dat uw collega de controle vaak overslaat?'"
+            "'Klopt het dat uw collega de controle van de lading weleens overslaat als het druk is?'"
           ],
           "antwoord": 1,
           "uitleg": "Een laat-zien-vraag levert bewijs op. Vermijd gesloten en sturende vragen ('toch altijd?'). Gebruik verder open vragen en LSD: luisteren, samenvatten, doorvragen."
@@ -2617,9 +2617,9 @@
           "vraag": "Je auditeert bij Transportbedrijf Vlot. Welke bevindingen zijn goed genoteerd (feitelijk en herleidbaar)? Kies alle juiste antwoorden.",
           "opties": [
             "Controlelijst laden ontbrak bij 2 van de 5 bekeken orders (orders 1124–1128, 14-11)",
-            "De planner maakt een slordige indruk",
+            "De planner maakt een slordige en ongeïnteresseerde indruk tijdens het gesprek op 14-11",
             "Opleidingsmatrix ingezien: alle 12 chauffeurs hebben een geldig code 95-certificaat",
-            "Ik denk dat de chauffeurs de procedure niet serieus nemen",
+            "Ik denk dat de chauffeurs de procedure niet serieus nemen, gezien de sfeer op de werkvloer",
             "Interview met chauffeur J. (14-11): kent de procedure bij schade aan de lading niet"
           ],
           "goed": [
@@ -2698,10 +2698,10 @@
           "type": "mc",
           "vraag": "Wanneer kies je voor BPR in plaats van BPI?",
           "opties": [
-            "Als het proces grotendeels goed loopt en kleine verbeteringen volstaan",
-            "Als het proces fundamenteel niet meer werkt en radicaal herontworpen moet worden",
-            "Als er een audit aankomt",
-            "Als er geen budget is"
+            "Als het proces grotendeels goed loopt en kleine verbeteringen in deelprocessen volstaan",
+            "Als het proces fundamenteel niet meer werkt en helemaal herontworpen moet worden",
+            "Als er binnenkort een externe audit aankomt en het proces snel op orde moet",
+            "Als er weinig budget is, omdat BPR goedkoper is dan stap voor stap verbeteren"
           ],
           "antwoord": 1,
           "uitleg": "BPI = bestaand proces stapsgewijs verbeteren (lager risico). BPR = opnieuw ontwerpen vanaf nul (grote winst, groot risico)."
@@ -2825,9 +2825,9 @@
           "vraag": "Wat is procesmanagement volgens je boek?",
           "opties": [
             "Het vastleggen, inrichten, managen en actief beheersen van de bedrijfsprocessen",
-            "Het eenmalig tekenen van een organogram",
-            "Het beheren van rechtszaken (processen)",
-            "Het inkopen van grondstoffen"
+            "Het eenmalig in kaart brengen van de organisatiestructuur in een organogram",
+            "Het automatiseren van alle bedrijfsprocessen met één centraal ERP-systeem",
+            "Het plannen van de productie zodat machines zo veel mogelijk draaien"
           ],
           "antwoord": 0,
           "uitleg": "Procesmanagement geeft inzicht in hoe processen verlopen en helpt doelen te halen, met de PDCA-cirkel (boek blz. 182)."
@@ -2956,9 +2956,9 @@
           "vraag": "Waar is Quick Response Manufacturing (QRM) op gericht?",
           "opties": [
             "Het verkorten van de doorlooptijd van een proces",
-            "Het verlagen van de lonen",
-            "Het halen van ISO-certificaten",
-            "Het sneller beantwoorden van klachten"
+            "Het verlagen van de loonkosten door automatisering",
+            "Het halen van ISO-certificaten in zo kort mogelijke tijd",
+            "Het sneller beantwoorden van klachten en vragen van klanten"
           ],
           "antwoord": 0,
           "uitleg": "QRM = de doorlooptijd van een proces verminderen (boek blz. 187)."
@@ -2969,13 +2969,13 @@
           "type": "mc",
           "vraag": "Wat laat een flowchart (stroomdiagram) zien?",
           "opties": [
-            "Welke activiteiten er zijn, hoe ze logisch op elkaar volgen, waar controles zijn ingebouwd en waar go/no-go-beslissingen vallen",
-            "Alleen wie de baas is van wie",
-            "De financiële resultaten per kwartaal",
-            "Hoe tevreden klanten zijn"
+            "Welke activiteiten er zijn, in welke volgorde, waar controles zitten en waar go/no-go-beslissingen vallen",
+            "Wie de baas is van wie, en hoe de afdelingen en functies hiërarchisch zijn ingedeeld",
+            "Hoeveel tijd en geld elke activiteit kost, zodat je de duurste stappen kunt schrappen",
+            "Welke risico's er in een proces zitten, met de oorzaken links en de gevolgen rechts"
           ],
           "antwoord": 0,
-          "uitleg": "Een flowchart geeft werkstromen visueel weer, met vaste symbolen (boek blz. 193–194). Een organogram laat de hiërarchie zien."
+          "uitleg": "Een flowchart geeft werkstromen visueel weer, met vaste symbolen (boek blz. 193–194). Een organogram laat de hiërarchie zien. Oorzaken links en gevolgen rechts is een Bow Tie, geen flowchart."
         },
         {
           "id": "h7-15",
@@ -2983,10 +2983,10 @@
           "type": "mc",
           "vraag": "Wat zijn tertiaire processen?",
           "opties": [
-            "Bestuurlijke processen die de primaire en secundaire processen aansturen, zoals visie, missie en strategie formuleren",
-            "Processen die direct waarde toevoegen voor de klant",
-            "Ondersteunende processen zoals administratie en personeelszaken",
-            "Processen die worden uitbesteed"
+            "Besturende processen die de primaire en secundaire processen aansturen, zoals strategie formuleren",
+            "Kernprocessen die direct waarde toevoegen voor de klant en het meest bijdragen aan de tevredenheid",
+            "Ondersteunende processen zoals administratie, ICT en personeelszaken",
+            "Processen die het bedrijf uitbesteedt aan een externe partij"
           ],
           "antwoord": 0,
           "uitleg": "Primair = kernproces, voegt waarde toe voor de klant. Secundair = ondersteunend. Tertiair = besturend (boek blz. 185)."
@@ -3029,9 +3029,9 @@
           "vraag": "Een ziekenhuisafdeling verkort de wachttijd door het aanmeldformulier te vereenvoudigen. De organisatie en de afdelingen blijven precies hetzelfde. Is dit BPI of BPR?",
           "opties": [
             "BPI: de structuur blijft gelijk, een deelproces wordt efficiënter",
-            "BPR: elke procesverbetering is BPR",
-            "BPR: omdat er een formulier verandert",
-            "Geen van beide"
+            "BPR: elke procesverbetering die de wachttijd van patiënten verkort, is BPR",
+            "BPR: er verandert een formulier, dus het proces wordt opnieuw ontworpen",
+            "Geen van beide: een formulier aanpassen is geen procesverbetering"
           ],
           "antwoord": 0,
           "uitleg": "BPI verbetert deelprocessen zonder de organisatie structureel te veranderen. BPR herziet het hele proces grondig, vaak met moderne informatietechnologie (boek blz. 185–187)."
