@@ -12,6 +12,7 @@ import { OefenScherm, type Vorm } from "../oefenen/OefenScherm";
 import { uitloggen, useSpeler } from "@/lib/speler";
 import { AanmeldScherm } from "../klassement/AanmeldScherm";
 import { KlassementPaneel } from "../klassement/KlassementPaneel";
+import { MiniKlassement } from "../klassement/MiniKlassement";
 
 const geenAbonnement = () => () => {};
 // Heeft deze browser het aanmeldscherm al eens weggeklikt? Dan niet steeds opnieuw tonen.
@@ -29,6 +30,7 @@ type Gekozen =
   | { soort: "vakje"; index: number; vragen: RondjeVraag[]; nr: number }
   | { soort: "herhaal"; vragen: RondjeVraag[]; nr: number }
   | { soort: "top" }
+  | { soort: "tussenstand"; laag: number; verder: () => void } // na een rondje: hoe sta je ervoor in dit hoofdstuk?
   | { soort: "slot"; index: number }
   | null;
 
@@ -141,7 +143,10 @@ export function BergWeergave({ vak, boek }: { vak: Vak; boek?: Boek }) {
       const { laag, k } = pad[gekozen.index];
       const opnieuw = gehaaldLijst[gekozen.index]; // had je dit vakje al?
       markeerVakje(vakjeId(vak.lagen[laag], k));
-      gaVerder(opnieuw ? teller : teller + 1, ids, gekozen.index, opnieuw);
+      const verder = () => gaVerder(opnieuw ? teller : teller + 1, ids, gekozen.index, opnieuw);
+      // Doe je mee aan het klassement? Dan eerst de tussenstand van dit hoofdstuk
+      if (ingelogd) setGekozen({ soort: "tussenstand", laag, verder });
+      else verder();
     } else {
       gaVerder(0, ids);
     }
@@ -252,6 +257,21 @@ export function BergWeergave({ vak, boek }: { vak: Vak; boek?: Boek }) {
             Sleep om te draaien · tik op een vakje
           </p>
         </div>
+      )}
+
+      {gekozen?.soort === "tussenstand" && (
+        <MiniKlassement
+          vakCode={vakCode}
+          laag={{
+            id: vak.lagen[gekozen.laag].id,
+            nr: vak.lagen[gekozen.laag].nr,
+            titel: vak.lagen[gekozen.laag].titel,
+            max: vak.lagen[gekozen.laag].vragen.reduce((som, v) => som + (v.niveau ?? 1), 0),
+          }}
+          kleur={LAAGKLEUREN[gekozen.laag % LAAGKLEUREN.length]}
+          onVerder={gekozen.verder}
+          onSluit={() => setGekozen(null)}
+        />
       )}
 
       {rondje && huidig && (
