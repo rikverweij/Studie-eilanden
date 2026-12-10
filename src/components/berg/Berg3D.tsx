@@ -9,7 +9,7 @@ import * as THREE from "three";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import { EILAND, HAVEN, HAVEN_DWARS, HAVEN_KADE, HAVEN_RICHTING, MEER, MEER_MIDDEN, MEER_RICHTING, eiland, lagenRuis, meerAfstand, vakjesPad, willekeurig, zacht, type Eiland, type Vakje } from "./terrein";
 import { DAKKLEUREN, MUURKLEUREN, bijGebouw, dorp, type Huis, type Kerk } from "./dorp";
-import { MARKT_Y, bijStadsgebouw, bruggen, gondels, kanaalAfstand, meerpalen, opsEiland, stadje } from "./ops-terrein";
+import { MARKT_Y, bijStadsgebouw, bruggen, gondels, kanaalAfstand, meerpalen, opsEiland, paalHuizen, stadje } from "./ops-terrein";
 
 // Eén kleur per hoofdstuk (laag)
 export const LAAGKLEUREN = ["#c9a227", "#d9822b", "#c4553f", "#9b4f8f", "#5a6fbf", "#2f8f9d", "#4f9a5b"];
@@ -216,10 +216,10 @@ void terrein(out vec3 kleur, out float ruw, out vec3 nW) {
   zand *= 0.92 + 0.16 * (n3 * 0.5 + 0.5);
   float zandMasker = 1.0 - smoothstep(0.8, 1.05, h + n1 * 0.25);
 #ifdef KADE
-  // Venetië: geen zand maar een stenen kade en geplaveide pleintjes
+  // Venetië: geen strand maar een kade en pleintjes van geelachtige zandsteen
   vec2 tegel = fract(p * vec2(2.4, 2.4) + vec2(floor(p.y * 2.4) * 0.5, 0.0));
   float voeg = smoothstep(0.0, 0.06, min(min(tegel.x, 1.0 - tegel.x), min(tegel.y, 1.0 - tegel.y)));
-  zand = mix(lin(vec3(0.60, 0.56, 0.50)), lin(vec3(0.74, 0.70, 0.63)), smoothstep(-0.3, 0.4, n2)) * (0.9 + 0.12 * (n3 * 0.5 + 0.5)) * mix(0.7, 1.0, voeg);
+  zand = mix(lin(vec3(0.78, 0.67, 0.45)), lin(vec3(0.88, 0.79, 0.57)), smoothstep(-0.3, 0.4, n2)) * (0.9 + 0.12 * (n3 * 0.5 + 0.5)) * mix(0.85, 1.0, voeg);
   zandMasker = 1.0 - smoothstep(0.85, 1.1, h + n1 * 0.12);
 #endif
 
@@ -1559,7 +1559,7 @@ function maakCipres() {
 const PAAL_KLEUREN = ["#2c4d86", "#b03a35", "#eeeae0"];
 
 function Venetie() {
-  const lijst = useMemo(() => ({ bruggen: bruggen(), gondels: gondels(), palen: meerpalen() }), []);
+  const lijst = useMemo(() => ({ bruggen: bruggen(), gondels: gondels(), palen: meerpalen(), paalHuizen: paalHuizen() }), []);
   const romp = useMemo(() => maakRomp(2.1, 0.36, 0.17), []);
   const refs = useRef<(THREE.Group | null)[]>([]);
   useFrame(({ clock }) => {
@@ -1618,6 +1618,24 @@ function Venetie() {
             <boxGeometry args={[0.32, 0.08, 0.26]} />
             <meshStandardMaterial color="#7a1f24" roughness={0.8} />
           </mesh>
+        </group>
+      ))}
+
+      {/* huizen op palen: een houten vlonder boven het water met palen tot in de bodem */}
+      {lijst.paalHuizen.map((h, i) => (
+        <group key={`p${i}`} position={[h.x, h.y, h.z]} rotation-y={h.draai}>
+          <mesh position-y={-0.07} castShadow receiveShadow>
+            <boxGeometry args={[h.breed + 0.14, 0.12, h.diep + 0.16]} />
+            <meshStandardMaterial color="#6e5a44" roughness={0.9} />
+          </mesh>
+          {[-0.5, 0, 0.5].flatMap((a) =>
+            [-0.5, 0.5].map((b) => (
+              <mesh key={`${a}${b}`} position={[a * h.breed, -1.0, b * h.diep]} castShadow>
+                <cylinderGeometry args={[0.055, 0.065, 1.9, 8]} />
+                <meshStandardMaterial color="#4b3b2b" roughness={0.95} />
+              </mesh>
+            )),
+          )}
         </group>
       ))}
 

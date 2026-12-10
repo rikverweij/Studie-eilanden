@@ -178,6 +178,7 @@ export function gondels(): Gondel[] {
     const a = rnd() * Math.PI * 2;
     if (Math.abs(((a - S.padHoek + Math.PI) % (Math.PI * 2)) - Math.PI) < 0.3) continue;
     const r = kust(a) + 0.75;
+    if (paalHuizen().some((h) => Math.hypot(h.x - Math.cos(a) * r, h.z - Math.sin(a) * r) < 1.6)) continue; // niet onder een paalhuis
     lijst.push({ x: Math.cos(a) * r, z: Math.sin(a) * r, draai: -a + Math.PI / 2 });
   }
   return lijst;
@@ -284,6 +285,7 @@ export function stadje(): Huis[] {
     probeer(x, z, Math.atan2(x, z) + (rnd() - 0.5) * 0.4, 0.6 + rnd() * 0.45, 0.6 + rnd() * 0.3);
   }
 
+  huizen.push(...paalHuizen()); // en de huizen op palen boven het water
   huizenOpslag = huizen;
   return huizen;
 }
@@ -292,4 +294,44 @@ export function stadje(): Huis[] {
 export function bijStadsgebouw(x: number, z: number, marge: number) {
   if (Math.hypot(x, z) < S.pleinStraal + marge) return true;
   return stadje().some((h) => Math.hypot(h.x - x, h.z - z) < Math.max(h.breed, h.diep) * 0.6 + marge);
+}
+
+// ---------- Huizen op palen (zoals in Venetië) ----------
+// Hier en daar staat een rijtje huizen over de rand van de kade, boven het water,
+// op een houten vlonder met palen die tot in de zeebodem gaan.
+let paalOpslag: Huis[] | null = null;
+export function paalHuizen(): Huis[] {
+  if (paalOpslag) return paalOpslag;
+  const rnd = willekeurig(13);
+  const lijst: Huis[] = [];
+  for (let groep = 0; groep < 7; groep++) {
+    let a = (groep / 7) * Math.PI * 2 + 0.3 + rnd() * 0.4;
+    let verschil = a - S.padHoek;
+    verschil -= Math.round(verschil / (Math.PI * 2)) * Math.PI * 2;
+    if (Math.abs(verschil) < 0.4) continue; // het begin van het pad vrijhouden
+    const aantal = 2 + Math.floor(rnd() * 3); // 2 tot 4 huizen naast elkaar
+    for (let k = 0; k < aantal; k++) {
+      const breed = 0.65 + rnd() * 0.3;
+      const diep = 0.7 + rnd() * 0.25;
+      const r = kust(a) - 0.2 + diep / 2; // half boven de kaderand, half boven het water
+      const x = Math.cos(a) * r;
+      const z = Math.sin(a) * r;
+      a += (breed + 0.04) / r; // het volgende huis ernaast
+      if (kanaalAfstand(x, z) < KANAAL_BREED + 1.0) continue;
+      const verdiepingen = 2 + Math.floor(rnd() * 2);
+      lijst.push({
+        x,
+        z,
+        y: KADE_Y,
+        breed,
+        diep,
+        hoog: 0.32 * verdiepingen + 0.12,
+        draai: Math.atan2(Math.cos(a), Math.sin(a)), // voorgevel naar het water
+        muur: Math.floor(rnd() * MUURKLEUREN.length),
+        dak: Math.floor(rnd() * DAKKLEUREN.length),
+      });
+    }
+  }
+  paalOpslag = lijst;
+  return lijst;
 }
