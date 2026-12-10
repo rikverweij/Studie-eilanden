@@ -1,7 +1,7 @@
 "use client";
 // De speelse vraagvormen: koppelen, volgorde en meerdere goed.
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import type { KoppelVraag, MeerdereVraag, VolgordeVraag } from "@/data/vakken/types";
 import { Uitslag, knopDonker, type VraagProps } from "./VraagKaart";
 
@@ -102,38 +102,79 @@ export function Volgorde({ vraag, onGoed, onSluit, goedTekst, onFout, knoppen }:
   const [klaar, setKlaar] = useState(false);
   const allesGoed = lijst.every((s, i) => s === vraag.stappen[i]);
 
-  function verschuif(i: number, richting: -1 | 1) {
-    const j = i + richting;
-    if (j < 0 || j >= lijst.length) return;
-    const nieuw = [...lijst];
-    [nieuw[i], nieuw[j]] = [nieuw[j], nieuw[i]];
-    setLijst(nieuw);
+  // Slepen: welke stap je vasthoudt. De kaartjes zelf staan in "kaartjes" (om hun plek op het scherm te meten).
+  const [sleep, setSleep] = useState<string | null>(null);
+  const kaartjes = useRef(new Map<string, HTMLDivElement>());
+
+  // Zet een stap op een nieuwe plek in de lijst
+  function verplaats(stap: string, naar: number) {
+    setLijst((oud) => {
+      const zonder = oud.filter((s) => s !== stap);
+      const plek = Math.max(0, Math.min(naar, zonder.length));
+      const nieuw = [...zonder.slice(0, plek), stap, ...zonder.slice(plek)];
+      return nieuw.every((s, i) => s === oud[i]) ? oud : nieuw;
+    });
+  }
+
+  // Tijdens het slepen: tel hoeveel andere kaartjes boven de muis/vinger liggen. Zoveel is de nieuwe plek.
+  function beweeg(e: React.PointerEvent) {
+    if (!sleep) return;
+    const boven = lijst.filter((s) => {
+      const el = kaartjes.current.get(s);
+      if (s === sleep || !el) return false;
+      const r = el.getBoundingClientRect();
+      return r.top + r.height / 2 < e.clientY;
+    }).length;
+    verplaats(sleep, boven);
   }
 
   return (
     <div className="mt-4 flex flex-col gap-2">
-      <p className="text-xs text-slate-500">Gebruik de pijltjes om de stappen te verschuiven.</p>
+      <p className="text-xs text-slate-500">Sleep de stappen in de goede volgorde (bovenaan = eerst).</p>
       {lijst.map((stap, i) => {
         const juist = stap === vraag.stappen[i];
+        const vast = sleep === stap;
         return (
           <div
             key={stap}
-            className={`flex items-center gap-2 rounded-xl border-2 px-3 py-2 ${
-              !klaar ? "border-slate-200" : juist ? "border-emerald-500 bg-emerald-50" : "border-rose-500 bg-rose-50"
+            ref={(el) => {
+              if (el) kaartjes.current.set(stap, el);
+              else kaartjes.current.delete(stap);
+            }}
+            tabIndex={klaar ? -1 : 0}
+            aria-label={`Stap ${i + 1}: ${stap}. Verplaats met pijltje omhoog of omlaag.`}
+            onPointerDown={(e) => {
+              if (klaar) return;
+              e.currentTarget.setPointerCapture(e.pointerId); // blijf de muis volgen, ook buiten het kaartje
+              setSleep(stap);
+            }}
+            onPointerMove={beweeg}
+            onPointerUp={() => setSleep(null)}
+            onPointerCancel={() => setSleep(null)}
+            onKeyDown={(e) => {
+              if (klaar) return;
+              if (e.key === "ArrowUp" && i > 0) {
+                e.preventDefault();
+                verplaats(stap, i - 1);
+              }
+              if (e.key === "ArrowDown") {
+                e.preventDefault();
+                verplaats(stap, i + 1);
+              }
+            }}
+            className={`flex select-none items-center gap-2 rounded-xl border-2 px-3 py-2 transition-shadow ${
+              klaar
+                ? juist
+                  ? "border-emerald-500 bg-emerald-50"
+                  : "border-rose-500 bg-rose-50"
+                : vast
+                  ? "z-10 cursor-grabbing touch-none border-amber-500 bg-amber-50 shadow-lg"
+                  : "cursor-grab touch-none border-slate-200 bg-white hover:border-slate-400"
             }`}
           >
+            {!klaar && <span className="text-slate-400" aria-hidden>⠿</span>}
             <span className="w-5 text-sm font-semibold text-slate-500">{i + 1}</span>
             <span className="flex-1 text-sm text-slate-800">{stap}</span>
-            {!klaar && (
-              <div className="flex flex-col">
-                <button onClick={() => verschuif(i, -1)} disabled={i === 0} className="px-2 text-slate-500 hover:text-slate-900 disabled:opacity-25" aria-label="Omhoog">
-                  ▲
-                </button>
-                <button onClick={() => verschuif(i, 1)} disabled={i === lijst.length - 1} className="px-2 text-slate-500 hover:text-slate-900 disabled:opacity-25" aria-label="Omlaag">
-                  ▼
-                </button>
-              </div>
-            )}
           </div>
         );
       })}
