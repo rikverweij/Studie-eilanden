@@ -16,13 +16,13 @@ const geistMono = Geist_Mono({
 // Wat Google en WhatsApp laten zien als iemand je site vindt of deelt
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: "Studie-eilanden: oefen je tentamens door een berg te beklimmen",
+  title: "Studie-eilanden: oefen je tentamens op een 3D-eiland per vak",
   description:
-    "Gratis oefensite voor hbo-tentamens. Beklim per vak een 3D-berg met oefenvragen, flitskaarten, quizzen en een oefententamen met casussen. Begint met Kwaliteitsmanagement (KWA).",
+    "Gratis oefensite voor hbo-tentamens. Elk vak is een eigen 3D-eiland met oefenvragen, flitskaarten, quizzen en een oefententamen met casussen. Nu met Kwaliteitsmanagement (KWA) en Organisatiepsychologie (OPS), met een klassement per vak.",
   verification: { google: "PmTzrXbvhp66L3lbcr1iv0Ak4O7e7zK_vD7iTlbbjhc" },
   openGraph: {
     title: "Studie-eilanden",
-    description: "Oefen je tentamenstof door een berg te beklimmen. Gratis, zonder account.",
+    description: "Oefen KWA en OPS op je eigen 3D-eiland en strijd met je klas in het klassement. Gratis.",
     url: SITE_URL,
     siteName: "Studie-eilanden",
     locale: "nl_NL",
