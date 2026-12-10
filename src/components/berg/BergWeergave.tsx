@@ -162,6 +162,7 @@ export function BergWeergave({ vak, boek }: { vak: Vak; boek?: Boek }) {
         gekozenLaag={gekozenLaag}
         onKiesVakje={kiesVakje}
         onKiesTop={() => setGekozen({ soort: "top" })}
+        vakCode={vakCode}
       />
 
       {/* Titelkaartje linksboven */}

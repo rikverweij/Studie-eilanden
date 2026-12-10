@@ -69,7 +69,7 @@ export function lagenRuis(x: number, y: number, lagen: number) {
 }
 
 // Ruis met scherpe richels: geeft bergkammen en geulen (zoals erosie)
-function richelRuis(x: number, y: number, lagen: number) {
+export function richelRuis(x: number, y: number, lagen: number) {
   let som = 0;
   let sterkte = 0.55;
   let schaal = 1;
@@ -258,8 +258,13 @@ export type Eiland = {
 let opgeslagen: Eiland | null = null;
 
 export function eiland(): Eiland {
-  if (opgeslagen) return opgeslagen;
-  const pad = maakPad();
+  if (!opgeslagen) opgeslagen = bouwEiland(hoogteZonderPad, maakPad(), 0.75, 2.2);
+  return opgeslagen;
+}
+
+// De "bouwplaat" voor elk eiland: een vorm (hoogte per plek) + een pad.
+// Het pad wordt in de grond uitgegraven, met een overgang van "padVan" tot "padTot" meter.
+export function bouwEiland(hoogteZonderPad: (x: number, z: number) => number, pad: PadInfo, padVan: number, padTot: number): Eiland {
   const { grootte, punten: n } = EILAND;
   const stap = grootte / (n - 1);
 
@@ -308,7 +313,7 @@ export function eiland(): Eiland {
       const p = dichtstbij(x, z);
       if (p.afstand < 3) {
         // Het pad wordt in de helling uitgegraven (of opgehoogd), met een zachte overgang
-        y = p.y + (y - p.y) * zacht(0.75, 2.2, p.afstand);
+        y = p.y + (y - p.y) * zacht(padVan, padTot, p.afstand);
       }
       const i = iz * n + ix;
       hoogtes[i] = y;
@@ -332,7 +337,7 @@ export function eiland(): Eiland {
     return (a * (1 - tx) + b * tx) * (1 - tz) + (c * (1 - tx) + d * tx) * tz;
   }
 
-  opgeslagen = {
+  return {
     pad,
     hoogtes,
     padSterkte,
@@ -340,7 +345,6 @@ export function eiland(): Eiland {
     hoogte: (x, z) => bemonster(hoogtes, x, z, -3.6),
     afstandTotPad: (x, z) => bemonster(padAfstand, x, z, 99),
   };
-  return opgeslagen;
 }
 
 export type Vakje = {
@@ -354,11 +358,12 @@ export type Vakje = {
 
 // Bereken de plek van elk vakje langs het wandelpad.
 // Tussen twee hoofdstukken laten we een iets groter stuk pad vrij.
-export function vakjesPad(vragenPerLaag: number[]) {
-  const { pad } = eiland();
+// "van" en "tot" = welk deel van het pad (0 = begin, 1 = eind) de vakjes gebruiken.
+export function vakjesPad(vragenPerLaag: number[], e: Eiland = eiland(), van = 0.03, tot = 0.9) {
+  const { pad } = e;
   const totaal = vragenPerLaag.reduce((a, b) => a + b, 0);
-  const begin = pad.lengte * 0.03;
-  const eind = pad.lengte * 0.9;
+  const begin = pad.lengte * van;
+  const eind = pad.lengte * tot;
   const extraTussenHoofdstuk = 1.4;
   const tussenruimte = (eind - begin) / Math.max(1, totaal - 1 + extraTussenHoofdstuk * (vragenPerLaag.length - 1));
 

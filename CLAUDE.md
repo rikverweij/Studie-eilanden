@@ -52,7 +52,8 @@ Een gratis oefensite waarop studenten (eerst mijn opleiding, later misschien and
 - **Laptop eerst**: mooi beeld op de laptop gaat vóór snelheid op de telefoon. Telefoon optimaliseren we later pas, als het in de weg staat.
 - Lagen van de berg = **hoofdstukken** (elk een eigen kleur); vakje = kort rondje oefenvragen; **top = tentamenmodus**. Pin laat zien waar je bent.
 - Startscherm: zee met meerdere bergen (één per vak) waarop je voortgang zichtbaar is.
-- **Realistisch thema per vak** op/rond de berg (bijv. FMA = beursgebouw, KWA = vuurtoren, International Business = haven met kranen, OPS = fabriek, Duits = kasteel tussen dennen, Accountmanagement = kantoorgebouw).
+- **Realistisch thema per vak** op/rond de berg (bijv. FMA = beursgebouw, KWA = vuurtoren, International Business = haven met kranen, Duits = kasteel tussen dennen, Accountmanagement = kantoorgebouw). Een eiland hoeft geen berg te zijn.
+- **OPS-eiland** (gekozen 10-12-2026, na het afwijzen van een zinkgat-ontwerp): een **stadje dat Venetië en het Comomeer combineert**. Onderaan een lage stad met een stenen kade, **kanalen**, bruggetjes, gondels en gestreepte meerpalen (Venetië); daarboven kleurige huizen en **cipressen** tegen een heuvel (Comomeer). Het pad loopt als een straat door het stadje omhoog naar het plein; de top = **palazzo met rode bakstenen campanile** (tentamenmodus). Code: `ops-terrein.ts`.
 - **Universeel**: geen nautisch thema voor de hele site.
 - Scorebord: wie staat het hoogst op de berg.
 

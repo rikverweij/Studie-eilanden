@@ -7,8 +7,9 @@ import { Canvas, useFrame, useThree, type ThreeEvent } from "@react-three/fiber"
 import { Environment, OrbitControls, RoundedBox, Sky } from "@react-three/drei";
 import * as THREE from "three";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
-import { EILAND, HAVEN, HAVEN_DWARS, HAVEN_KADE, HAVEN_RICHTING, MEER, MEER_MIDDEN, MEER_RICHTING, eiland, lagenRuis, meerAfstand, vakjesPad, willekeurig, zacht, type Vakje } from "./terrein";
-import { DAKKLEUREN, MUURKLEUREN, bijGebouw, dorp } from "./dorp";
+import { EILAND, HAVEN, HAVEN_DWARS, HAVEN_KADE, HAVEN_RICHTING, MEER, MEER_MIDDEN, MEER_RICHTING, eiland, lagenRuis, meerAfstand, vakjesPad, willekeurig, zacht, type Eiland, type Vakje } from "./terrein";
+import { DAKKLEUREN, MUURKLEUREN, bijGebouw, dorp, type Huis, type Kerk } from "./dorp";
+import { MARKT_Y, bijStadsgebouw, bruggen, gondels, kanaalAfstand, meerpalen, opsEiland, stadje } from "./ops-terrein";
 
 // Eén kleur per hoofdstuk (laag)
 export const LAAGKLEUREN = ["#c9a227", "#d9822b", "#c4553f", "#9b4f8f", "#5a6fbf", "#2f8f9d", "#4f9a5b"];
@@ -33,6 +34,7 @@ type Props = {
   gekozenLaag: number | "top" | null; // welke laag oplicht
   onKiesVakje: (index: number) => void;
   onKiesTop: () => void;
+  vakCode?: string; // welk eiland: "ops" = het stadje, anders de KWA-berg
 };
 
 export function Berg3D(props: Props) {
@@ -43,8 +45,12 @@ export function Berg3D(props: Props) {
   );
 }
 
-function BergScene({ vragenPerLaag, gehaald, beklommen, pionIndex, gekozenLaag, onKiesVakje, onKiesTop }: Props) {
-  const vakjes = useMemo(() => vakjesPad(vragenPerLaag), [vragenPerLaag]);
+function BergScene({ vragenPerLaag, gehaald, beklommen, pionIndex, gekozenLaag, onKiesVakje, onKiesTop, vakCode }: Props) {
+  // Welk eiland? OPS = heuvel met een stadje, anders de KWA-berg
+  const ops = vakCode === "ops";
+  const e = ops ? opsEiland() : eiland();
+  const vakjes = useMemo(() => vakjesPad(vragenPerLaag, ops ? opsEiland() : eiland()), [vragenPerLaag, ops]);
+  const gebouwen = useMemo(() => (ops ? { huizen: stadje(), kerk: null } : dorp()), [ops]);
 
   return (
     <>
@@ -70,15 +76,20 @@ function BergScene({ vragenPerLaag, gehaald, beklommen, pionIndex, gekozenLaag, 
         shadow-normalBias={0.03}
       />
 
-      <Terrein />
-      <Water />
-      <Meer />
-      <Dorp />
-      <Haven />
-      <Wegwijzers vakjes={vakjes} />
-      <Bomen />
+      <Terrein e={e} kade={ops} />
+      {ops && <Venetie />}
+      <Water e={e} />
+      <Dorp huizen={gebouwen.huizen} kerk={gebouwen.kerk} />
+      {!ops && (
+        <>
+          <Meer />
+          <Haven />
+          <Wegwijzers vakjes={vakjes} />
+        </>
+      )}
+      <Bomen e={e} ops={ops} />
       <Pad vakjes={vakjes} gehaald={gehaald} beklommen={beklommen} pionIndex={pionIndex} gekozenLaag={gekozenLaag} onKiesVakje={onKiesVakje} />
-      <Vuurtoren gekozen={gekozenLaag === "top"} onKies={onKiesTop} />
+      {ops ? <Stadhuis gekozen={gekozenLaag === "top"} onKies={onKiesTop} /> : <Vuurtoren gekozen={gekozenLaag === "top"} onKies={onKiesTop} />}
 
       <CameraAfstand />
       <SchaduwEenKeer opnieuw={`${pionIndex}-${gekozenLaag}`} />
@@ -204,6 +215,13 @@ void terrein(out vec3 kleur, out float ruw, out vec3 nW) {
   vec3 zand = mix(lin(vec3(0.55, 0.48, 0.36)), lin(vec3(0.80, 0.73, 0.58)), smoothstep(0.3, 0.75, h + n2 * 0.08));
   zand *= 0.92 + 0.16 * (n3 * 0.5 + 0.5);
   float zandMasker = 1.0 - smoothstep(0.8, 1.05, h + n1 * 0.25);
+#ifdef KADE
+  // Venetië: geen zand maar een stenen kade en geplaveide pleintjes
+  vec2 tegel = fract(p * vec2(2.4, 2.4) + vec2(floor(p.y * 2.4) * 0.5, 0.0));
+  float voeg = smoothstep(0.0, 0.06, min(min(tegel.x, 1.0 - tegel.x), min(tegel.y, 1.0 - tegel.y)));
+  zand = mix(lin(vec3(0.60, 0.56, 0.50)), lin(vec3(0.74, 0.70, 0.63)), smoothstep(-0.3, 0.4, n2)) * (0.9 + 0.12 * (n3 * 0.5 + 0.5)) * mix(0.7, 1.0, voeg);
+  zandMasker = 1.0 - smoothstep(0.85, 1.1, h + n1 * 0.12);
+#endif
 
   // wandelpad van aangestampte aarde en grind
   vec3 padKleur = lin(vec3(0.72, 0.64, 0.51)) * (0.85 + 0.3 * (vruis(p * 18.0) * 0.5 + 0.5));
@@ -227,8 +245,13 @@ void terrein(out vec3 kleur, out float ruw, out vec3 nW) {
 }
 `;
 
-function maakTerreinMateriaal() {
+function maakTerreinMateriaal(kade: boolean) {
   const m = new THREE.MeshStandardMaterial({ roughness: 0.95, metalness: 0 });
+  if (kade) {
+    // OPS: stenen kade in plaats van strand (stukje shader tussen #ifdef KADE)
+    m.defines = { KADE: "" };
+    m.customProgramCacheKey = () => "terrein-kade";
+  }
   m.onBeforeCompile = (shader) => {
     shader.vertexShader = shader.vertexShader
       .replace("#include <common>", "#include <common>\nattribute float padSterkte;\nvarying float vPad;\nvarying vec3 vWPos;\nvarying vec3 vWNormal;")
@@ -245,9 +268,8 @@ function maakTerreinMateriaal() {
   return m;
 }
 
-function Terrein() {
+function Terrein({ e, kade = false }: { e: Eiland; kade?: boolean }) {
   const { geometrie, materiaal } = useMemo(() => {
-    const e = eiland();
     const n = EILAND.punten;
     const g = new THREE.PlaneGeometry(EILAND.grootte, EILAND.grootte, n - 1, n - 1);
     g.rotateX(-Math.PI / 2);
@@ -255,8 +277,8 @@ function Terrein() {
     for (let i = 0; i < pos.count; i++) pos.setY(i, e.hoogtes[i]);
     g.computeVertexNormals();
     g.setAttribute("padSterkte", new THREE.BufferAttribute(e.padSterkte, 1));
-    return { geometrie: g, materiaal: maakTerreinMateriaal() };
-  }, []);
+    return { geometrie: g, materiaal: maakTerreinMateriaal(kade) };
+  }, [e, kade]);
 
   return <mesh geometry={geometrie} material={materiaal} receiveShadow castShadow />;
 }
@@ -327,9 +349,8 @@ function maakWaterMateriaal() {
 // Eén watermateriaal voor zee én meer
 const WATER_MATERIAAL = maakWaterMateriaal();
 
-function Water() {
+function Water({ e }: { e: Eiland }) {
   const { binnen, buiten, materiaal } = useMemo(() => {
-    const e = eiland();
     const n = EILAND.punten;
     // Het stuk rond het eiland: elk tweede meetpunt van de grond (water hoeft minder fijn), zodat we de diepte weten
     const w = (n - 1) / 2 + 1;
@@ -352,7 +373,7 @@ function Water() {
     buiten.setAttribute("diepte", new THREE.BufferAttribute(new Float32Array(buiten.attributes.position.count).fill(6), 1));
     buiten.setAttribute("zee", new THREE.BufferAttribute(new Float32Array(buiten.attributes.position.count).fill(1), 1));
     return { binnen, buiten, materiaal: WATER_MATERIAAL };
-  }, []);
+  }, [e]);
 
   useFrame(({ clock }) => {
     WATER_TIJD.value = clock.elapsedTime;
@@ -585,9 +606,8 @@ function maakSchilddak() {
   return g;
 }
 
-function Dorp() {
+function Dorp({ huizen, kerk }: { huizen: Huis[]; kerk: Kerk | null }) {
   const delen = useMemo(() => {
-    const { huizen, kerk } = dorp();
     const muurGeo = new THREE.BoxGeometry(1, 1, 1).translate(0, 0.5, 0);
     type Blok = { x: number; y: number; z: number; breed: number; hoog: number; diep: number; draai: number; muur: string; dak?: string; dakHoog?: number; soort: number };
     const blokken: Blok[] = huizen.map((h) => ({
@@ -636,7 +656,7 @@ function Dorp() {
       mesh.receiveShadow = true;
     }
     return { muren, daken, toren };
-  }, []);
+  }, [huizen, kerk]);
 
   const t = delen.toren;
   return (
@@ -1159,13 +1179,28 @@ function maakLoofboom() {
 
 type Boom = { x: number; y: number; z: number; s: number; draai: number; den: boolean; tint: number };
 
-function Bomen() {
+function Bomen({ e, ops }: { e: Eiland; ops: boolean }) {
   const meshes = useMemo(() => {
-    const e = eiland();
     const rnd = willekeurig(42);
     const dennen: Boom[] = [];
     const loof: Boom[] = [];
-    for (let poging = 0; poging < 40000 && dennen.length + loof.length < 2400; poging++) {
+    if (ops) {
+      // OPS: loofbomen in tuintjes tussen de huizen en een groene rand rond het stadje
+      for (let poging = 0; poging < 30000 && dennen.length + loof.length < 900; poging++) {
+        const hoek = rnd() * Math.PI * 2;
+        const r = Math.sqrt(rnd()) * 16;
+        const x = Math.cos(hoek) * r;
+        const z = Math.sin(hoek) * r;
+        const y = e.hoogte(x, z);
+        if (y < 1.05) continue; // niet op het strand
+        if (e.afstandTotPad(x, z) < 1.1) continue; // niet op de straat
+        if (bijStadsgebouw(x, z, 0.3) || kanaalAfstand(x, z) < 1.1) continue; // geen boom door een huis of in een kanaal
+        if (rnd() > 0.15 + 0.85 * zacht(-0.2, 0.35, lagenRuis(x * 0.15 + 4, z * 0.15, 3))) continue;
+        const den = rnd() < 0.45; // bij OPS zijn de "dennen" cipressen (zoals aan het Comomeer)
+        (den ? dennen : loof).push({ x, y, z, s: 0.5 + rnd() * 0.45, draai: rnd() * Math.PI * 2, den, tint: rnd() });
+      }
+    }
+    for (let poging = 0; !ops && poging < 40000 && dennen.length + loof.length < 2400; poging++) {
       const hoek = rnd() * Math.PI * 2;
       const r = Math.sqrt(rnd()) * 17;
       const x = Math.cos(hoek) * r;
@@ -1206,8 +1241,8 @@ function Bomen() {
       mesh.receiveShadow = true;
       return mesh;
     };
-    return [maak(maakDen(), dennen, 0.9), maak(maakLoofboom(), loof, 0.85)];
-  }, []);
+    return [maak(ops ? maakCipres() : maakDen(), dennen, 0.9), maak(maakLoofboom(), loof, 0.85)];
+  }, [e, ops]);
 
   return (
     <group>
@@ -1338,6 +1373,267 @@ function Vuurtoren({ gekozen, onKies }: { gekozen: boolean; onKies: () => void }
           <meshStandardMaterial color="#3b4a3a" roughness={0.6} />
         </mesh>
       </group>
+    </group>
+  );
+}
+
+// ---------- De top van OPS: het stadhuis op het marktplein ----------
+// Een statig stenen gebouw met hoge ramen, een leien dak en een klokkentoren met een koperen spits.
+// De voorkant kijkt naar het eind van het pad, zodat je er vanaf de straat recht op afloopt.
+function maakKlokTextuur() {
+  const canvas = document.createElement("canvas");
+  canvas.width = canvas.height = 128;
+  const ctx = canvas.getContext("2d")!;
+  ctx.fillStyle = "#f3efe4";
+  ctx.beginPath();
+  ctx.arc(64, 64, 60, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.strokeStyle = "#2b2622";
+  ctx.lineWidth = 5;
+  ctx.stroke();
+  for (let i = 0; i < 12; i++) {
+    const a = (i / 12) * Math.PI * 2;
+    ctx.lineWidth = i % 3 === 0 ? 6 : 3;
+    ctx.beginPath();
+    ctx.moveTo(64 + Math.cos(a) * 44, 64 + Math.sin(a) * 44);
+    ctx.lineTo(64 + Math.cos(a) * 54, 64 + Math.sin(a) * 54);
+    ctx.stroke();
+  }
+  // wijzers: tien over tien
+  ctx.lineCap = "round";
+  ctx.lineWidth = 6;
+  ctx.beginPath();
+  ctx.moveTo(64, 64);
+  ctx.lineTo(64 - 22, 64 - 18);
+  ctx.stroke();
+  ctx.lineWidth = 4;
+  ctx.beginPath();
+  ctx.moveTo(64, 64);
+  ctx.lineTo(64 + 30, 64 - 30);
+  ctx.stroke();
+  const t = new THREE.CanvasTexture(canvas);
+  t.colorSpace = THREE.SRGBColorSpace;
+  return t;
+}
+
+function Stadhuis({ gekozen, onKies }: { gekozen: boolean; onKies: () => void }) {
+  const { pad } = opsEiland();
+  const n = pad.x.length - 1;
+  const draai = Math.atan2(pad.x[n], pad.z[n]); // voorgevel naar het eind van het pad
+  const klok = useMemo(() => maakKlokTextuur(), []);
+  const dak = useMemo(() => maakSchilddak(), []);
+  const steen = "#ecdccd"; // licht roze-wit, zoals een Venetiaans palazzo
+  const breed = 2.6;
+  const diep = 1.4;
+  const hoog = 1.5;
+  const torenHoog = 3.6;
+  const baksteen = "#a8563f"; // de toren is van rode baksteen, zoals de campanile van Venetië
+
+  return (
+    <group
+      position={[0, MARKT_Y, 0]}
+      rotation-y={draai}
+      onClick={(ev) => {
+        ev.stopPropagation();
+        onKies();
+      }}
+      onPointerOver={(ev) => {
+        ev.stopPropagation();
+        document.body.style.cursor = "pointer";
+      }}
+      onPointerOut={() => (document.body.style.cursor = "auto")}
+    >
+      {/* marktplein met keien */}
+      <mesh position-y={0.01} rotation-x={-Math.PI / 2} receiveShadow>
+        <circleGeometry args={[3.05, 64]} />
+        <meshStandardMaterial color="#a99d89" roughness={0.95} />
+      </mesh>
+      {/* hoofdgebouw met sokkel en kroonlijst */}
+      <mesh position-y={0.12} castShadow receiveShadow>
+        <boxGeometry args={[breed + 0.12, 0.24, diep + 0.12]} />
+        <meshStandardMaterial color="#b9ad97" roughness={0.95} />
+      </mesh>
+      <mesh position-y={hoog / 2 + 0.1} castShadow receiveShadow>
+        <boxGeometry args={[breed, hoog, diep]} />
+        <meshStandardMaterial color={steen} roughness={0.9} />
+      </mesh>
+      <mesh position-y={hoog + 0.14} castShadow>
+        <boxGeometry args={[breed + 0.1, 0.08, diep + 0.1]} />
+        <meshStandardMaterial color="#cfc3ab" roughness={0.9} />
+      </mesh>
+      {/* hoge ramen op twee verdiepingen, voor en achter */}
+      {[-1, 1].flatMap((kant) =>
+        [-0.95, -0.55, 0.55, 0.95].flatMap((x) =>
+          [0.55, 1.2].map((y) => (
+            <mesh key={`${kant}${x}${y}`} position={[x, y, (kant * diep) / 2 + kant * 0.005]}>
+              <boxGeometry args={[0.18, 0.4, 0.02]} />
+              <meshStandardMaterial color={gekozen ? "#ffd98a" : "#1d2328"} emissive={gekozen ? "#ffb347" : "#000000"} emissiveIntensity={gekozen ? 1.2 : 0} roughness={0.2} />
+            </mesh>
+          )),
+        ),
+      )}
+      {/* voordeur met trappetje */}
+      <mesh position={[0, 0.42, diep / 2 + 0.005]}>
+        <boxGeometry args={[0.36, 0.6, 0.02]} />
+        <meshStandardMaterial color="#4a3426" roughness={0.7} />
+      </mesh>
+      <mesh position={[0, 0.06, diep / 2 + 0.2]} castShadow receiveShadow>
+        <boxGeometry args={[0.8, 0.12, 0.35]} />
+        <meshStandardMaterial color="#b9ad97" roughness={0.95} />
+      </mesh>
+      {/* leien schilddak */}
+      <mesh geometry={dak} position-y={hoog + 0.18} scale={[breed + 0.2, 0.7, diep + 0.22]} castShadow>
+        <meshStandardMaterial color="#4f4b4c" roughness={0.75} />
+      </mesh>
+      {/* klokkentoren midden op het dak */}
+      <group position-y={hoog + 0.18}>
+        <mesh position-y={torenHoog / 2 - 0.2} castShadow>
+          <boxGeometry args={[0.62, torenHoog - 0.4, 0.62]} />
+          <meshStandardMaterial color={baksteen} roughness={0.9} />
+        </mesh>
+        {/* vier klokken */}
+        {[0, 1, 2, 3].map((i) => (
+          <group key={i} rotation-y={(i * Math.PI) / 2}>
+            <mesh position={[0, torenHoog - 1.05, 0.315]}>
+              <circleGeometry args={[0.22, 32]} />
+              <meshStandardMaterial map={klok} emissive="#ffe2a0" emissiveMap={klok} emissiveIntensity={gekozen ? 0.9 : 0} roughness={0.5} />
+            </mesh>
+          </group>
+        ))}
+        {/* open klokkenkamer met hoekpijlers */}
+        <mesh position-y={torenHoog - 0.4}>
+          <boxGeometry args={[0.5, 0.42, 0.5]} />
+          <meshStandardMaterial color="#2a2622" roughness={1} />
+        </mesh>
+        {[
+          [-1, -1],
+          [1, -1],
+          [-1, 1],
+          [1, 1],
+        ].map(([a, b], i) => (
+          <mesh key={i} position={[a * 0.27, torenHoog - 0.4, b * 0.27]} castShadow>
+            <boxGeometry args={[0.1, 0.42, 0.1]} />
+            <meshStandardMaterial color={steen} roughness={0.9} />
+          </mesh>
+        ))}
+        <mesh position-y={torenHoog - 0.15}>
+          <boxGeometry args={[0.72, 0.08, 0.72]} />
+          <meshStandardMaterial color="#cfc3ab" roughness={0.9} />
+        </mesh>
+        {/* koperen spits (groen uitgeslagen) met een windvaantje */}
+        <mesh position-y={torenHoog + 0.45} rotation-y={Math.PI / 4} castShadow>
+          <coneGeometry args={[0.46, 1.15, 4]} />
+          <meshStandardMaterial color="#5d8c7a" roughness={0.6} metalness={0.2} />
+        </mesh>
+        <mesh position-y={torenHoog + 1.15}>
+          <cylinderGeometry args={[0.015, 0.015, 0.3, 6]} />
+          <meshStandardMaterial color="#2f2a26" metalness={0.5} roughness={0.4} />
+        </mesh>
+      </group>
+    </group>
+  );
+}
+
+// ---------- Cipres: slanke, donkere boom (typisch voor het Comomeer) ----------
+function maakCipres() {
+  const bruin = new THREE.Color("#4a3626");
+  const stam = kleurGeometrie(new THREE.CylinderGeometry(0.025, 0.04, 0.3, 6).translate(0, 0.15, 0), () => bruin).toNonIndexed();
+  // het profiel van de kruin: smal onderaan, iets breder, dan een lange punt
+  const profiel = [
+    [0.0, 0.18],
+    [0.13, 0.25],
+    [0.17, 0.55],
+    [0.15, 1.05],
+    [0.09, 1.55],
+    [0.0, 1.95],
+  ].map(([r, y]) => new THREE.Vector2(r, y));
+  const kruin = new THREE.LatheGeometry(profiel, 9).toNonIndexed();
+  kruin.computeVertexNormals();
+  bobbelVorm(kruin, new THREE.Vector3(0, 0.9, 0), 0.03, 4.2);
+  const donker = new THREE.Color("#17301c");
+  const licht = new THREE.Color("#33542f");
+  return mergeGeometries([stam, kleurGeometrie(kruin, (y) => donker.clone().lerp(licht, Math.min(1, y / 2) * 0.6))])!;
+}
+
+// ---------- Venetië: bruggetjes over de kanalen, gondels en meerpalen ----------
+const PAAL_KLEUREN = ["#2c4d86", "#b03a35", "#eeeae0"];
+
+function Venetie() {
+  const lijst = useMemo(() => ({ bruggen: bruggen(), gondels: gondels(), palen: meerpalen() }), []);
+  const romp = useMemo(() => maakRomp(2.1, 0.36, 0.17), []);
+  const refs = useRef<(THREE.Group | null)[]>([]);
+  useFrame(({ clock }) => {
+    const t = clock.elapsedTime;
+    refs.current.forEach((g, i) => {
+      if (!g) return;
+      g.position.y = -0.06 + Math.sin(t * 1.2 + i * 1.7) * 0.02;
+      g.rotation.x = Math.sin(t * 0.9 + i) * 0.03;
+    });
+  });
+  const steen = "#cfc5b2";
+
+  return (
+    <group>
+      {/* stenen bruggetjes met een boog eronder en een lage borstwering */}
+      {lijst.bruggen.map((b, i) => (
+        <group key={i} position={[b.x, b.y, b.z]} rotation-y={-b.hoek}>
+          <mesh position-y={-0.1} castShadow receiveShadow>
+            <boxGeometry args={[2.7, 0.14, 1.3]} />
+            <meshStandardMaterial color={steen} roughness={0.9} />
+          </mesh>
+          <mesh position-y={-1.08} scale={[1, 1, 5.2]} castShadow>
+            <torusGeometry args={[1.0, 0.12, 8, 28, Math.PI]} />
+            <meshStandardMaterial color={steen} roughness={0.9} />
+          </mesh>
+          {[-0.6, 0.6].map((z) => (
+            <mesh key={z} position={[0, 0.07, z]} castShadow>
+              <boxGeometry args={[2.7, 0.22, 0.1]} />
+              <meshStandardMaterial color="#e2d9c6" roughness={0.85} />
+            </mesh>
+          ))}
+        </group>
+      ))}
+
+      {/* gondels: lang, smal en zwart, met de ijzeren "ferro" op de voorsteven */}
+      {lijst.gondels.map((g, i) => (
+        <group
+          key={i}
+          ref={(el) => {
+            refs.current[i] = el;
+          }}
+          position={[g.x, -0.06, g.z]}
+          rotation-y={g.draai}
+        >
+          <mesh geometry={romp.romp} castShadow>
+            <meshStandardMaterial color="#141414" roughness={0.3} side={THREE.DoubleSide} />
+          </mesh>
+          <mesh geometry={romp.dek}>
+            <meshStandardMaterial color="#5a3b28" roughness={0.6} side={THREE.DoubleSide} />
+          </mesh>
+          <mesh position={[1.02, 0.3, 0]}>
+            <boxGeometry args={[0.03, 0.2, 0.08]} />
+            <meshStandardMaterial color="#c9c9c9" metalness={0.7} roughness={0.3} />
+          </mesh>
+          <mesh position={[-0.1, 0.22, 0]}>
+            <boxGeometry args={[0.32, 0.08, 0.26]} />
+            <meshStandardMaterial color="#7a1f24" roughness={0.8} />
+          </mesh>
+        </group>
+      ))}
+
+      {/* meerpalen: houten palen met een geverfde kop */}
+      {lijst.palen.map((p, i) => (
+        <group key={i} position={[p.x, 0, p.z]}>
+          <mesh position-y={0.1} castShadow>
+            <cylinderGeometry args={[0.05, 0.06, 2.0, 8]} />
+            <meshStandardMaterial color="#5a4632" roughness={0.9} />
+          </mesh>
+          <mesh position-y={0.95}>
+            <cylinderGeometry args={[0.052, 0.052, 0.45, 8]} />
+            <meshStandardMaterial color={PAAL_KLEUREN[p.kleur]} roughness={0.6} />
+          </mesh>
+        </group>
+      ))}
     </group>
   );
 }
