@@ -34,6 +34,7 @@ Een gratis oefensite waarop studenten (eerst mijn opleiding, later misschien and
 - Een schermafbeelding maken (Win+Shift+S) en in de chat plakken om hulp te vragen.
 - Knippen en plakken (Ctrl+X / Ctrl+V) en een blok `{ }` op de goede plek in een JSON-lijst zetten, met komma's ertussen (9-12-2026).
 - Zelf een Supabase-project aanmaken, een SQL-script draaien in de SQL Editor, en sleutels (Environment Variables) in Vercel zetten + Redeploy (10-12-2026). Weet: publishable key = openbaar, secret/service_role = nooit delen.
+- Zelf PowerShell openen, met `cd` naar de projectmap gaan en een commando draaien (`node scripts/vakjes-sql.mjs | Set-Clipboard`); snapt het verschil tussen terminal (computer) en SQL Editor (database), en dat `>>` betekent dat PowerShell op meer invoer wacht (10-12-2026).
 - Met Ctrl+F een plek in de code zoeken en een kleur als RGB-getallen (0–1) in een shader aanpassen: het wandelpad lichter gemaakt in `Berg3D.tsx` (9-12-2026).
 
 ## Wat de site moet doen

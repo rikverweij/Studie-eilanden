@@ -1,8 +1,8 @@
 {
   "vak": "Organisatiepsychologie",
   "afkorting": "OPS",
-  "versie": "oefenmodel-1",
-  "let_op": "Gemaakt uit je eigen samenvatting en het proeftentamen Aldowa (periode 3.1). Onderdelen die niet in de slides stonden ([Aanvulling]) moet je nog controleren in het boek van Wildschut.",
+  "versie": "oefenmodel-3",
+  "let_op": "Gemaakt uit je samenvatting, de colleges en het proeftentamen Aldowa (met de uitwerking van de docent). Onderdelen met [Aanvulling] stonden niet in de slides: controleer die in het boek van Wildschut.",
   "top": {
     "naam": "Fabriek",
     "beschrijving": "Alle lagen komen samen: persoonlijkheid, emoties, motivatie, leiderschap, teams en cultuur in één organisatie."
@@ -181,6 +181,56 @@
           "uitleg": "Ze past bij de taak (niveau 1 is goed), maar haar waarden passen niet bij die van de organisatie (niveau 2). Volgens ASA is de kans groot dat ze vertrekt (attrition)."
         },
         {
+          "id": "h1-9",
+          "niveau": 1,
+          "type": "mc",
+          "vraag": "Hoeveel van onze persoonlijkheid wordt volgens het huidige onderzoek genetisch verklaard?",
+          "opties": [
+            "Minder dan 50%: omgeving telt minstens even zwaar",
+            "Ongeveer 90%, net als lengte",
+            "Precies 50%, de rest is opvoeding",
+            "0%: persoonlijkheid is volledig aangeleerd"
+          ],
+          "antwoord": 0,
+          "uitleg": "Persoonlijkheid komt voort uit erfelijkheid én omgeving (nature en nurture). Tegenwoordig wordt minder dan 50% genetisch verklaard. Lengte is wel zo'n 90% genetisch. De basispersoonlijkheid is redelijk constant."
+        },
+        {
+          "id": "h1-10",
+          "niveau": 1,
+          "type": "koppel",
+          "vraag": "Koppel elk gedrag aan de HEXACO-factor waarop deze persoon laag scoort.",
+          "groepen": [
+            "Integriteit (H)",
+            "Extraversie (X)",
+            "Verdraagzaamheid (A)",
+            "Consciëntieusheid (C)",
+            "Openheid (O)"
+          ],
+          "items": [
+            {
+              "tekst": "Manipulatief en sluw; vindt dat hij overal recht op heeft",
+              "groep": 0
+            },
+            {
+              "tekst": "Verlegen en gereserveerd; blijft op de achtergrond",
+              "groep": 1
+            },
+            {
+              "tekst": "Geeft snel kritiek, is prikkelbaar en competitief",
+              "groep": 2
+            },
+            {
+              "tekst": "Slordig, ongestructureerd en roekeloos",
+              "groep": 3
+            },
+            {
+              "tekst": "Conventioneel en vasthoudend; weinig fantasie",
+              "groep": 4
+            }
+          ],
+          "uitleg": "Ken bij elke factor ook de lage kant. Op het tentamen noem je per factor laag, gemiddeld of hoog, met een feit en waarom. Laag Emotionaliteit (niet in deze vraag) = kalm en stabiel."
+        },
+        {
           "id": "h1-8",
           "niveau": 3,
           "type": "casus",
@@ -220,11 +270,1756 @@
           ]
         }
       ]
+    },
+    {
+      "nr": 2,
+      "id": "h2",
+      "titel": "Emoties, stress en energie",
+      "samenvatting": "Emoties ontstaan via een primaire beoordeling (worden mijn belangen geraakt?) en een secundaire beoordeling (heb ik controle?). De fundamentele belangen zijn MARCS: Meesterschap, Autonomie, Rechtvaardigheid, Connectie en Status. Het JD-R-model: taakeisen leiden tot uitputting, energiebronnen tot bevlogenheid, en bronnen bufferen de eisen. Noem op het tentamen alleen eisen en bronnen die de organisatie bepaalt (buiten de interne locus of control).",
+      "vragen": [
+        {
+          "id": "h2-1",
+          "niveau": 1,
+          "type": "mc",
+          "vraag": "Waar staat de A in MARCS voor?",
+          "opties": [
+            "Autonomie: vrijheid en regelruimte in hoe je je werk doet",
+            "Aandacht: gezien worden door je baas",
+            "Ambitie: de wil om hogerop te komen in je loopbaan",
+            "Acceptatie: erbij horen in de groep"
+          ],
+          "antwoord": 0,
+          "uitleg": "MARCS = Meesterschap, Autonomie, Rechtvaardigheid, Connectie, Status. Erbij horen valt onder Connectie, gezien worden en erkenning onder Status."
+        },
+        {
+          "id": "h2-2",
+          "niveau": 1,
+          "type": "koppel",
+          "vraag": "Koppel elke situatie aan het MARCS-belang dat vooral geraakt wordt.",
+          "groepen": [
+            "Meesterschap",
+            "Autonomie",
+            "Rechtvaardigheid",
+            "Connectie",
+            "Status"
+          ],
+          "items": [
+            {
+              "tekst": "Een medewerker mag een cursus volgen om beter te worden in zijn vak",
+              "groep": 0
+            },
+            {
+              "tekst": "Een team mag zelf zijn werkrooster indelen",
+              "groep": 1
+            },
+            {
+              "tekst": "Twee collega's krijgen voor hetzelfde werk een verschillende bonus",
+              "groep": 2
+            },
+            {
+              "tekst": "Een nieuwe medewerker krijgt een buddy en voelt zich snel thuis in het team",
+              "groep": 3
+            },
+            {
+              "tekst": "De beste verkoper krijgt op de nieuwjaarsborrel publiekelijk een prijs",
+              "groep": 4
+            }
+          ],
+          "uitleg": "Meesterschap = leren en groeien. Autonomie = vrijheid en regelruimte. Rechtvaardigheid = eerlijke verdeling en behandeling. Connectie = teamgevoel en steun. Status = erkenning en trots."
+        },
+        {
+          "id": "h2-3",
+          "niveau": 1,
+          "type": "volgorde",
+          "vraag": "Zet de stappen van het ontstaan van een emotie in de goede volgorde.",
+          "stappen": [
+            "Er gebeurt iets in de werkomgeving",
+            "Primaire beoordeling: worden mijn belangen geraakt?",
+            "Secundaire beoordeling: heb ik er controle over?",
+            "Er ontstaat een emotie en een motivationele toestand"
+          ],
+          "uitleg": "Eerst beoordeel je óf je belangen (MARCS) geraakt worden, daarna of je er iets aan kunt doen. Samen bepalen ze welke emotie je voelt en wat je wilt gaan doen."
+        },
+        {
+          "id": "h2-4",
+          "niveau": 1,
+          "type": "meerdere",
+          "vraag": "Welke drie vormen van organisatierechtvaardigheid zijn er? Kies alle juiste antwoorden.",
+          "opties": [
+            "Distributief: eerlijke verdeling",
+            "Procedureel: eerlijke procedures",
+            "Interactioneel: eerlijke behandeling",
+            "Emotioneel: eerlijke gevoelens",
+            "Contractueel: eerlijke contracten",
+            "Hiërarchisch: eerlijke rangorde"
+          ],
+          "goed": [
+            0,
+            1,
+            2
+          ],
+          "uitleg": "Distributief gaat over wát je krijgt (loon, bonus), procedureel over hóe dat besloten wordt, interactioneel over hoe je bejegend wordt (respect, uitleg). Alle drie raken het MARCS-belang Rechtvaardigheid."
+        },
+        {
+          "id": "h2-5",
+          "niveau": 2,
+          "type": "mc",
+          "vraag": "Jesse is een ervaren programmeur, maar krijgt al maanden alleen eenvoudige bugfixes. Wat voorspelt het flowmodel?",
+          "opties": [
+            "Verveling: vaardigheid groter dan uitdaging",
+            "Stress: de uitdaging is groter dan zijn vaardigheid",
+            "Flow: uitdaging en vaardigheid zijn allebei hoog",
+            "Angst: hij is bang zijn baan te verliezen"
+          ],
+          "antwoord": 0,
+          "uitleg": "Flow ontstaat als uitdaging en vaardigheid allebei hoog en in balans zijn. Is je vaardigheid groter dan de uitdaging, dan verveel je je; is de uitdaging groter, dan krijg je stress of angst."
+        },
+        {
+          "id": "h2-6",
+          "niveau": 2,
+          "type": "koppel",
+          "vraag": "Koppel elk kenmerk van het werk aan de juiste kant van het JD-R-model.",
+          "groepen": [
+            "Taakeis",
+            "Energiebron"
+          ],
+          "items": [
+            {
+              "tekst": "Hoge werkdruk door een onderbezet team",
+              "groep": 0
+            },
+            {
+              "tekst": "Elke dag boze klanten aan de balie",
+              "groep": 0
+            },
+            {
+              "tekst": "Steeds wisselende deadlines van het management",
+              "groep": 0
+            },
+            {
+              "tekst": "Steun en hulp van collega's",
+              "groep": 1
+            },
+            {
+              "tekst": "Regelruimte om je eigen werk in te delen",
+              "groep": 1
+            },
+            {
+              "tekst": "Regelmatige feedback van de leidinggevende",
+              "groep": 1
+            }
+          ],
+          "uitleg": "Taakeisen kosten energie en leiden (te veel) tot uitputting en burn-out. Energiebronnen zoals steun, autonomie en feedback leveren energie en bevlogenheid op, en dempen het effect van de taakeisen (buffer)."
+        },
+        {
+          "id": "h2-7",
+          "niveau": 2,
+          "type": "mc",
+          "vraag": "Stewardess Lotte glimlacht vriendelijk naar een onbeleefde passagier, maar vanbinnen is ze woedend. Ze doet alleen alsof. Wat is dit, en wat is het risico?",
+          "opties": [
+            "Surface acting, met meer kans op burn-out",
+            "Deep acting, met meer kans op burn-out",
+            "Surface acting, en het beschermt haar tegen stress",
+            "Emotional contagion: ze neemt de woede over"
+          ],
+          "antwoord": 0,
+          "uitleg": "Er zit een verschil tussen wat ze voelt (felt) en wat ze laat zien (displayed): emotionele dissonantie. Alleen het gedrag aanpassen is surface acting, en dat geeft meer kans op burn-out. Bij deep acting pas je je gevoel echt aan."
+        },
+        {
+          "id": "h2-8",
+          "niveau": 2,
+          "type": "mc",
+          "vraag": "Een tentamenvraag luidt: 'Noem een energiebron buiten de interne locus of control.' Welk antwoord levert punten op?",
+          "opties": [
+            "De teamleider geeft het team elke week coaching",
+            "De medewerker is zelf erg gemotiveerd en leergierig",
+            "De medewerker durft fouten te maken en heeft lef",
+            "De medewerker kan goed plannen en organiseren"
+          ],
+          "antwoord": 0,
+          "uitleg": "Buiten de interne locus of control = wat de organisatie bepaalt (coaching, steun, regelruimte). Eigen motivatie, lef of vaardigheden liggen bij de medewerker zelf; die noemen kost op het tentamen punten."
+        },
+        {
+          "id": "h2-10",
+          "niveau": 1,
+          "type": "mc",
+          "vraag": "Op het circumplex staan emoties op twee assen: valentie en activatie. Waar staat 'enthousiast'?",
+          "opties": [
+            "Positieve valentie, hoge activatie",
+            "Positieve valentie, lage activatie",
+            "Negatieve valentie, hoge activatie",
+            "Negatieve valentie, lage activatie"
+          ],
+          "antwoord": 0,
+          "uitleg": "Enthousiast is prettig (positief) en energiek (hoge activatie). Depressief is het tegenovergestelde: negatief en laag. Woede is negatief en hoog, ontspannen positief en laag."
+        },
+        {
+          "id": "h2-11",
+          "niveau": 1,
+          "type": "volgorde",
+          "vraag": "Zet de stappen van de Affective Events Theory in de goede volgorde.",
+          "stappen": [
+            "De werkomgeving: kenmerken van het werk, werkbelasting, emotionele arbeid",
+            "Gebeurtenissen op het werk: dagelijkse rompslomp of oppeppers",
+            "Positieve of negatieve emotionele reacties (beïnvloed door persoonlijkheid en stemming)",
+            "Werktevredenheid en prestatie"
+          ],
+          "uitleg": "AET laat zien dat kleine dagelijkse gebeurtenissen via emoties invloed hebben op hoe tevreden je bent en hoe je presteert."
+        },
+        {
+          "id": "h2-12",
+          "niveau": 1,
+          "type": "koppel",
+          "vraag": "Koppel elk begrip uit emotionele arbeid aan de juiste omschrijving.",
+          "groepen": [
+            "Felt emotions",
+            "Displayed emotions",
+            "Emotional dissonance",
+            "Deep acting",
+            "Emotional contagion"
+          ],
+          "items": [
+            {
+              "tekst": "Wat je echt voelt",
+              "groep": 0
+            },
+            {
+              "tekst": "Wat de organisatie wil dat je laat zien",
+              "groep": 1
+            },
+            {
+              "tekst": "Je laat iets anders zien dan je voelt",
+              "groep": 2
+            },
+            {
+              "tekst": "Je probeert je gevoel echt aan te passen",
+              "groep": 3
+            },
+            {
+              "tekst": "Emoties slaan over op collega's en teams",
+              "groep": 4
+            }
+          ],
+          "uitleg": "Surface acting (alleen toneelspelen) geeft meer kans op burn-out dan deep acting, omdat de dissonantie tussen voelen en tonen blijft bestaan."
+        },
+        {
+          "id": "h2-13",
+          "niveau": 1,
+          "type": "meerdere",
+          "vraag": "Welke vermogens horen bij emotionele intelligentie? Kies alle juiste antwoorden.",
+          "opties": [
+            "Emoties herkennen, bij jezelf en anderen",
+            "Emoties gebruiken bij het denken",
+            "Emoties begrijpen",
+            "Emoties reguleren",
+            "Emoties zo veel mogelijk onderdrukken",
+            "Emoties van anderen negeren"
+          ],
+          "goed": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "uitleg": "EI = herkennen, gebruiken, begrijpen en reguleren (managen). Leiders met een hoge EI krijgen mensen beter mee in verandering en bouwen productievere relaties."
+        },
+        {
+          "id": "h2-9",
+          "niveau": 3,
+          "type": "casus",
+          "tentamen": true,
+          "casus": "Thuiszorgorganisatie Zorgkracht West heeft 60 wijkverpleegkundigen. Sinds een reorganisatie bezoekt elke verpleegkundige 14 cliënten per dag in plaats van 10. Een centraal planningsteam legt alle routes vast; de verpleegkundigen mogen niets ruilen of aanpassen. Elke handeling moet in minuten worden geregistreerd, en op het maandoverleg hangt een lijst met de 'langzaamste' collega's. Tegelijk krijgt elke nieuwe collega een buddy, en het team viert in het maandoverleg samen successen. Elk kwartaal mag iedereen op kosten van Zorgkracht een cursus wondzorg volgen. Het ziekteverzuim steeg in een jaar van 4% naar 9%.",
+          "vraag": "Beantwoord drie deelvragen met het JD-R-model. (a) Noem twee taakeisen en twee energiebronnen die de organisatie bepaalt, elk met een feit uit de casus. (b) Koppel elke eis en bron aan het MARCS-belang dat geraakt wordt. (c) Verklaar met JD-R de stijging van het verzuim en adviseer één maatregel die de organisatie kan nemen.",
+          "modelantwoord": "(a) Taakeis 1: de routes worden centraal vastgelegd en de verpleegkundigen mogen niets aanpassen.\nTaakeis 2: elke handeling wordt in minuten geregistreerd en de 'langzaamste' collega's hangen op een lijst.\n(Ook goed: 14 in plaats van 10 cliënten per dag, dus hogere werkdruk.)\nEnergiebron 1: elke nieuwe collega krijgt een buddy en het team viert samen successen.\nEnergiebron 2: elk kwartaal een cursus wondzorg op kosten van Zorgkracht.\n(b) Vaste routes raken Autonomie: er is geen regelruimte meer. De lijst met 'langzaamste' collega's raakt Status: je wordt publiekelijk te kijk gezet. Buddy en samen vieren raken Connectie. De cursus raakt Meesterschap: je kunt groeien in je vak. (Werkdruk 14 cliënten: raakt Meesterschap, want er is geen tijd meer om het werk goed te doen.)\n(c) Volgens JD-R leiden hoge taakeisen tot uitputting en uiteindelijk burn-out en verzuim. De eisen zijn na de reorganisatie sterk gestegen en raken precies Autonomie en Status. De energiebronnen (Connectie, Meesterschap) bufferen wel, maar compenseren niet wat de nieuwe eisen kosten. Zo is de stijging van 4% naar 9% te verklaren.\nAdvies: geef de verpleegkundigen regelruimte terug, bijvoorbeeld zelf routes mogen ruilen binnen het team. Dat verlaagt een taakeis en maakt van autonomie juist een energiebron.\nConclusie: het probleem ligt bij de organisatie van het werk, niet bij de verpleegkundigen; dus moet de oplossing ook daar liggen.",
+          "checklist": [
+            "Twee taakeisen met een feit uit de casus (bijv. vaste routes, registratie in minuten, 14 cliënten)",
+            "Twee energiebronnen met een feit uit de casus (buddy/samen vieren, cursus wondzorg)",
+            "Alleen eisen en bronnen die de organisatie bepaalt, niets over eigen motivatie of vaardigheden",
+            "Juiste MARCS-belangen (bijv. routes = Autonomie, lijst = Status, buddy = Connectie, cursus = Meesterschap)",
+            "JD-R-verklaring: hoge eisen → uitputting → verzuim; bronnen bufferen maar niet genoeg",
+            "Een advies dat de organisatie kan uitvoeren en dat een eis verlaagt of een bron versterkt"
+          ],
+          "nodig": 4,
+          "valkuilen": [
+            {
+              "antwoord": "De verpleegkundigen moeten beter leren plannen en stressbestendiger worden.",
+              "goed": false,
+              "waarom": "Dat ligt binnen de interne locus of control van de medewerker. Op het tentamen kost dit punten: noem wat de organisatie bepaalt."
+            },
+            {
+              "antwoord": "Taakeis: de routes liggen centraal vast en ze mogen niets ruilen; dit raakt Autonomie.",
+              "goed": true,
+              "waarom": "Begrip, feit uit de casus én het juiste MARCS-belang: zo scoor je punten."
+            },
+            {
+              "antwoord": "Energiebron: de verpleegkundigen zijn heel betrokken bij hun cliënten.",
+              "goed": false,
+              "waarom": "Betrokkenheid is een eigenschap van de medewerker, geen bron die de organisatie biedt. Bovendien staat het niet in de casus."
+            },
+            {
+              "antwoord": "Het verzuim stijgt omdat er te veel cliënten zijn.",
+              "goed": false,
+              "waarom": "Te kort: noem het model (JD-R), het mechanisme (eisen → uitputting → verzuim) en waarom de bronnen het niet opvangen."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nr": 3,
+      "id": "h3",
+      "titel": "Motivatie en attitudes",
+      "samenvatting": "Motivatie bepaalt richting, intensiteit en volharding van gedrag. Vroom: verwachting × instrumentaliteit × valentie (is één schakel nul, dan is de motivatie nul). Goal-setting: specifiek, moeilijk maar haalbaar, met feedback. Doeloriëntaties: meesterschap (intrinsiek, beter worden dan jezelf, blijft gemotiveerd bij tegenslag) tegenover prestatie (extrinsiek, beter zijn dan anderen, motivatie daalt bij tegenslag). Noem altijd intrinsiek of extrinsiek.",
+      "vragen": [
+        {
+          "id": "h3-1",
+          "niveau": 1,
+          "type": "mc",
+          "vraag": "Hoe berekent de verwachtingstheorie van Vroom de motivatie?",
+          "opties": [
+            "Verwachting × instrumentaliteit × valentie",
+            "Verwachting + instrumentaliteit + valentie, opgeteld",
+            "Behoefte × beloning × feedback van de leidinggevende",
+            "Doel × moeilijkheid × commitment"
+          ],
+          "antwoord": 0,
+          "uitleg": "Het is een vermenigvuldiging: is één schakel nul (ik kan het niet, ik krijg er niets voor, of de beloning zegt me niets), dan is de hele motivatie nul."
+        },
+        {
+          "id": "h3-2",
+          "niveau": 1,
+          "type": "koppel",
+          "vraag": "Koppel elk kenmerk aan de juiste doeloriëntatie.",
+          "groepen": [
+            "Meesterschapsoriëntatie",
+            "Prestatieoriëntatie"
+          ],
+          "items": [
+            {
+              "tekst": "Intrinsieke motivatie",
+              "groep": 0
+            },
+            {
+              "tekst": "Wil beter worden dan hij zelf was",
+              "groep": 0
+            },
+            {
+              "tekst": "Ziet tegenslag als een leerkans",
+              "groep": 0
+            },
+            {
+              "tekst": "Extrinsieke motivatie",
+              "groep": 1
+            },
+            {
+              "tekst": "Wil beter zijn dan anderen",
+              "groep": 1
+            },
+            {
+              "tekst": "Motivatie daalt als het resultaat uitblijft",
+              "groep": 1
+            }
+          ],
+          "uitleg": "Meesterschap: de inspanning zelf motiveert (intrinsiek, MARCS-Meesterschap). Prestatie: alleen het resultaat motiveert (extrinsiek, MARCS-Status). Noem op het tentamen altijd intrinsiek of extrinsiek, anders kost het punten."
+        },
+        {
+          "id": "h3-3",
+          "niveau": 1,
+          "type": "meerdere",
+          "vraag": "Aan welke eisen voldoet een goed doel volgens de goal-setting-theorie van Locke en Latham? Kies alle juiste antwoorden.",
+          "opties": [
+            "Specifiek",
+            "Moeilijk maar haalbaar",
+            "Met feedback over de voortgang",
+            "Vaag, zodat er ruimte blijft",
+            "Zo makkelijk dat iedereen het haalt",
+            "Geheim voor collega's"
+          ],
+          "goed": [
+            0,
+            1,
+            2
+          ],
+          "uitleg": "Een specifiek, moeilijk maar haalbaar doel met feedback motiveert het meest. Een openbaar doel geeft juist extra commitment, dus geheimhouden werkt averechts."
+        },
+        {
+          "id": "h3-4",
+          "niveau": 1,
+          "type": "mc",
+          "vraag": "Wat staat bovenaan de behoeftepiramide van Pinto?",
+          "opties": [
+            "Eer en een goede naam in de groep",
+            "Zelfontplooiing en persoonlijke groei",
+            "Veiligheid en een vaste baan met zekerheid",
+            "Erkenning door je leidinggevende"
+          ],
+          "antwoord": 0,
+          "uitleg": "Pinto past bij collectivistische culturen: bovenaan staat eer en een goede naam binnen de groep. Maslow past bij individualistische culturen: bovenaan staat zelfontplooiing."
+        },
+        {
+          "id": "h3-5",
+          "niveau": 2,
+          "type": "mc",
+          "vraag": "Kim weet dat ze haar target kan halen, en dat ze dan zeker een bonus krijgt. Maar de bonus is een tegoedbon voor een pretpark, en daar heeft ze niets mee. Welke schakel van Vroom is nul?",
+          "opties": [
+            "Valentie: de beloning is haar niets waard",
+            "Verwachting: ze gelooft niet dat ze het kan",
+            "Instrumentaliteit: presteren leidt niet tot een beloning",
+            "Geen: alle drie de schakels zijn in orde"
+          ],
+          "antwoord": 0,
+          "uitleg": "Verwachting (ik kan het) en instrumentaliteit (dan krijg ik de bonus) zijn in orde. Maar de beloning zelf is voor haar niets waard: valentie is nul, dus de motivatie is nul."
+        },
+        {
+          "id": "h3-6",
+          "niveau": 2,
+          "type": "koppel",
+          "vraag": "Koppel elke situatie aan de theorie die haar het best verklaart.",
+          "groepen": [
+            "Self-determination",
+            "Cognitive evaluation",
+            "Self-concordance",
+            "Pygmalion-effect"
+          ],
+          "items": [
+            {
+              "tekst": "Een vrijwilliger stopt zodra de coördinator verplichte diensten gaat opleggen",
+              "groep": 0
+            },
+            {
+              "tekst": "Een programmeur die graag codeert, heeft minder plezier zodra hij per regel code betaald wordt",
+              "groep": 1
+            },
+            {
+              "tekst": "Een medewerker die duurzaamheid belangrijk vindt, houdt het CO2-project jaren vol",
+              "groep": 2
+            },
+            {
+              "tekst": "Een manager verwacht weinig van een nieuwe stagiair, en die presteert ook zwak",
+              "groep": 3
+            }
+          ],
+          "uitleg": "Self-determination: dwang doodt motivatie. Cognitive evaluation: betalen voor iets leuks maakt het minder leuk. Self-concordance: doelen die bij je waarden passen houd je langer vol. Pygmalion: de verwachting van de manager wordt een selffulfilling prophecy."
+        },
+        {
+          "id": "h3-7",
+          "niveau": 2,
+          "type": "mc",
+          "vraag": "Werktevredenheid leidt alleen tot betere prestaties als een medewerker veel autonomie heeft. Wat voor variabele is autonomie hier?",
+          "opties": [
+            "Modererend: het bepaalt wanneer het verband sterk is",
+            "Mediërend: het legt uit hoe het verband verloopt",
+            "Afhankelijk: het is het gevolg van de prestatie",
+            "Een vorm van cognitieve dissonantie bij de medewerker"
+          ],
+          "antwoord": 0,
+          "uitleg": "Een moderator bepaalt wánneer (onder welke voorwaarde) een verband sterker of zwakker is. Een mediator legt uit hóe het verband loopt (A → mediator → B)."
+        },
+        {
+          "id": "h3-8",
+          "niveau": 2,
+          "type": "mc",
+          "vraag": "Na een fusie zorgt de directie van Groenrijk voor goede begeleiding en luistert ze echt naar zorgen. Medewerkers blijven daarna vaker vrijwillig over om collega's te helpen. Welk verband zie je?",
+          "opties": [
+            "POS (steun van de organisatie) leidt tot OCB",
+            "Cognitieve dissonantie leidt tot een andere attitude",
+            "Het Pygmalion-effect leidt tot hogere prestaties",
+            "Goal-setting leidt tot meer commitment"
+          ],
+          "antwoord": 0,
+          "uitleg": "POS (perceived organizational support: steun van de organisatie) leidt tot OCB (organizational citizenship behavior: meer doen dan je contract vraagt, zoals collega's helpen)."
+        },
+        {
+          "id": "h3-10",
+          "niveau": 1,
+          "type": "koppel",
+          "vraag": "Koppel elke denker aan de stroming van motivatietheorieën waar hij bij hoort.",
+          "groepen": [
+            "Oerdenkers",
+            "Ordeningsdenkers",
+            "Eigenschapdenkers",
+            "Procesdenkers",
+            "Gedragsdenkers",
+            "Taakdenkers"
+          ],
+          "items": [
+            {
+              "tekst": "Fayol en Weber",
+              "groep": 0
+            },
+            {
+              "tekst": "Maslow, Herzberg, McGregor en Pinto",
+              "groep": 1
+            },
+            {
+              "tekst": "McClelland en Miller",
+              "groep": 2
+            },
+            {
+              "tekst": "Vroom en Adams",
+              "groep": 3
+            },
+            {
+              "tekst": "Locke, Latham en Skinner",
+              "groep": 4
+            },
+            {
+              "tekst": "Deci, Hackman en Oldham",
+              "groep": 5
+            }
+          ],
+          "uitleg": "Oer: duidelijkheid. Ordening: behoeften in hokjes. Eigenschap: dieperliggende oorzaken. Proces: onstabiele situaties. Gedrag: waardering. Taak: innerlijkheid."
+        },
+        {
+          "id": "h3-11",
+          "niveau": 1,
+          "type": "meerdere",
+          "vraag": "Hoe vergroot je self-efficacy (geloof in eigen kunnen) volgens Bandura? Kies alle juiste antwoorden.",
+          "opties": [
+            "Zelf veel doen en oefenen",
+            "Een goed voorbeeld zien",
+            "Aanmoediging krijgen",
+            "Opwinding: opgeladen zijn",
+            "Moeilijke taken vermijden",
+            "Niemand vertellen wat je doet"
+          ],
+          "goed": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "uitleg": "Wie gelooft 'dit kan ik', probeert het harder en houdt langer vol. Dat geloof groeit door zelf doen, een voorbeeld zien (een medestudent die het lukte), aanmoediging en gezonde spanning."
+        },
+        {
+          "id": "h3-12",
+          "niveau": 2,
+          "type": "koppel",
+          "vraag": "Koppel elk gedrag aan de juiste doeloriëntatie en focus.",
+          "groepen": [
+            "Meesterschap + promotiefocus",
+            "Meesterschap + preventiefocus",
+            "Prestatie + promotiefocus",
+            "Prestatie + preventiefocus"
+          ],
+          "items": [
+            {
+              "tekst": "Zoekt steeds nieuwe uitdagingen om te groeien",
+              "groep": 0
+            },
+            {
+              "tekst": "Wil geen fouten maken en slaat door in perfectionisme",
+              "groep": 1
+            },
+            {
+              "tekst": "Wil laten zien dat hij beter is dan anderen",
+              "groep": 2
+            },
+            {
+              "tekst": "Wil vooral niet slechter zijn dan anderen; faalangst",
+              "groep": 3
+            }
+          ],
+          "uitleg": "Promotiefocus = iets willen bereiken. Preventiefocus = iets willen voorkomen (fouten, afwijzing). Meesterschap gaat over jezelf verbeteren, prestatie over je vergelijken met anderen."
+        },
+        {
+          "id": "h3-13",
+          "niveau": 2,
+          "type": "mc",
+          "vraag": "Tom weet dat roken slecht is, maar rookt toch. Hij zegt: 'Zo erg is het niet, mijn opa werd ook 90.' Wat zie je hier?",
+          "opties": [
+            "Cognitieve dissonantie: hij past zijn attitude aan",
+            "Self-concordance: zijn doel past bij zijn waarden",
+            "Het Pygmalion-effect: hij voldoet aan een verwachting",
+            "Emotional contagion: hij neemt het gedrag van opa over"
+          ],
+          "antwoord": 0,
+          "uitleg": "Gedrag en attitude passen niet bij elkaar en dat voelt ongemakkelijk (dissonantie). Meestal pas je dan je attitude aan, niet je gedrag."
+        },
+        {
+          "id": "h3-14",
+          "niveau": 2,
+          "type": "meerdere",
+          "vraag": "Wanneer voorspelt een attitude het gedrag het best? Kies alle juiste antwoorden.",
+          "opties": [
+            "Het onderwerp is belangrijk en specifiek",
+            "De persoon is zich bewust van zijn attitude",
+            "De attitude komt uit eigen ervaring",
+            "Er is weinig sociale druk",
+            "Er is veel sociale druk van collega's",
+            "Het onderwerp is vaag en algemeen"
+          ],
+          "goed": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "uitleg": "Een attitude leidt vooral tot gedrag als het onderwerp ertoe doet, je je ervan bewust bent, je er zelf ervaring mee hebt en anderen je niet een andere kant op duwen."
+        },
+        {
+          "id": "h3-9",
+          "niveau": 3,
+          "type": "casus",
+          "tentamen": true,
+          "casus": "Fietsfabrikant Velomaat heeft twee accountmanagers. Ilse volgt uit zichzelf een onderhandelingstraining, vraagt na elke verloren deal feedback aan de klant, en zegt: 'Volgend kwartaal wil ik beter onderhandelen dan nu.' Mark kijkt elke ochtend naar de verkoopranglijst op het dashboard, zegt: 'Ik moet nummer één staan', en kiest vooral klanten waarmee hij snel kan scoren. Dan stort de markt in: de verkoop daalt voor iedereen met 30%, en de directie schrapt dit jaar de ranglijst en de bonus.",
+          "vraag": "Beantwoord drie deelvragen. (a) Leg het verschil uit tussen meesterschaps- en prestatieoriëntatie. Noem bij elk of de motivatie intrinsiek of extrinsiek is, en geef met een feit aan welke oriëntatie Ilse en Mark hebben. (b) Wat is voor Ilse en voor Mark het gevolg van deze tegenslag voor hun motivatie, en waarom? (c) Adviseer de salesmanager één maatregel volgens goal-setting om Mark gemotiveerd te houden.",
+          "modelantwoord": "(a) Bij een meesterschapsoriëntatie wil je beter worden dan je zelf was; de motivatie is intrinsiek (MARCS-Meesterschap). Bij een prestatieoriëntatie wil je beter zijn dan anderen; de motivatie is extrinsiek (MARCS-Status).\nIlse heeft een meesterschapsoriëntatie: ze volgt uit zichzelf een training, vraagt feedback na verlies en vergelijkt zich met zichzelf ('beter dan nu').\nMark heeft een prestatieoriëntatie: hij kijkt elke dag naar de ranglijst en wil nummer één zijn, dus hij vergelijkt zich met anderen.\n(b) Ilse blijft gemotiveerd: de inspanning en het leren zelf motiveren haar, dus de tegenslag is voor haar een leerkans.\nMarks motivatie daalt: hij werd alleen gemotiveerd door het resultaat (nummer één, bonus). Dat resultaat blijft uit en de ranglijst en bonus zijn weg, dus zijn enige motivator verdwijnt.\n(c) Geef Mark een specifiek, moeilijk maar haalbaar doel dat los staat van de markt, bijvoorbeeld 'elke week vijf gesprekken met nieuwe dealers', met wekelijkse feedback, en laat hem het doel openbaar maken in het team voor extra commitment.\nConclusie: Velomaat is in een crisis kwetsbaar als het vooral op ranglijsten stuurt; doelen gericht op leren en inspanning houden meer mensen gemotiveerd.",
+          "checklist": [
+            "Verschil uitgelegd: beter worden dan jezelf (meesterschap) tegenover beter zijn dan anderen (prestatie)",
+            "Expliciet: meesterschap = intrinsiek, prestatie = extrinsiek",
+            "Ilse = meesterschap en Mark = prestatie, elk met een feit uit de casus",
+            "Ilse blijft gemotiveerd, want de inspanning zelf motiveert (tegenslag = leerkans)",
+            "Marks motivatie daalt, want het resultaat (ranglijst, bonus) was zijn enige motivator",
+            "Advies met goal-setting: specifiek, moeilijk maar haalbaar, met feedback"
+          ],
+          "nodig": 4,
+          "valkuilen": [
+            {
+              "antwoord": "Mark presteert minder, want hij verkoopt minder fietsen.",
+              "goed": false,
+              "waarom": "De vraag gaat over het gevolg voor de motivatie, niet voor de prestatie. Op het tentamen kost dit punten per onderbouwing."
+            },
+            {
+              "antwoord": "Ilse heeft een meesterschapsoriëntatie, want ze wil beter worden.",
+              "goed": false,
+              "waarom": "Je mist 'intrinsiek' en een feit uit de casus. Zonder intrinsiek/extrinsiek gaan er punten af."
+            },
+            {
+              "antwoord": "Ilse blijft gemotiveerd: haar motivatie is intrinsiek, de inspanning zelf motiveert haar, dus ze ziet de daling als leerkans.",
+              "goed": true,
+              "waarom": "Gevolg voor de motivatie, intrinsiek genoemd, en uitgelegd waaróm."
+            },
+            {
+              "antwoord": "Geef Mark een hogere bonus.",
+              "goed": false,
+              "waarom": "De directie heeft de bonus geschrapt, en het is geen goal-setting. Een geld-prikkel houdt Mark bovendien afhankelijk van extrinsieke motivatie."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nr": 4,
+      "id": "h4",
+      "titel": "Leiderschap",
+      "samenvatting": "Leiderschap is taakgericht of relatiegericht. Fiedler: taakgericht werkt in zeer gunstige en zeer ongunstige situaties. Path-goal (House): de stijl (directief, ondersteunend, participatief, prestatiegericht) hangt af van omgevingsfactoren (taakstructuur, gezagssysteem, werkgroep) en medewerkerfactoren (locus of control, ervaring, bekwaamheid). Situationeel leiderschap volgens Wildschut: wie de meeste kennis heeft staat op, en de groep moet die leider accepteren.",
+      "vragen": [
+        {
+          "id": "h4-1",
+          "niveau": 1,
+          "type": "mc",
+          "vraag": "Wanneer werkt taakgericht leiderschap volgens Fiedler het best?",
+          "opties": [
+            "In zeer gunstige én zeer ongunstige situaties",
+            "Alleen in gemiddeld gunstige situaties",
+            "Alleen bij een goede relatie met het team",
+            "Altijd, zolang de leider veel positiemacht heeft"
+          ],
+          "antwoord": 0,
+          "uitleg": "Fiedler: taakgericht werkt in de uitersten (zeer gunstig of zeer ongunstig), relatiegericht in gemiddeld gunstige situaties. Gunstigheid = relatie leider–medewerkers, taakstructuur en positiemacht."
+        },
+        {
+          "id": "h4-2",
+          "niveau": 1,
+          "type": "koppel",
+          "vraag": "Koppel elke situatie aan de stijl die volgens path-goal (House) het best werkt.",
+          "groepen": [
+            "Directief",
+            "Ondersteunend",
+            "Participatief",
+            "Prestatiegericht"
+          ],
+          "items": [
+            {
+              "tekst": "De taak is onduidelijk en complex, de medewerker heeft weinig ervaring",
+              "groep": 0
+            },
+            {
+              "tekst": "De medewerker heeft een externe locus of control",
+              "groep": 0
+            },
+            {
+              "tekst": "Het werk is routinematig of stressvol",
+              "groep": 1
+            },
+            {
+              "tekst": "Ervaren, bekwame medewerkers met een interne locus of control",
+              "groep": 2
+            },
+            {
+              "tekst": "Ambitieuze medewerkers die van uitdagende doelen houden",
+              "groep": 3
+            }
+          ],
+          "uitleg": "Directief: duidelijkheid geven bij onzekerheid of weinig ervaring. Ondersteunend: steun bij saai of zwaar werk. Participatief: meebeslissen bij ervaren mensen met interne locus of control. Prestatiegericht: uitdagende doelen voor ambitieuze mensen."
+        },
+        {
+          "id": "h4-3",
+          "niveau": 1,
+          "type": "koppel",
+          "vraag": "Koppel elke stijl aan de juiste kleur van de leiderschapscirkel.",
+          "groepen": [
+            "Groen (effectief)",
+            "Oranje (soms bruikbaar)",
+            "Rood (ineffectief)"
+          ],
+          "items": [
+            {
+              "tekst": "Inspirerend",
+              "groep": 0
+            },
+            {
+              "tekst": "Coachend",
+              "groep": 0
+            },
+            {
+              "tekst": "Participatief",
+              "groep": 0
+            },
+            {
+              "tekst": "Directief",
+              "groep": 1
+            },
+            {
+              "tekst": "Toegeeflijk",
+              "groep": 1
+            },
+            {
+              "tekst": "Autoritair",
+              "groep": 2
+            },
+            {
+              "tekst": "Wantrouwend",
+              "groep": 2
+            },
+            {
+              "tekst": "Teruggetrokken",
+              "groep": 2
+            }
+          ],
+          "uitleg": "De leiderschapscirkel combineert agency (invloed nemen) en communion (verbinding). Groen werkt, oranje is soms bruikbaar, rood werkt niet. Let op: dit is een [Aanvulling], controleer het in het boek van Wildschut."
+        },
+        {
+          "id": "h4-4",
+          "niveau": 1,
+          "type": "mc",
+          "vraag": "Wat is volgens Wildschut dé voorwaarde voor situationeel leiderschap?",
+          "opties": [
+            "De groep moet de leider erkennen en accepteren als deskundige",
+            "De leider heeft de hoogste positie in de organisatie",
+            "De leider past zijn stijl aan de taakvolwassenheid aan",
+            "De leider is charismatisch en heeft een duidelijke visie"
+          ],
+          "antwoord": 0,
+          "uitleg": "Bij Wildschut is er geen vaste leider: wie in de situatie de meeste kennis heeft, staat op. Het gezag rust op deskundigheid, dus de groep moet die leider accepteren. Stijl aanpassen aan taakvolwassenheid is Hersey & Blanchard."
+        },
+        {
+          "id": "h4-5",
+          "niveau": 1,
+          "type": "meerdere",
+          "vraag": "Welke kenmerken horen bij charismatisch leiderschap? Kies alle juiste antwoorden.",
+          "opties": [
+            "Een duidelijke visie",
+            "Risico durven nemen",
+            "Betrokken bij de achterban",
+            "Onconventioneel gedrag",
+            "Strikt volgens procedures werken",
+            "Risico's zo veel mogelijk vermijden"
+          ],
+          "goed": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "uitleg": "Charismatisch leiderschap werkt vooral bij crisis en onzekerheid. Keerzijde: een charismatische leider kan zijn invloed misbruiken voor eigenbelang; daarom is integriteit (de H van HEXACO) nodig."
+        },
+        {
+          "id": "h4-6",
+          "niveau": 2,
+          "type": "mc",
+          "vraag": "Teamleider Ahmed vertelt een team ervaren engineers met een interne locus of control elke ochtend precies wat ze moeten doen. Welke stijl past volgens path-goal beter?",
+          "opties": [
+            "Participatief: laat hen meebeslissen over hun werk",
+            "Directief: duidelijke opdrachten zijn altijd goed",
+            "Ondersteunend: hun werk is routinematig en saai",
+            "Prestatiegericht: geef hun vooral hogere targets"
+          ],
+          "antwoord": 0,
+          "uitleg": "Ervaren, bekwame mensen met een interne locus of control willen invloed: dan past participatief. Directief leiden bij deze groep is een typische fout en schaadt hun autonomie (MARCS-A)."
+        },
+        {
+          "id": "h4-7",
+          "niveau": 2,
+          "type": "mc",
+          "vraag": "Bij een brand in de fabriek neemt BHV'er Fatima, een gewone operator, de leiding. Iedereen volgt haar aanwijzingen op, ook de directeur. Welk begrip past?",
+          "opties": [
+            "Situationeel leiderschap volgens Wildschut",
+            "Situationeel leiderschap volgens Hersey & Blanchard",
+            "Charismatisch leiderschap bij een crisis",
+            "Level-5-leiderschap volgens Collins"
+          ],
+          "antwoord": 0,
+          "uitleg": "Fatima heeft in deze situatie de meeste kennis, dus zij staat op, en de groep accepteert haar. Dat is Wildschut. Bij Hersey & Blanchard is er één vaste leider die zijn stijl aanpast aan de medewerker."
+        },
+        {
+          "id": "h4-8",
+          "niveau": 2,
+          "type": "mc",
+          "vraag": "Een level-5-leider (Collins) kijkt 'door het raam' en 'in de spiegel'. Wat doet hij bij een succes?",
+          "opties": [
+            "Hij kijkt door het raam: hij geeft anderen de eer",
+            "Hij kijkt in de spiegel: hij neemt zelf de eer",
+            "Hij kijkt door het raam: hij zoekt de schuldige",
+            "Hij kijkt in de spiegel: hij twijfelt aan zichzelf"
+          ],
+          "antwoord": 0,
+          "uitleg": "Level 5 = persoonlijke bescheidenheid + professionele wil. Bij succes kijkt hij door het raam (de eer gaat naar anderen), bij falen in de spiegel (hij neemt zelf de verantwoordelijkheid)."
+        },
+        {
+          "id": "h4-10",
+          "niveau": 1,
+          "type": "meerdere",
+          "vraag": "Wanneer werkt charismatisch leiderschap het best? Kies alle juiste antwoorden.",
+          "opties": [
+            "Bij een crisis",
+            "Bij een onzekere toekomst",
+            "Als de achterban zich underdog voelt",
+            "Bij een sterke ideologie",
+            "In een stabiele, routinematige situatie",
+            "Als alles al goed geregeld is"
+          ],
+          "goed": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "uitleg": "Charisma (visie, risico nemen, betrokken, onconventioneel) werkt vooral als mensen houvast zoeken. Keerzijde: macht corrumpeert, dus integriteit (H van HEXACO) is nodig."
+        },
+        {
+          "id": "h4-11",
+          "niveau": 1,
+          "type": "meerdere",
+          "vraag": "Welke drie factoren bepalen volgens Fiedler hoe gunstig een situatie is voor de leider? Kies alle juiste antwoorden.",
+          "opties": [
+            "De relatie tussen leider en medewerkers",
+            "De taakstructuur",
+            "De positiemacht van de leider",
+            "Het charisma van de leider",
+            "De leeftijd van de medewerkers"
+          ],
+          "goed": [
+            0,
+            1,
+            2
+          ],
+          "uitleg": "Goede relatie + duidelijke taak + veel positiemacht = zeer gunstig. Taakgericht leiderschap werkt in zeer gunstige en zeer ongunstige situaties, relatiegericht daartussen."
+        },
+        {
+          "id": "h4-12",
+          "niveau": 1,
+          "type": "volgorde",
+          "vraag": "Brené Brown legt uit waar vertrouwen vandaan komt. Zet de stappen in de goede volgorde.",
+          "stappen": [
+            "Kwetsbaarheid",
+            "Vertrouwen",
+            "Connectie"
+          ],
+          "uitleg": "Servant (dienend) leiderschap begint bij vertrouwen, en de basis daarvan is kwetsbaarheid. Vertrouwen leidt tot connectie (MARCS-C)."
+        },
+        {
+          "id": "h4-13",
+          "niveau": 1,
+          "type": "mc",
+          "vraag": "Wat is het hedgehog-concept van Collins?",
+          "opties": [
+            "De overlap tussen je passie, waar je de beste in kunt zijn en je economische motor",
+            "Een leider die zich bij kritiek terugtrekt en zich stekelig opstelt, zoals een egel",
+            "Een strategie om concurrenten met lage prijzen buiten je eigen markt te houden",
+            "De balans tussen bescheidenheid en professionele wil"
+          ],
+          "antwoord": 0,
+          "uitleg": "Het hedgehog-concept is de overlap van drie cirkels: waar je passie ligt, waar je de beste in kunt zijn en wat je economisch drijft. De balans tussen bescheidenheid en professionele wil is de kern van level-5-leiderschap zelf."
+        },
+        {
+          "id": "h4-14",
+          "niveau": 2,
+          "type": "koppel",
+          "vraag": "Hoort de situatie bij situationeel leiderschap volgens Wildschut of volgens Hersey & Blanchard?",
+          "groepen": [
+            "Wildschut",
+            "Hersey & Blanchard"
+          ],
+          "items": [
+            {
+              "tekst": "Er is geen vaste leider; wie de meeste kennis heeft, staat op",
+              "groep": 0
+            },
+            {
+              "tekst": "De leider bestaat bij de gratie van de groep",
+              "groep": 0
+            },
+            {
+              "tekst": "Het gezag rust op deskundigheid, niet op positiemacht",
+              "groep": 0
+            },
+            {
+              "tekst": "Eén vaste leider past zijn stijl aan de medewerker aan",
+              "groep": 1
+            },
+            {
+              "tekst": "Instrueren, overtuigen, participeren of delegeren",
+              "groep": 1
+            },
+            {
+              "tekst": "De stijl hangt af van de taakvolwassenheid van de medewerker",
+              "groep": 1
+            }
+          ],
+          "uitleg": "Op het tentamen vraagt de docent naar Wildschut: de voorwaarde is dat de groep de leider erkent en accepteert. Wie Hersey & Blanchard beschrijft, verliest daar punten."
+        },
+        {
+          "id": "h4-9",
+          "niveau": 3,
+          "type": "casus",
+          "tentamen": true,
+          "casus": "Logistiek bedrijf TransVeld opent een nieuw distributiecentrum. Team Inbound bestaat uit 12 uitzendkrachten in hun eerste week. De helft spreekt nog weinig Nederlands, er is een nieuw scannersysteem, en voor gevaarlijke stoffen gelden ingewikkelde procedures. Als er iets misgaat, zeggen ze: 'Dat ligt aan het systeem, daar kunnen wij niets aan doen.' Team Planning bestaat uit 5 planners met meer dan tien jaar ervaring, die zelf verbeteringen voor het nieuwe centrum voorstellen. Manager Petra leidt beide teams hetzelfde: 'Jullie weten zelf het best hoe het moet', en ze geeft geen instructies. Bij Inbound gaat 8% van de orders fout; Planning loopt goed.",
+          "vraag": "Beantwoord met het path-goal-model van House. (a) Analyseer per team de omgevingsfactoren (vooral taakstructuur) en de medewerkerfactoren (locus of control, ervaring, bekwaamheid), met feiten uit de casus. (b) Welke leiderschapsstijl past per team, en vergelijk dat met wat Petra nu doet. (c) Verklaar waarom het bij Inbound misgaat en bij Planning niet.",
+          "modelantwoord": "(a) Team Inbound. Omgeving: de taak is onduidelijk en complex (nieuw scannersysteem, ingewikkelde procedures voor gevaarlijke stoffen). Medewerkers: weinig ervaring (eerste week), lage waargenomen bekwaamheid (taal, nieuw systeem) en een externe locus of control ('dat ligt aan het systeem').\nTeam Planning. Omgeving: de taak is voor hen bekend en gestructureerd. Medewerkers: veel ervaring (meer dan tien jaar), bekwaam, en een interne locus of control (ze stellen zelf verbeteringen voor).\n(b) Inbound: directief leiderschap past (duidelijke instructies, stap voor stap, controle op de procedures).\nPlanning: participatief leiderschap past (meebeslissen, ruimte voor hun eigen voorstellen).\nPetra leidt beide teams participatief ('jullie weten zelf het best'). Voor Planning past dat; voor Inbound niet.\n(c) Inbound krijgt geen duidelijkheid terwijl de taak complex is en ze weinig ervaring hebben; met een externe locus of control nemen ze zelf ook geen initiatief. Daardoor gaat 8% fout. Planning heeft juist ruimte nodig, en die krijgt het.\nConclusie: Petra moet haar stijl per team aanpassen: directief bij Inbound tot ze ingewerkt zijn, participatief bij Planning blijven.",
+          "checklist": [
+            "Inbound: complexe/onduidelijke taak, met een feit (nieuw systeem, procedures gevaarlijke stoffen)",
+            "Inbound: weinig ervaring en externe locus of control, met een feit (eerste week, 'ligt aan het systeem')",
+            "Planning: veel ervaring, bekwaam en interne locus of control, met een feit (tien jaar, eigen voorstellen)",
+            "Juiste stijl: directief voor Inbound, participatief voor Planning",
+            "Vergelijking: Petra leidt beide participatief; past bij Planning, niet bij Inbound",
+            "Verklaring van de 8% fouten vanuit de mismatch tussen stijl en situatie"
+          ],
+          "nodig": 4,
+          "valkuilen": [
+            {
+              "antwoord": "Petra moet strenger worden voor iedereen.",
+              "goed": false,
+              "waarom": "Path-goal zegt juist: de stijl hangt af van de situatie. Directief leiden bij de ervaren planners schaadt hun autonomie."
+            },
+            {
+              "antwoord": "Inbound heeft een externe locus of control: ze zeggen 'dat ligt aan het systeem'. Daarom past directief leiderschap.",
+              "goed": true,
+              "waarom": "Medewerkerfactor + bewijs uit de casus + passende stijl."
+            },
+            {
+              "antwoord": "Inbound moet gewoon beter zijn best doen.",
+              "goed": false,
+              "waarom": "Geen model en geen analyse. Het probleem is de mismatch tussen Petra's stijl en de situatie van het team."
+            },
+            {
+              "antwoord": "Petra gebruikt situationeel leiderschap volgens Wildschut.",
+              "goed": false,
+              "waarom": "Bij Wildschut staat degene met de meeste kennis op en accepteert de groep die leider. Hier is Petra de vaste manager; het gaat om path-goal."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nr": 5,
+      "id": "h5",
+      "titel": "Teams, samenwerken en conflict",
+      "samenvatting": "Een hecht team met hetzelfde doel als het bedrijf presteert veel beter, een hecht team met een eigen doel juist slechter. Teams doorlopen Tuckman (forming, storming, norming, performing). Valkuilen: groupthink, groupshift, social loafing en de rotte appel (Felps: −30 tot −40%). Kernkwadranten (Ofman): kernkwaliteit → valkuil → uitdaging → allergie. Belbin: een effectief team heeft een mix van rollen.",
+      "vragen": [
+        {
+          "id": "h5-1",
+          "niveau": 1,
+          "type": "volgorde",
+          "vraag": "Zet de fasen van teamontwikkeling volgens Tuckman in de goede volgorde.",
+          "stappen": [
+            "Forming: kennismaken, iedereen is nog voorzichtig",
+            "Storming: botsingen over rollen en ideeën",
+            "Norming: het team maakt afspraken en normen",
+            "Performing: het team presteert als geheel"
+          ],
+          "uitleg": "Een team moet eerst door de storming-fase heen. Conflict in die fase is normaal en zelfs nodig om tot gedeelde normen te komen."
+        },
+        {
+          "id": "h5-2",
+          "niveau": 1,
+          "type": "koppel",
+          "vraag": "Koppel elke eigenschap aan de juiste plek in het kernkwadrant van Ofman.",
+          "groepen": [
+            "Kernkwaliteit",
+            "Valkuil",
+            "Uitdaging",
+            "Allergie"
+          ],
+          "items": [
+            {
+              "tekst": "Zorgzaam",
+              "groep": 0
+            },
+            {
+              "tekst": "Bemoeizuchtig",
+              "groep": 1
+            },
+            {
+              "tekst": "Vertrouwend (loslaten)",
+              "groep": 2
+            },
+            {
+              "tekst": "Ongeïnteresseerd",
+              "groep": 3
+            },
+            {
+              "tekst": "Besluitvaardig",
+              "groep": 0
+            },
+            {
+              "tekst": "Drammerig",
+              "groep": 1
+            },
+            {
+              "tekst": "Geduldig",
+              "groep": 2
+            },
+            {
+              "tekst": "Passief",
+              "groep": 3
+            }
+          ],
+          "uitleg": "Kernkwaliteit → te veel ervan = valkuil → het positieve tegendeel = uitdaging → te veel van de uitdaging = allergie. Je allergie zie je vaak bij anderen terug en irriteert je."
+        },
+        {
+          "id": "h5-3",
+          "niveau": 1,
+          "type": "mc",
+          "vraag": "Wat is social loafing?",
+          "opties": [
+            "Minder inzet in een groep: het geheel is minder dan de som",
+            "Samen meer bereiken: het geheel is groter dan de som",
+            "De groep neemt extremere, riskantere besluiten",
+            "Iedereen stemt in om de harmonie te bewaren"
+          ],
+          "antwoord": 0,
+          "uitleg": "Bij social loafing doet ieder in de groep minder dan alleen, dus is het geheel minder dan de som van de delen. Het tegenovergestelde is synergie. Extremere besluiten = groupshift; instemmen voor de harmonie = groupthink."
+        },
+        {
+          "id": "h5-4",
+          "niveau": 1,
+          "type": "meerdere",
+          "vraag": "Hoe ga je groupthink tegen? Kies alle juiste antwoorden.",
+          "opties": [
+            "Psychologische veiligheid",
+            "Contact met mensen van buiten",
+            "Een advocaat van de duivel",
+            "Meer nadruk op eensgezindheid",
+            "Kritiek pas na het besluit",
+            "Het team afschermen van buitenaf"
+          ],
+          "goed": [
+            0,
+            1,
+            2
+          ],
+          "uitleg": "Groupthink ontstaat door conformiteit en schijn-unanimiteit. Daartegen helpt: veilig voelen om tegen te spreken, een frisse blik van buiten, en iemand die bewust kritische vragen stelt."
+        },
+        {
+          "id": "h5-5",
+          "niveau": 2,
+          "type": "mc",
+          "vraag": "Een hecht team magazijnmedewerkers heeft onderling afgesproken 'niet harder te werken dan nodig'. Het bedrijf wil juist meer productie. Wat voorspelt de theorie over cohesie en doelovereenstemming?",
+          "opties": [
+            "De productiviteit daalt: het team heeft een eigen doel",
+            "De productiviteit stijgt: hechte teams presteren altijd beter",
+            "Er gebeurt weinig: cohesie heeft geen effect op prestaties",
+            "De productiviteit stijgt licht door groupshift"
+          ],
+          "antwoord": 0,
+          "uitleg": "Hoge cohesie versterkt het doel van het team. Is dat doel gelijk aan het bedrijfsdoel, dan stijgt de productiviteit sterk; heeft het team een eigen doel, dan daalt ze. Bij lage cohesie is het effect klein."
+        },
+        {
+          "id": "h5-6",
+          "niveau": 2,
+          "type": "koppel",
+          "vraag": "Koppel elke situatie aan het teamverschijnsel dat erbij past.",
+          "groepen": [
+            "Groupthink",
+            "Groupshift",
+            "Social loafing",
+            "Rotte appel"
+          ],
+          "items": [
+            {
+              "tekst": "Niemand spreekt de directeur tegen, terwijl twee mensen achteraf twijfels bleken te hebben",
+              "groep": 0
+            },
+            {
+              "tekst": "Alleen durft niemand te investeren, maar samen besluit de raad tot een zeer riskante overname",
+              "groep": 1
+            },
+            {
+              "tekst": "In een projectgroep van acht leunen de meesten achterover en doen er twee het werk",
+              "groep": 2
+            },
+            {
+              "tekst": "Eén cynisch teamlid kraakt elk idee af, en de prestaties van het hele team zakken in",
+              "groep": 3
+            }
+          ],
+          "uitleg": "Groupthink = conformiteit en schijn-unanimiteit. Groupshift = de groep beslist extremer (meestal riskanter) dan ieder alleen. Social loafing = minder inzet in de groep. Rotte appel (Felps) = één negatief lid kan de teamprestatie met 30–40% verlagen."
+        },
+        {
+          "id": "h5-7",
+          "niveau": 2,
+          "type": "mc",
+          "vraag": "In een projectgroep zitten vijf mensen die vol ideeën zitten, maar niemand werkt ze uit of bewaakt de deadlines. Welke Belbin-rollen ontbreken vooral?",
+          "opties": [
+            "Bedrijfsman en zorgdrager",
+            "Plant en brononderzoeker",
+            "Vormer en voorzitter",
+            "Monitor en groepswerker"
+          ],
+          "antwoord": 0,
+          "uitleg": "De bedrijfsman zet ideeën om in praktisch werk; de zorgdrager let op details en deadlines. De plant bedenkt juist ideeën, en daar is al genoeg van. Een effectief team heeft een mix van rollen."
+        },
+        {
+          "id": "h5-9",
+          "niveau": 1,
+          "type": "meerdere",
+          "vraag": "Welke factoren bepalen teamspirit en teamprestatie? Kies alle juiste antwoorden.",
+          "opties": [
+            "Gezamenlijk doel",
+            "Gezamenlijk belang",
+            "Omvang van het team",
+            "Gedeelde normen en waarden",
+            "Tijd: verleden en toekomst",
+            "Zo veel mogelijk regels",
+            "Eén dominante leider"
+          ],
+          "goed": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "uitleg": "Vijf factoren: gezamenlijk doel, gezamenlijk belang, omvang, gedeelde normen en waarden, en tijd (een gedeeld verleden en een gedeelde toekomst)."
+        },
+        {
+          "id": "h5-10",
+          "niveau": 1,
+          "type": "koppel",
+          "vraag": "Koppel elke omschrijving aan het juiste element.",
+          "groepen": [
+            "Aarde",
+            "Water",
+            "Vuur",
+            "Lucht"
+          ],
+          "items": [
+            {
+              "tekst": "Structuur en oog voor detail",
+              "groep": 0
+            },
+            {
+              "tekst": "Gevoel en sfeer",
+              "groep": 1
+            },
+            {
+              "tekst": "Enthousiasme en de grote lijnen",
+              "groep": 2
+            },
+            {
+              "tekst": "Logica en feiten",
+              "groep": 3
+            }
+          ],
+          "uitleg": "De vier elementen helpen om verschillen in een team te zien. Net als bij Belbin geldt: een effectief team heeft een mix."
+        },
+        {
+          "id": "h5-11",
+          "niveau": 2,
+          "type": "mc",
+          "vraag": "Een team krijgt er vijf nieuwe collega's met heel verschillende achtergronden bij. Wat verwacht je volgens de theorie?",
+          "opties": [
+            "Kort meer conflict en subgroepjes, lang betere prestaties",
+            "Meteen betere prestaties door meer perspectieven",
+            "Op korte én lange termijn slechtere prestaties",
+            "Geen effect: diversiteit maakt niets uit"
+          ],
+          "antwoord": 0,
+          "uitleg": "Diversiteit geeft op lange termijn betere prestaties (meer perspectieven en netwerken), maar op korte termijn een langere aanloop, meer conflict en kans op subgroepjes."
+        },
+        {
+          "id": "h5-12",
+          "niveau": 2,
+          "type": "koppel",
+          "vraag": "Koppel elk kenmerk aan coöperatief of competitief samenwerken.",
+          "groepen": [
+            "Coöperatief",
+            "Competitief"
+          ],
+          "items": [
+            {
+              "tekst": "Gezamenlijk belang",
+              "groep": 0
+            },
+            {
+              "tekst": "Vertrouwen",
+              "groep": 0
+            },
+            {
+              "tekst": "Elkaar helpen",
+              "groep": 0
+            },
+            {
+              "tekst": "Eigen belang",
+              "groep": 1
+            },
+            {
+              "tekst": "Wantrouwen",
+              "groep": 1
+            },
+            {
+              "tekst": "Elkaar ondermijnen",
+              "groep": 1
+            }
+          ],
+          "uitleg": "Of mensen samenwerken is een strategische keuze (prisoner's dilemma): het hangt af van de toekomst (zie je elkaar terug?) en het belang."
+        },
+        {
+          "id": "h5-13",
+          "niveau": 2,
+          "type": "meerdere",
+          "vraag": "Wat kan het nut zijn van een conflict? Kies alle juiste antwoorden.",
+          "opties": [
+            "Grenzen stellen",
+            "Ongenoegen uiten",
+            "Nieuwe inzichten",
+            "Een sterkere relatie",
+            "Iemand definitief buitensluiten",
+            "Een probleem nooit meer bespreken"
+          ],
+          "goed": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "uitleg": "Een conflict is een meningsverschil waarbij (fundamentele) belangen in het geding zijn. Het kan ook opluchting, nieuwe inzichten en een sterkere relatie opleveren."
+        },
+        {
+          "id": "h5-8",
+          "niveau": 3,
+          "type": "casus",
+          "tentamen": true,
+          "casus": "Reclamebureau Blikvanger heeft drie maanden geleden twee vestigingen samengevoegd tot één team van 9 mensen. De vier Utrechters en de vijf Amsterdammers lunchen apart en wijzen bij fouten naar 'de anderen'. Teamlid Dennis komt vaak te laat, zucht bij elk voorstel en zegt: 'Dat gaat toch niks worden.' Sinds hij in het team zit, haalt het team 35% minder pitches binnen. In vergaderingen stemt iedereen snel in met teamleider Sanne; niemand stelt kritische vragen. De laatste campagne mislukte, terwijl twee teamleden achteraf zeiden dat ze er vanaf het begin aan twijfelden.",
+          "vraag": "Beantwoord twee deelvragen. (a) Benoem drie teamverschijnselen uit de theorie. Geef bij elk een feit uit de casus en het gevolg voor het team. (b) Adviseer Sanne bij elk verschijnsel één maatregel die past bij de theorie.",
+          "modelantwoord": "(a) 1. Rotte appel (Felps): Dennis is cynisch, komt te laat en kraakt elk voorstel af. Eén negatief teamlid kan de teamprestatie met 30–40% verlagen; dat past bij de 35% minder gewonnen pitches.\n2. Groupthink: iedereen stemt snel in met Sanne en niemand stelt kritische vragen, terwijl twee mensen twijfelden. Gevolg: slechte besluiten, zoals de mislukte campagne.\n3. Subgroepen door diversiteit/samenvoeging: Utrechters en Amsterdammers lunchen apart en wijzen naar elkaar. Op korte termijn geeft diversiteit meer conflict en subgroepjes; de cohesie is laag. (Ook goed: het team zit nog in de storming-fase van Tuckman.)\n(b) Rotte appel: Sanne spreekt Dennis direct aan op zijn gedrag en maakt duidelijke afspraken; verandert het niet, dan haalt ze hem uit het team.\nGroupthink: zorg voor psychologische veiligheid (twijfels zijn welkom), wijs per vergadering een advocaat van de duivel aan, of vraag een buitenstaander om mee te kijken.\nSubgroepen: maak gemengde duo's van Utrechters en Amsterdammers en een gezamenlijk teamdoel, zodat er één team ontstaat.\nConclusie: de problemen versterken elkaar; Sanne moet eerst Dennis aanpakken, omdat één negatief lid het hele team omlaag trekt.",
+          "checklist": [
+            "Rotte appel (Felps) met Dennis als feit en het gevolg (30–40% lagere prestatie, 35% minder pitches)",
+            "Groupthink met feit (iedereen stemt in, twijfels pas achteraf) en gevolg (slechte besluiten)",
+            "Subgroepen/diversiteit of Tuckman-storming met feit (apart lunchen, naar elkaar wijzen)",
+            "Maatregel tegen de rotte appel (aanspreken, afspraken, desnoods uit het team)",
+            "Maatregel tegen groupthink (psychologische veiligheid, advocaat van de duivel, buitenstaander)",
+            "Maatregel tegen subgroepen (gemengde duo's, gezamenlijk doel)"
+          ],
+          "nodig": 4,
+          "valkuilen": [
+            {
+              "antwoord": "Dennis is een rotte appel.",
+              "goed": false,
+              "waarom": "Alleen het begrip. Je mist het feit (cynisch, te laat) en het gevolg (−30 tot −40%, 35% minder pitches)."
+            },
+            {
+              "antwoord": "Er is social loafing, want het team presteert slechter.",
+              "goed": false,
+              "waarom": "Social loafing betekent dat mensen minder moeite doen in een groep. Daar staat niets over in de casus; de slechtere prestatie komt door Dennis en groupthink."
+            },
+            {
+              "antwoord": "Groupthink: iedereen stemt snel in met Sanne en de twee twijfelaars zwegen, waardoor de campagne mislukte.",
+              "goed": true,
+              "waarom": "Begrip, feit en gevolg in één zin."
+            },
+            {
+              "antwoord": "Sanne moet een teamuitje organiseren.",
+              "goed": false,
+              "waarom": "Te algemeen en niet gekoppeld aan een verschijnsel. Een maatregel moet passen bij de theorie (bijv. advocaat van de duivel tegen groupthink)."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nr": 6,
+      "id": "h6",
+      "titel": "Organisatiecultuur en 7S",
+      "samenvatting": "Quinn & Cameron: vier culturen op twee assen (flexibel–beheersing, intern–extern): familie, adhocratie, markt en hiërarchie. Noem één dominante cultuur met feiten uit de case, daarna eventuele bijkomende. Het 7S-model van McKinsey: harde S-en (strategy, structure, systems) en zachte S-en (shared values, style, staff, skills), met shared values in het midden. Werk alleen de gevraagde S-en uit, met feiten.",
+      "vragen": [
+        {
+          "id": "h6-1",
+          "niveau": 1,
+          "type": "koppel",
+          "vraag": "Koppel elk kenmerk aan de juiste cultuur van Quinn & Cameron.",
+          "groepen": [
+            "Familie (clan)",
+            "Adhocratie",
+            "Markt",
+            "Hiërarchie"
+          ],
+          "items": [
+            {
+              "tekst": "Flexibel + intern",
+              "groep": 0
+            },
+            {
+              "tekst": "Coachende leiders, successen samen vieren",
+              "groep": 0
+            },
+            {
+              "tekst": "Flexibel + extern",
+              "groep": 1
+            },
+            {
+              "tekst": "Experimenteren en risico nemen",
+              "groep": 1
+            },
+            {
+              "tekst": "Beheersing + extern",
+              "groep": 2
+            },
+            {
+              "tekst": "Doelen halen, klant en concurrentie",
+              "groep": 2
+            },
+            {
+              "tekst": "Beheersing + intern",
+              "groep": 3
+            },
+            {
+              "tekst": "Regels, procedures en controle",
+              "groep": 3
+            }
+          ],
+          "uitleg": "De twee assen: flexibel tegenover beheersing, en intern tegenover extern gericht. Elke combinatie geeft één cultuur. Organisaties hebben bijna altijd een mix, maar één is dominant."
+        },
+        {
+          "id": "h6-2",
+          "niveau": 1,
+          "type": "meerdere",
+          "vraag": "Welke S-en van het 7S-model zijn 'hard'? Kies alle juiste antwoorden.",
+          "opties": [
+            "Strategy",
+            "Structure",
+            "Systems",
+            "Shared values",
+            "Style",
+            "Staff",
+            "Skills"
+          ],
+          "goed": [
+            0,
+            1,
+            2
+          ],
+          "uitleg": "Hard (makkelijk vast te leggen): strategy, structure, systems. Zacht: shared values, style, staff, skills. Shared values staan in het midden en verbinden alles."
+        },
+        {
+          "id": "h6-3",
+          "niveau": 1,
+          "type": "mc",
+          "vraag": "Bij welke S koppel je op het tentamen path-goal en de leiderschapscirkel?",
+          "opties": [
+            "Style",
+            "Staff",
+            "Skills",
+            "Systems"
+          ],
+          "antwoord": 0,
+          "uitleg": "Style = de leiderschapsstijl: koppel die aan path-goal en de leiderschapscirkel. Shared values koppel je aan Quinn & Cameron."
+        },
+        {
+          "id": "h6-4",
+          "niveau": 2,
+          "type": "koppel",
+          "vraag": "Koppel elk feit uit een bedrijf aan de S van het 7S-model waar het bij hoort.",
+          "groepen": [
+            "Strategy",
+            "Structure",
+            "Systems",
+            "Shared values",
+            "Style",
+            "Staff",
+            "Skills"
+          ],
+          "items": [
+            {
+              "tekst": "Het bedrijf wil groeien door zich te richten op duurzame klanten",
+              "groep": 0
+            },
+            {
+              "tekst": "Tussen directie en werkvloer zitten drie managementlagen",
+              "groep": 1
+            },
+            {
+              "tekst": "Alle orders lopen via één nieuw ERP-systeem",
+              "groep": 2
+            },
+            {
+              "tekst": "Iedereen deelt het idee: 'de klant komt altijd eerst'",
+              "groep": 3
+            },
+            {
+              "tekst": "Leidinggevenden coachen in plaats van controleren",
+              "groep": 4
+            },
+            {
+              "tekst": "Via een traineeprogramma komen er twintig nieuwe medewerkers bij",
+              "groep": 5
+            },
+            {
+              "tekst": "Medewerkers moeten Duits leren voor de nieuwe markt",
+              "groep": 6
+            }
+          ],
+          "uitleg": "Strategy = hoe je doelen in de markt bereikt. Structure = taken, gezag en lagen. Systems = procedures en informatiesystemen. Shared values = gedeelde waarden. Style = leiderschapsstijl. Staff = personeel en HR. Skills = competenties."
+        },
+        {
+          "id": "h6-5",
+          "niveau": 2,
+          "type": "mc",
+          "vraag": "Bij softwarebedrijf Pixelrock mag elk team 20% van de tijd aan eigen experimenten besteden. Mislukte ideeën worden gevierd als 'leergeld', en elk kwartaal komt er een nieuw product op de markt. Wat is de dominante cultuur?",
+          "opties": [
+            "Adhocratie",
+            "Familie (clan)",
+            "Markt",
+            "Hiërarchie"
+          ],
+          "antwoord": 0,
+          "uitleg": "Experimenteren, risico nemen en vernieuwen voor de markt = flexibel + extern = adhocratie. Familie is ook flexibel, maar intern gericht (vertrouwen, samenwerking)."
+        },
+        {
+          "id": "h6-6",
+          "niveau": 2,
+          "type": "mc",
+          "vraag": "Een student schrijft: 'Het bedrijf heeft een familiecultuur, want het is een fijn bedrijf om te werken.' Waarom levert dit weinig punten op?",
+          "opties": [
+            "Er staat geen feit uit de case als bewijs bij de cultuur",
+            "Een familiecultuur bestaat niet bij Quinn & Cameron",
+            "Je moet altijd alle vier de culturen uitwerken",
+            "Een familiecultuur hoort bij beheersing en extern"
+          ],
+          "antwoord": 0,
+          "uitleg": "Punten krijg je voor begrip + bewijs uit de case + gevolg. 'Fijn bedrijf' is geen feit. Noem één dominante cultuur met concrete feiten (bijv. 'successen worden samen gevierd'), daarna eventueel bijkomende culturen."
+        },
+        {
+          "id": "h6-8",
+          "niveau": 2,
+          "type": "mc",
+          "vraag": "Een tentamenvraag vraagt om Staff, Skills, Strategy en Structure. Wat doe je met Systems?",
+          "opties": [
+            "Niet uitwerken: niet gevraagd, dus tijdverlies",
+            "Ook uitwerken, want het hoort bij het model",
+            "Alleen noemen als hard element, zonder feiten",
+            "Uitwerken in plaats van Skills, omdat het hard is"
+          ],
+          "antwoord": 0,
+          "uitleg": "Werk alleen de gevraagde S-en uit, elk met feiten uit de case. Verwijzen naar een eerder antwoord mag, maar werk dan toch nieuwe feiten uit."
+        },
+        {
+          "id": "h6-9",
+          "niveau": 2,
+          "type": "koppel",
+          "vraag": "Koppel elk kenmerk van een organisatie aan Structure of Systems.",
+          "groepen": [
+            "Structure",
+            "Systems"
+          ],
+          "items": [
+            {
+              "tekst": "Een platte organisatie zonder middenmanagement",
+              "groep": 0
+            },
+            {
+              "tekst": "Werken in wisselende projectteams",
+              "groep": 0
+            },
+            {
+              "tekst": "Just-in-time leveren en produceren in batches",
+              "groep": 1
+            },
+            {
+              "tekst": "Geen beoordelingsgesprekken, wel dagelijks directe feedback",
+              "groep": 1
+            }
+          ],
+          "uitleg": "Structure = hoe taken, gezag en communicatie georganiseerd zijn (plat, teams, lagen; Mintzberg: bijv. adhocratie). Systems = procedures, processen en informatiesystemen (planning, logistiek, beoordeling)."
+        },
+        {
+          "id": "h6-7",
+          "niveau": 3,
+          "type": "casus",
+          "tentamen": true,
+          "casus": "Bakkerijketen Van Dongen Brood heeft 42 filialen. Elk filiaal krijgt een maandelijkse omzettarget; in de kantine hangt een ranglijst van alle filialen, en de best scorende filiaalmanager krijgt een bonus. Klanttevredenheid wordt elke week gemeten, omdat een prijsvechter in dezelfde winkelstraten opent. Er is een strikt receptenboek: afwijken mag niet, en elk uur vult het personeel een hygiënechecklist in. Tussen directie en winkel zitten regiomanagers en filiaalmanagers. Het personeel bestaat vooral uit scholieren, die een training van twee dagen krijgen. Van Dongen wil groeien naar 60 vestigingen door broodshops te openen in tankstations.",
+          "vraag": "Beantwoord twee deelvragen. (a) Bepaal de dominante cultuur volgens Quinn & Cameron met twee feiten uit de casus, en noem één bijkomende cultuur met een feit. (b) Werk de S-en Strategy, Structure en Staff van het 7S-model uit, elk met een feit uit de casus.",
+          "modelantwoord": "(a) Dominante cultuur: markt (beheersing + extern). Feiten: elk filiaal heeft een omzettarget, er hangt een ranglijst en de beste manager krijgt een bonus; klanttevredenheid wordt wekelijks gemeten vanwege de prijsvechter (concurrentie, klant).\nBijkomende cultuur: hiërarchie (beheersing + intern). Feit: een strikt receptenboek waar je niet van mag afwijken, en elk uur een hygiënechecklist (regels, procedures, controle).\n(b) Strategy: groeien van 42 naar 60 vestigingen door broodshops in tankstations te openen; zo wil Van Dongen meer klanten bereiken.\nStructure: drie lagen (directie, regiomanagers, filiaalmanagers), met het gezag bovenin en vaste regels voor de filialen.\nStaff: vooral scholieren met een korte training van twee dagen.\nConclusie: de marktcultuur past bij de groeistrategie, maar met vooral kort getrainde scholieren en strikte regels moet Van Dongen bij de nieuwe tankstationshops goed letten op de kwaliteit: de hiërarchische regels houden die nu bewaakt.",
+          "checklist": [
+            "Dominante cultuur = markt, met de assen beheersing + extern",
+            "Twee feiten voor markt (omzettarget, ranglijst/bonus, klanttevredenheid, prijsvechter)",
+            "Bijkomende cultuur hiërarchie met een feit (receptenboek, hygiënechecklist)",
+            "Strategy met feit (groei naar 60 vestigingen via tankstations)",
+            "Structure met feit (directie, regiomanagers, filiaalmanagers)",
+            "Staff met feit (vooral scholieren, training van twee dagen)"
+          ],
+          "nodig": 4,
+          "valkuilen": [
+            {
+              "antwoord": "Van Dongen heeft een mix van alle vier de culturen.",
+              "goed": false,
+              "waarom": "Je moet één dominante cultuur kiezen en onderbouwen. Pas daarna geven bijkomende culturen extra punten."
+            },
+            {
+              "antwoord": "Dominant is de marktcultuur: er is een omzettarget per filiaal en een ranglijst met bonus.",
+              "goed": true,
+              "waarom": "Cultuur + concrete feiten uit de casus."
+            },
+            {
+              "antwoord": "Structure: het bedrijf wil groeien naar 60 vestigingen.",
+              "goed": false,
+              "waarom": "Dat is Strategy (hoe je je doelen in de markt bereikt). Structure gaat over taken, gezag en lagen."
+            },
+            {
+              "antwoord": "Staff: de medewerkers zijn vriendelijk en gemotiveerd.",
+              "goed": false,
+              "waarom": "Dat staat niet in de casus. Gebruik het feit: vooral scholieren met een training van twee dagen."
+            }
+          ]
+        }
+      ]
     }
   ],
   "eindcasus": {
-    "titel": "De top: Proeftentamen Aldowa",
-    "casus": "Aldowa maakt gevels als maatwerk en werkt zonder managers, met samensturing. Medewerkers krijgen veel vertrouwen en verantwoordelijkheid. Lees de volledige case in het proeftentamen.",
-    "vragen": []
+    "titel": "De top: proeftentamen Aldowa",
+    "casus": "Aldowa (Rotterdam, 40+ jaar) maakt metalen gevels als maatwerk: van engineering en productie (knippen, zetten, walsen, lassen) tot just-in-time levering in batches. Het ontwikkelde zich van toeleverancier tot projectorganisatie die architecten al in de ontwerpfase adviseert, en wil internationaal groeien. Allard Droste en Jan Boom namen het zwaar hiërarchische bedrijf in 2007 over. Nu zijn er geen managers, geen functieprofielen, geen vaste werktijden en geen beoordelingsgesprekken: feedback krijg je dagelijks, ter plekke. Aldowa werkt met samensturing: natuurlijke leiders staan op als ze een oplossing weten. Droste: plezier op 1, iets goed doen op 2, resultaat op 3, maar hij wil wel 'Champions League spelen'. Medewerkers krijgen sleutels, wachtwoorden en bankpassen; de jongste bediende mag zonder toestemming voor een miljoen euro bestellen. Een order van 18.000 gevelpanelen (2 miljoen euro) ging naar een lasser van 52 en een zetter van 21; zij braken zelf een muur door om de productielijn uit te breiden. Fouten maken mag, de groep maakt samen de regels en spreekt elkaar aan, en successen worden gevierd met taart. Boom ging 'van directeur naar coach': hij stelt alleen nog vragen, en persoonlijke dromen worden doelen. Er werken veel jonge mensen naast ervaren vakmensen, ook mensen met een subsidiebaan en ex-verslaafden. Resultaat: van 12 naar ruim 50 medewerkers, omzet van ongeveer 2,5 naar 18 miljoen euro, verzuim van 7% naar 2%, verloop bijna 0. Droste ziet toppers, goeden en klagers ('ja, maar'-mensen).",
+    "vragen": [
+      {
+        "id": "top-1",
+        "type": "casus",
+        "casus": "Aldowa (Rotterdam, 40+ jaar) maakt metalen gevels als maatwerk: van engineering en productie (knippen, zetten, walsen, lassen) tot just-in-time levering in batches. Het ontwikkelde zich van toeleverancier tot projectorganisatie die architecten al in de ontwerpfase adviseert, en wil internationaal groeien. Allard Droste en Jan Boom namen het zwaar hiërarchische bedrijf in 2007 over. Nu zijn er geen managers, geen functieprofielen, geen vaste werktijden en geen beoordelingsgesprekken: feedback krijg je dagelijks, ter plekke. Aldowa werkt met samensturing: natuurlijke leiders staan op als ze een oplossing weten. Droste: plezier op 1, iets goed doen op 2, resultaat op 3, maar hij wil wel 'Champions League spelen'. Medewerkers krijgen sleutels, wachtwoorden en bankpassen; de jongste bediende mag zonder toestemming voor een miljoen euro bestellen. Een order van 18.000 gevelpanelen (2 miljoen euro) ging naar een lasser van 52 en een zetter van 21; zij braken zelf een muur door om de productielijn uit te breiden. Fouten maken mag, de groep maakt samen de regels en spreekt elkaar aan, en successen worden gevierd met taart. Boom ging 'van directeur naar coach': hij stelt alleen nog vragen, en persoonlijke dromen worden doelen. Er werken veel jonge mensen naast ervaren vakmensen, ook mensen met een subsidiebaan en ex-verslaafden. Resultaat: van 12 naar ruim 50 medewerkers, omzet van ongeveer 2,5 naar 18 miljoen euro, verzuim van 7% naar 2%, verloop bijna 0. Droste ziet toppers, goeden en klagers ('ja, maar'-mensen).",
+        "vraag": "Vraag 1 (25 punten). Welke HEXACO-persoonlijkheidskenmerken moet een medewerker hebben om aan te sluiten bij Aldowa op niveau 2 (persoon-organisatie)? Werk alle zes de factoren uit: laag, gemiddeld of hoog, met een feit uit de casus en waarom.",
+        "modelantwoord": "Integriteit hoog: je krijgt veel vertrouwen (sleutels, bankpassen, voor een miljoen bestellen zonder toestemming, MARCS-Autonomie). Dat mag je niet beschamen, en als er iets misgaat moet je dat eerlijk melden. Anders komt er weer controle, en dat gaat ten koste van ieders autonomie.\nEmotionaliteit laag: je moet zelf grote beslissingen nemen zonder manager (bijv. de order van 18.000 panelen). Wie daarvan snel in de stress schiet, past niet bij de cultuur en vertrekt volgens ASA.\nExtraversie gemiddeld: je moet zelfvertrouwen hebben en initiatief nemen (natuurlijke leiders staan op), maar wie altijd het voortouw neemt en zijn mening opdringt, laat te weinig ruimte voor anderen om te participeren.\nVerdraagzaamheid laag tot gemiddeld (minder belangrijk): je moet staan voor je eigen beslissingen en niet te makkelijk meegaan met de groep; anders dreigen groupthink en groupshift.\nConsciëntieusheid hoog: zonder planning of controle van bovenaf moet je jezelf organiseren en zorgvuldig werken ('alles in één keer goed').\nOpenheid hoog: elk project is maatwerk en Aldowa verandert en groeit steeds; je moet openstaan voor nieuwe uitdagingen en verantwoordelijkheid.\nIk redeneer vanuit de cultuur en waarden van Aldowa (vertrouwen, vrijheid, samensturing), niet vanuit één functie: dat is niveau 2. Wie niet past, vertrekt via attrition (ASA).",
+        "checklist": [
+          "Integriteit hoog, gekoppeld aan het vertrouwen (sleutels, bankpassen, miljoen bestellen)",
+          "Emotionaliteit laag, gekoppeld aan zelf beslissingen nemen zonder manager",
+          "Extraversie gemiddeld (niet hoog), met waarom",
+          "Consciëntieusheid hoog, gekoppeld aan zelforganisatie zonder controle",
+          "Openheid hoog, gekoppeld aan maatwerk en steeds nieuwe uitdagingen",
+          "Redeneert vanuit de cultuur van Aldowa (niveau 2) en noemt ASA als gevolg"
+        ],
+        "nodig": 4,
+        "valkuilen": [
+          {
+            "antwoord": "Extraversie hoog, want je moet initiatief nemen.",
+            "goed": false,
+            "waarom": "De docent rekent gemiddeld: zelfvertrouwen is nodig, maar wie te dominant is, laat anderen niet participeren. Benoem die afweging."
+          },
+          {
+            "antwoord": "Een medewerker moet hoog scoren op Integriteit en Consciëntieusheid.",
+            "goed": false,
+            "waarom": "Je werkt maar twee factoren uit, zonder feit en zonder waarom. De vraag is 25 punten: 5 per goed uitgewerkt begrip, dus werk ze allemaal uit."
+          },
+          {
+            "antwoord": "Emotionaliteit laag: bij Aldowa neem je zelf grote beslissingen, zoals de order van 18.000 panelen. Wie dan snel in de stress schiet, past niet en vertrekt (ASA).",
+            "goed": true,
+            "waarom": "Factor, laag/hoog, feit, waarom en gevolg."
+          }
+        ]
+      },
+      {
+        "id": "top-2",
+        "type": "casus",
+        "casus": "Aldowa (Rotterdam, 40+ jaar) maakt metalen gevels als maatwerk: van engineering en productie (knippen, zetten, walsen, lassen) tot just-in-time levering in batches. Het ontwikkelde zich van toeleverancier tot projectorganisatie die architecten al in de ontwerpfase adviseert, en wil internationaal groeien. Allard Droste en Jan Boom namen het zwaar hiërarchische bedrijf in 2007 over. Nu zijn er geen managers, geen functieprofielen, geen vaste werktijden en geen beoordelingsgesprekken: feedback krijg je dagelijks, ter plekke. Aldowa werkt met samensturing: natuurlijke leiders staan op als ze een oplossing weten. Droste: plezier op 1, iets goed doen op 2, resultaat op 3, maar hij wil wel 'Champions League spelen'. Medewerkers krijgen sleutels, wachtwoorden en bankpassen; de jongste bediende mag zonder toestemming voor een miljoen euro bestellen. Een order van 18.000 gevelpanelen (2 miljoen euro) ging naar een lasser van 52 en een zetter van 21; zij braken zelf een muur door om de productielijn uit te breiden. Fouten maken mag, de groep maakt samen de regels en spreekt elkaar aan, en successen worden gevierd met taart. Boom ging 'van directeur naar coach': hij stelt alleen nog vragen, en persoonlijke dromen worden doelen. Er werken veel jonge mensen naast ervaren vakmensen, ook mensen met een subsidiebaan en ex-verslaafden. Resultaat: van 12 naar ruim 50 medewerkers, omzet van ongeveer 2,5 naar 18 miljoen euro, verzuim van 7% naar 2%, verloop bijna 0. Droste ziet toppers, goeden en klagers ('ja, maar'-mensen).",
+        "vraag": "Vraag 2 (20 punten). Welke taakeisen (stressoren) en energiebronnen herken je bij Aldowa die buiten de interne locus of control van de medewerker liggen? Noem er van elk twee, onderbouw ze met de casus en benoem de fundamentele belangen (MARCS) die worden geraakt.",
+        "modelantwoord": "Taakeisen vanuit Aldowa: (1) veel verantwoordelijkheid nemen: zonder manager zelf beslissen, bijvoorbeeld zelf offertes versturen of voor een miljoen bestellen. (2) Resultaatgerichtheid en tijdsdruk: just-in-time leveren, 'alles in één keer goed', en Droste wil 'Champions League spelen'. Ook goed: klantgerichtheid (architect al in de ontwerpfase adviseren), het vertrouwen waarmaken.\nEnergiebronnen vanuit Aldowa: (1) vertrouwen en vrijheid: sleutels, wachtwoorden, zelf werktijden bepalen, zelf beslissen (MARCS-Autonomie). (2) Een hecht team en sociale steun: samen regels maken, successen vieren met taart, Boom als coach (MARCS-Connectie).\nOok goed: werken aan wat je leuk vindt en goed kunt, zoals de salesman die offertes maakt en zijn collega die belt (Meesterschap); trots op gezamenlijke resultaten en prijzen (Status); leiderschapsrollen op basis van expertise (Rechtvaardigheid).\nNiet noemen: vaardigheden, lef of motivatie van de medewerker zelf. Die liggen binnen de interne locus of control en kosten punten.\nVolgens JD-R bufferen deze bronnen de hoge eisen; dat zie je aan het verzuim dat daalde van 7% naar 2%.",
+        "checklist": [
+          "Twee taakeisen die Aldowa stelt, elk met een feit (verantwoordelijkheid, resultaat/tijdsdruk, klant)",
+          "Twee energiebronnen die Aldowa biedt, elk met een feit (vertrouwen/vrijheid, team/steun)",
+          "Juiste MARCS-belangen bij de bronnen (bijv. vertrouwen = Autonomie, team = Connectie)",
+          "Geen eigen vaardigheden, lef of motivatie van de medewerker genoemd",
+          "Verband met JD-R: bronnen bufferen de eisen (bijv. verzuim 7% → 2%)"
+        ],
+        "nodig": 4,
+        "valkuilen": [
+          {
+            "antwoord": "Energiebron: de medewerkers van Aldowa hebben veel lef en zijn gemotiveerd.",
+            "goed": false,
+            "waarom": "Lef en motivatie liggen bij de medewerker zelf (binnen de interne locus of control). Dat kost 1 tot 5 minpunten."
+          },
+          {
+            "antwoord": "Just-in-time leveren raakt het belang competentie.",
+            "goed": false,
+            "waarom": "Competentie is geen MARCS-belang. Kies uit Meesterschap, Autonomie, Rechtvaardigheid, Connectie of Status."
+          },
+          {
+            "antwoord": "Energiebron: Aldowa geeft medewerkers sleutels en bankpassen en laat ze zelf beslissen. Dat raakt Autonomie.",
+            "goed": true,
+            "waarom": "Bron vanuit de organisatie, feit uit de casus en het juiste MARCS-belang."
+          }
+        ]
+      },
+      {
+        "id": "top-3",
+        "type": "casus",
+        "casus": "Aldowa (Rotterdam, 40+ jaar) maakt metalen gevels als maatwerk: van engineering en productie (knippen, zetten, walsen, lassen) tot just-in-time levering in batches. Het ontwikkelde zich van toeleverancier tot projectorganisatie die architecten al in de ontwerpfase adviseert, en wil internationaal groeien. Allard Droste en Jan Boom namen het zwaar hiërarchische bedrijf in 2007 over. Nu zijn er geen managers, geen functieprofielen, geen vaste werktijden en geen beoordelingsgesprekken: feedback krijg je dagelijks, ter plekke. Aldowa werkt met samensturing: natuurlijke leiders staan op als ze een oplossing weten. Droste: plezier op 1, iets goed doen op 2, resultaat op 3, maar hij wil wel 'Champions League spelen'. Medewerkers krijgen sleutels, wachtwoorden en bankpassen; de jongste bediende mag zonder toestemming voor een miljoen euro bestellen. Een order van 18.000 gevelpanelen (2 miljoen euro) ging naar een lasser van 52 en een zetter van 21; zij braken zelf een muur door om de productielijn uit te breiden. Fouten maken mag, de groep maakt samen de regels en spreekt elkaar aan, en successen worden gevierd met taart. Boom ging 'van directeur naar coach': hij stelt alleen nog vragen, en persoonlijke dromen worden doelen. Er werken veel jonge mensen naast ervaren vakmensen, ook mensen met een subsidiebaan en ex-verslaafden. Resultaat: van 12 naar ruim 50 medewerkers, omzet van ongeveer 2,5 naar 18 miljoen euro, verzuim van 7% naar 2%, verloop bijna 0. Droste ziet toppers, goeden en klagers ('ja, maar'-mensen).",
+        "vraag": "Vraag 3a (5 punten). Leg uit wat het verschil is tussen meesterschapsoriëntatie en prestatieoriëntatie. Vraag 3b (10 punten). Welk effect heeft tegenslag op een medewerker van Aldowa met een meesterschapsoriëntatie, en op een medewerker met een prestatieoriëntatie? Onderbouw je antwoord.",
+        "modelantwoord": "(3a) Bij een meesterschapsoriëntatie wil de medewerker zijn kennis en vaardigheden vergroten, beter worden dan hij zelf was. Dat is intrinsieke motivatie (MARCS-Meesterschap).\nBij een prestatieoriëntatie gaat het om het (betere) eindresultaat: beloning, een cijfer, beter zijn dan anderen. Dat is extrinsieke motivatie (MARCS-Status).\n(3b) De medewerker met een meesterschapsoriëntatie blijft gemotiveerd bij tegenslag: de inspanning zelf, het leren en ontwikkelen, motiveert hem. Tegenslag is een leerkans. Dat past bij Aldowa, waar fouten maken mag.\nDe medewerker met een prestatieoriëntatie raakt eerder gedemotiveerd: alleen het resultaat motiveert hem, en dat blijft uit. Het leren zelf geeft hem geen bevrediging.",
+        "checklist": [
+          "Meesterschap = kennis en vaardigheid vergroten, intrinsiek",
+          "Prestatie = eindresultaat/beloning/beter dan anderen, extrinsiek",
+          "Meesterschap bij tegenslag: motivatie blijft, want de inspanning zelf motiveert",
+          "Prestatie bij tegenslag: motivatie daalt, want het resultaat (de enige motivator) blijft uit",
+          "Gaat bij 3b over het gevolg voor de motivatie (niet over gedrag of prestatie)"
+        ],
+        "nodig": 4,
+        "valkuilen": [
+          {
+            "antwoord": "Meesterschap: hij wil graag leren. Prestatie: hij wil laten zien dat hij goed is.",
+            "goed": false,
+            "waarom": "Je vergeet intrinsiek en extrinsiek. Dat kost 2 punten."
+          },
+          {
+            "antwoord": "De prestatiegerichte medewerker gaat moeilijke taken uit de weg.",
+            "goed": false,
+            "waarom": "De docent wil het gevolg voor de motivatie: die daalt, omdat het resultaat (de enige motivator) uitblijft. Anders 2 punten aftrek per onderbouwing."
+          }
+        ]
+      },
+      {
+        "id": "top-4",
+        "type": "casus",
+        "casus": "Aldowa (Rotterdam, 40+ jaar) maakt metalen gevels als maatwerk: van engineering en productie (knippen, zetten, walsen, lassen) tot just-in-time levering in batches. Het ontwikkelde zich van toeleverancier tot projectorganisatie die architecten al in de ontwerpfase adviseert, en wil internationaal groeien. Allard Droste en Jan Boom namen het zwaar hiërarchische bedrijf in 2007 over. Nu zijn er geen managers, geen functieprofielen, geen vaste werktijden en geen beoordelingsgesprekken: feedback krijg je dagelijks, ter plekke. Aldowa werkt met samensturing: natuurlijke leiders staan op als ze een oplossing weten. Droste: plezier op 1, iets goed doen op 2, resultaat op 3, maar hij wil wel 'Champions League spelen'. Medewerkers krijgen sleutels, wachtwoorden en bankpassen; de jongste bediende mag zonder toestemming voor een miljoen euro bestellen. Een order van 18.000 gevelpanelen (2 miljoen euro) ging naar een lasser van 52 en een zetter van 21; zij braken zelf een muur door om de productielijn uit te breiden. Fouten maken mag, de groep maakt samen de regels en spreekt elkaar aan, en successen worden gevierd met taart. Boom ging 'van directeur naar coach': hij stelt alleen nog vragen, en persoonlijke dromen worden doelen. Er werken veel jonge mensen naast ervaren vakmensen, ook mensen met een subsidiebaan en ex-verslaafden. Resultaat: van 12 naar ruim 50 medewerkers, omzet van ongeveer 2,5 naar 18 miljoen euro, verzuim van 7% naar 2%, verloop bijna 0. Droste ziet toppers, goeden en klagers ('ja, maar'-mensen).",
+        "vraag": "Vraag 4a (10 punten). Analyseer met de path-goal-theorie van House de omgevingsfactoren (taakstructuur, formeel gezagssysteem, werkgroep) en de medewerkerfactoren (locus of control, ervaring, waargenomen bekwaamheid) van Aldowa. Concludeer welk leiderschapsgedrag past.",
+        "modelantwoord": "Omgevingsfactoren: er is geen formeel gezagssysteem: geen managers, geen functieprofielen, samensturing met natuurlijke leiders. De taakstructuur wordt per project ingevuld: elk project is maatwerk, en er wordt in (project)teams gewerkt. De werkgroep is sterk: de groep maakt samen de regels en spreekt elkaar aan.\nMedewerkerfactoren: de medewerkers hebben een interne locus of control (zij nemen zelf beslissingen, zoals de lasser en de zetter die de muur doorbraken). Er is veel ervaring, en minder ervaren mensen worden gesteund door ervaren collega's (de lasser van 52 met de zetter van 21). De waargenomen bekwaamheid is hoog en groeit met de verantwoordelijkheid (offertes van een miljoen).\nConclusie: participatief leiderschap werkt het best voor prestatie en tevredenheid. Waar iemand tegen de grens van zijn kunnen aanloopt, is ondersteunend leiderschap nodig. Directief leiderschap past niet: dat vermindert de autonomie.",
+        "checklist": [
+          "Omgeving: geen formeel gezag (geen managers, samensturing), met feit",
+          "Omgeving: taakstructuur per project/maatwerk, werken in teams",
+          "Medewerkers: interne locus of control, met feit",
+          "Medewerkers: ervaring en bekwaamheid, met feit",
+          "Conclusie: participatief (en waar nodig ondersteunend), niet directief"
+        ],
+        "nodig": 4,
+        "valkuilen": [
+          {
+            "antwoord": "Aldowa heeft participatief leiderschap.",
+            "goed": false,
+            "waarom": "Alleen de stijl noemen levert weinig op. De vraag is: analyseer eerst de omgevings- en medewerkerfactoren met feiten, en concludeer dan."
+          },
+          {
+            "antwoord": "De medewerkers hebben een interne locus of control: de lasser en de zetter braken zelf een muur door om de productielijn uit te breiden.",
+            "goed": true,
+            "waarom": "Factor + feit uit de casus."
+          }
+        ]
+      },
+      {
+        "id": "top-5",
+        "type": "casus",
+        "casus": "Aldowa (Rotterdam, 40+ jaar) maakt metalen gevels als maatwerk: van engineering en productie (knippen, zetten, walsen, lassen) tot just-in-time levering in batches. Het ontwikkelde zich van toeleverancier tot projectorganisatie die architecten al in de ontwerpfase adviseert, en wil internationaal groeien. Allard Droste en Jan Boom namen het zwaar hiërarchische bedrijf in 2007 over. Nu zijn er geen managers, geen functieprofielen, geen vaste werktijden en geen beoordelingsgesprekken: feedback krijg je dagelijks, ter plekke. Aldowa werkt met samensturing: natuurlijke leiders staan op als ze een oplossing weten. Droste: plezier op 1, iets goed doen op 2, resultaat op 3, maar hij wil wel 'Champions League spelen'. Medewerkers krijgen sleutels, wachtwoorden en bankpassen; de jongste bediende mag zonder toestemming voor een miljoen euro bestellen. Een order van 18.000 gevelpanelen (2 miljoen euro) ging naar een lasser van 52 en een zetter van 21; zij braken zelf een muur door om de productielijn uit te breiden. Fouten maken mag, de groep maakt samen de regels en spreekt elkaar aan, en successen worden gevierd met taart. Boom ging 'van directeur naar coach': hij stelt alleen nog vragen, en persoonlijke dromen worden doelen. Er werken veel jonge mensen naast ervaren vakmensen, ook mensen met een subsidiebaan en ex-verslaafden. Resultaat: van 12 naar ruim 50 medewerkers, omzet van ongeveer 2,5 naar 18 miljoen euro, verzuim van 7% naar 2%, verloop bijna 0. Droste ziet toppers, goeden en klagers ('ja, maar'-mensen).",
+        "vraag": "Vraag 4b (5 punten). Bepaal vanuit je analyse welke leiderschapsstijl(en) passen. Gebruik de leiderschapscirkel en geef aan of dit aansluit bij de stijl van Jan Boom en Allard Droste. Onderbouw met de casus.",
+        "modelantwoord": "Uit de path-goal-analyse volgt participatief leiderschap. In de leiderschapscirkel is dat groen, en bij Aldowa zelfs donkergroen: inspirerend, coachend en participatief, met een charismatische kant.\nDit sluit aan bij de leiders. Boom ging 'van directeur naar coach': hij stelt alleen nog vragen, zodat medewerkers zelf inzicht krijgen (coachend). Droste inspireert met dromen ('doe alsof je al in de droom zit', 'Champions League spelen') (inspirerend, charismatisch). Beiden laten beslissingen aan de medewerkers en lopen rond in plaats van te controleren (participatief, mensgericht).\nConclusie: de stijl van Boom en Droste past bij wat de situatie vraagt.",
+        "checklist": [
+          "Passende stijl: groen (inspirerend, coachend, participatief)",
+          "Feit over Boom: van directeur naar coach, stelt alleen vragen",
+          "Feit over Droste: inspireert met dromen / Champions League (inspirerend, charismatisch)",
+          "Conclusie: sluit aan bij de analyse van 4a"
+        ],
+        "nodig": 3,
+        "valkuilen": [
+          {
+            "antwoord": "Boom en Droste zijn goede leiders.",
+            "goed": false,
+            "waarom": "Geen model en geen bewijs. Noem de kleur en stijlen uit de leiderschapscirkel en koppel die aan wat ze aantoonbaar doen."
+          }
+        ]
+      },
+      {
+        "id": "top-6",
+        "type": "casus",
+        "casus": "Aldowa (Rotterdam, 40+ jaar) maakt metalen gevels als maatwerk: van engineering en productie (knippen, zetten, walsen, lassen) tot just-in-time levering in batches. Het ontwikkelde zich van toeleverancier tot projectorganisatie die architecten al in de ontwerpfase adviseert, en wil internationaal groeien. Allard Droste en Jan Boom namen het zwaar hiërarchische bedrijf in 2007 over. Nu zijn er geen managers, geen functieprofielen, geen vaste werktijden en geen beoordelingsgesprekken: feedback krijg je dagelijks, ter plekke. Aldowa werkt met samensturing: natuurlijke leiders staan op als ze een oplossing weten. Droste: plezier op 1, iets goed doen op 2, resultaat op 3, maar hij wil wel 'Champions League spelen'. Medewerkers krijgen sleutels, wachtwoorden en bankpassen; de jongste bediende mag zonder toestemming voor een miljoen euro bestellen. Een order van 18.000 gevelpanelen (2 miljoen euro) ging naar een lasser van 52 en een zetter van 21; zij braken zelf een muur door om de productielijn uit te breiden. Fouten maken mag, de groep maakt samen de regels en spreekt elkaar aan, en successen worden gevierd met taart. Boom ging 'van directeur naar coach': hij stelt alleen nog vragen, en persoonlijke dromen worden doelen. Er werken veel jonge mensen naast ervaren vakmensen, ook mensen met een subsidiebaan en ex-verslaafden. Resultaat: van 12 naar ruim 50 medewerkers, omzet van ongeveer 2,5 naar 18 miljoen euro, verzuim van 7% naar 2%, verloop bijna 0. Droste ziet toppers, goeden en klagers ('ja, maar'-mensen).",
+        "vraag": "Vraag 5 (10 punten). Bij Aldowa wordt een leider getolereerd bij de gratie van de groep. Wat is volgens Wildschut dé voorwaarde waardoor situationeel leiderschap succesvol kan zijn, en waarom is dat zo?",
+        "modelantwoord": "Voorwaarde: de groep moet de leider erkennen en accepteren (tolereren).\nWaarom: bij situationeel leiderschap volgens Wildschut is er geen vaste leider. De leider staat op in een bepaalde situatie omdat hij of zij daar de beste leider is, op grond van kennis, inzicht of vaardigheden. Zijn gezag rust op deskundigheid, niet op positiemacht. Zonder acceptatie door de groep heeft hij geen gezag en volgt niemand hem.\nBij Aldowa: er zijn geen managers, alleen natuurlijke leiders die opstaan als ze een oplossing weten. Dat werkt alleen zolang de groep hen accepteert.",
+        "checklist": [
+          "De voorwaarde: de groep erkent en accepteert de leider",
+          "Geen vaste leider: wie in de situatie de meeste kennis/vaardigheid heeft, staat op",
+          "Gezag op deskundigheid, niet op positiemacht",
+          "Gekoppeld aan Aldowa (natuurlijke leiders, samensturing)"
+        ],
+        "nodig": 3,
+        "valkuilen": [
+          {
+            "antwoord": "Bij situationeel leiderschap past de leider zijn stijl aan de situatie aan: soms stuurt hij meer, soms laat hij los.",
+            "goed": false,
+            "waarom": "Dat is Hersey & Blanchard (één vaste leider die zijn stijl aanpast). De docent vraagt naar Wildschut: er is géén vaste leider."
+          },
+          {
+            "antwoord": "De groep moet de leider accepteren, omdat hij opstaat op grond van zijn kennis en niet op grond van zijn functie.",
+            "goed": true,
+            "waarom": "Voorwaarde + waarom, in de woorden van Wildschut."
+          }
+        ]
+      },
+      {
+        "id": "top-7",
+        "type": "casus",
+        "casus": "Aldowa (Rotterdam, 40+ jaar) maakt metalen gevels als maatwerk: van engineering en productie (knippen, zetten, walsen, lassen) tot just-in-time levering in batches. Het ontwikkelde zich van toeleverancier tot projectorganisatie die architecten al in de ontwerpfase adviseert, en wil internationaal groeien. Allard Droste en Jan Boom namen het zwaar hiërarchische bedrijf in 2007 over. Nu zijn er geen managers, geen functieprofielen, geen vaste werktijden en geen beoordelingsgesprekken: feedback krijg je dagelijks, ter plekke. Aldowa werkt met samensturing: natuurlijke leiders staan op als ze een oplossing weten. Droste: plezier op 1, iets goed doen op 2, resultaat op 3, maar hij wil wel 'Champions League spelen'. Medewerkers krijgen sleutels, wachtwoorden en bankpassen; de jongste bediende mag zonder toestemming voor een miljoen euro bestellen. Een order van 18.000 gevelpanelen (2 miljoen euro) ging naar een lasser van 52 en een zetter van 21; zij braken zelf een muur door om de productielijn uit te breiden. Fouten maken mag, de groep maakt samen de regels en spreekt elkaar aan, en successen worden gevierd met taart. Boom ging 'van directeur naar coach': hij stelt alleen nog vragen, en persoonlijke dromen worden doelen. Er werken veel jonge mensen naast ervaren vakmensen, ook mensen met een subsidiebaan en ex-verslaafden. Resultaat: van 12 naar ruim 50 medewerkers, omzet van ongeveer 2,5 naar 18 miljoen euro, verzuim van 7% naar 2%, verloop bijna 0. Droste ziet toppers, goeden en klagers ('ja, maar'-mensen).",
+        "vraag": "Vraag 6. Stel met het model van Quinn & Cameron vast welke organisatiecultuur Aldowa heeft. Noem een dominante cultuur en minstens één bijkomende cultuur, elk onderbouwd met feiten uit de casus.",
+        "modelantwoord": "Familiecultuur (flexibel + intern): vertrouwen en samenwerken staan centraal. Medewerkers krijgen sleutels en bankpassen, de groep maakt samen de regels, successen worden gevierd met taart, Boom is coach, en plezier staat op 1.\nAdhocratie (flexibel + extern): veel regelruimte en lef. De jongste bediende bestelt voor een miljoen, de lasser en de zetter braken een muur door, leiderschapsrollen wisselen (natuurlijke leiders), en elk project is maatwerk.\nMarkt (beheersing + extern): Aldowa reageert scherp op de markt. Het benadert de klant al vroeg in het bouwproces (mock-ups), Droste is 'heel resultaatgedreven' en wil internationaal groeien.\nConclusie: Aldowa is een combinatie, met familie (vertrouwen en samenwerken) als de duidelijkste basis; de docent rekent ook adhocratie en markt goed, mits onderbouwd.",
+        "checklist": [
+          "Een dominante cultuur met de juiste assen",
+          "Minstens twee feiten uit de casus voor de dominante cultuur",
+          "Een bijkomende cultuur (adhocratie of markt) met een feit",
+          "Eventueel een derde cultuur met een feit (extra punten)"
+        ],
+        "nodig": 3,
+        "valkuilen": [
+          {
+            "antwoord": "Aldowa heeft een hiërarchiecultuur, want er zijn eigenaren.",
+            "goed": false,
+            "waarom": "Droste heeft de hiërarchie juist afgeschaft: geen managers, geen functieprofielen, geen controles."
+          },
+          {
+            "antwoord": "Aldowa heeft een familiecultuur.",
+            "goed": false,
+            "waarom": "Zonder onderbouwing levert dit weinig op. Eén goed onderbouwde cultuur = 10 punten, elke extra onderbouwde cultuur = 5."
+          }
+        ]
+      },
+      {
+        "id": "top-8",
+        "type": "casus",
+        "casus": "Aldowa (Rotterdam, 40+ jaar) maakt metalen gevels als maatwerk: van engineering en productie (knippen, zetten, walsen, lassen) tot just-in-time levering in batches. Het ontwikkelde zich van toeleverancier tot projectorganisatie die architecten al in de ontwerpfase adviseert, en wil internationaal groeien. Allard Droste en Jan Boom namen het zwaar hiërarchische bedrijf in 2007 over. Nu zijn er geen managers, geen functieprofielen, geen vaste werktijden en geen beoordelingsgesprekken: feedback krijg je dagelijks, ter plekke. Aldowa werkt met samensturing: natuurlijke leiders staan op als ze een oplossing weten. Droste: plezier op 1, iets goed doen op 2, resultaat op 3, maar hij wil wel 'Champions League spelen'. Medewerkers krijgen sleutels, wachtwoorden en bankpassen; de jongste bediende mag zonder toestemming voor een miljoen euro bestellen. Een order van 18.000 gevelpanelen (2 miljoen euro) ging naar een lasser van 52 en een zetter van 21; zij braken zelf een muur door om de productielijn uit te breiden. Fouten maken mag, de groep maakt samen de regels en spreekt elkaar aan, en successen worden gevierd met taart. Boom ging 'van directeur naar coach': hij stelt alleen nog vragen, en persoonlijke dromen worden doelen. Er werken veel jonge mensen naast ervaren vakmensen, ook mensen met een subsidiebaan en ex-verslaafden. Resultaat: van 12 naar ruim 50 medewerkers, omzet van ongeveer 2,5 naar 18 miljoen euro, verzuim van 7% naar 2%, verloop bijna 0. Droste ziet toppers, goeden en klagers ('ja, maar'-mensen).",
+        "vraag": "Vraag 7. Analyseer de interne organisatie van Aldowa met de S-en Staff, Skills, Strategy en Structure van het 7S-model. Werk elke S uit met feiten uit de casus. (Shared values, Style en Systems hoef je niet uit te werken.)",
+        "modelantwoord": "Staff: medewerkers met eigen verantwoordelijkheid (empowerment), autonoom, teamgericht en flexibel. Veel jonge mensen naast ervaren vakmensen, ook mensen met een subsidiebaan en ex-verslaafden. Geen functieprofielen en geen beoordelingsgesprekken; mensen werken aan wat ze goed kunnen (de salesman die offertes maakt). Verloop bijna 0, verzuim van 7% naar 2%, groei van 12 naar ruim 50 mensen.\nSkills: van de medewerker: een mix van ervaren en minder ervaren mensen, met openheid, integriteit, consciëntieusheid en emotionele stabiliteit (zie vraag 1). Van de organisatie: maatwerkoplossingen, technisch vakmanschap (3D-engineering, zetten, walsen, lassen) en specialistisch advies vanaf de ontwerpfase, met creativiteit als succesfactor.\nStrategy: van toeleverancier naar waardetoevoegende projectorganisatie. Vroeg in het bouwproces meedenken (mock-ups, advies aan architecten), just-in-time leveren en internationaal groeien.\nStructure: organisch en plat: geen (midden)management, samensturing, werken in wisselende teams met natuurlijke leiders (zie vraag 4a en 5). Volgens Mintzberg een adhocratie.",
+        "checklist": [
+          "Staff met feiten (jong + ervaren, geen functieprofielen, verloop/verzuim)",
+          "Skills van medewerker én organisatie, met feiten (vakmanschap, advies, maatwerk)",
+          "Strategy met feit (van toeleverancier naar projectorganisatie, vroeg meedenken, internationaal)",
+          "Structure: organisch/plat, teams, geen management (eventueel Mintzberg: adhocratie)",
+          "Alleen de gevraagde S-en, en bij een verwijzing toch nieuwe feiten"
+        ],
+        "nodig": 4,
+        "valkuilen": [
+          {
+            "antwoord": "Structure: zie vraag 4a.",
+            "goed": false,
+            "waarom": "Alleen verwijzen levert weinig op. Verwijs gerust, maar werk daarna toch nieuwe feiten uit (plat, geen management, wisselende teams)."
+          },
+          {
+            "antwoord": "Structure: Aldowa is organisch en plat, zonder middenmanagement; er wordt in wisselende teams gewerkt met natuurlijke leiders.",
+            "goed": true,
+            "waarom": "'Organisch' of 'teams' moet genoemd worden, met feiten."
+          }
+        ]
+      }
+    ]
   }
 }
