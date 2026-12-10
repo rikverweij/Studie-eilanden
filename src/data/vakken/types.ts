@@ -85,6 +85,8 @@ export type Laag = {
 export type Vak = {
   vak: string;
   afkorting: string;
+  periode?: string; // in welke onderwijsperiode het vak valt, bijv. "3.1"
+  eiland?: string; // korte beschrijving van het eiland (voor de hoofdpagina)
   versie: string;
   let_op?: string;
   top: { naam: string; beschrijving: string };

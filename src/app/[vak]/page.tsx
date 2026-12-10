@@ -61,6 +61,9 @@ async function VakInhoud({ params }: Props) {
       <section className="relative h-[88dvh]">
         <BergWeergave vak={vak} boek={boeken[code]} />
         <nav className="absolute left-1/2 top-3 flex -translate-x-1/2 gap-1 rounded-xl bg-slate-900/80 p-1 backdrop-blur sm:top-5">
+          <Link href="/" title="Naar de hoofdpagina" className="rounded-lg px-3 py-1.5 text-sm font-semibold text-slate-200 hover:bg-white/15">
+            ⌂ Home
+          </Link>
           {vakken.map((v) => {
             const c = v.afkorting.toLowerCase();
             return (
