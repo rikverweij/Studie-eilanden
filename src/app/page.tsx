@@ -3,6 +3,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { Logo } from "@/components/Logo";
 import { vakken } from "@/data/vakken";
 
 const MOGELIJKHEDEN = [
@@ -33,9 +34,12 @@ export default function Home() {
     <main className="min-h-dvh bg-slate-950 text-slate-300">
       {/* Kop met naam van de site en de belangrijkste knop */}
       <section className="relative overflow-hidden bg-gradient-to-b from-sky-900 via-slate-900 to-slate-950">
-        <div className="mx-auto max-w-5xl px-5 pb-20 pt-16 sm:pt-24">
-          <p className="text-sm font-semibold uppercase tracking-widest text-sky-300">Studie-eilanden</p>
-          <h1 className="mt-3 max-w-3xl text-4xl font-semibold leading-tight text-white sm:text-5xl">Oefen je hbo-tentamens op je eigen eiland</h1>
+        <div className="mx-auto max-w-5xl px-5 pb-20 pt-8 sm:pt-10">
+          <div className="flex items-center gap-3">
+            <Logo grootte={44} className="shadow-lg shadow-black/40 rounded-[11px]" />
+            <span className="text-lg font-semibold tracking-tight text-white">Studie-eilanden</span>
+          </div>
+          <h1 className="mt-12 max-w-3xl sm:mt-16 text-4xl font-semibold leading-tight text-white sm:text-5xl">Oefen je hbo-tentamens op je eigen eiland</h1>
           <p className="mt-5 max-w-2xl text-lg leading-relaxed text-slate-300">
             Gratis oefenvragen, flitskaarten en oefententamens per vak. Je ziet precies hoe ver je bent, je herhaalt wat je nog niet kent, en je kunt
             het opnemen tegen je klasgenoten.

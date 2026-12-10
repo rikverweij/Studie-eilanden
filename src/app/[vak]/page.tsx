@@ -6,6 +6,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
+import { Logo } from "@/components/Logo";
 import { BergWeergave } from "@/components/berg/BergWeergave";
 import { boeken, vakken } from "@/data/vakken";
 import type { Vak } from "@/data/vakken/types";
@@ -61,8 +62,9 @@ async function VakInhoud({ params }: Props) {
       <section className="relative h-[88dvh]">
         <BergWeergave vak={vak} boek={boeken[code]} />
         <nav className="absolute left-1/2 top-3 flex -translate-x-1/2 gap-1 rounded-xl bg-slate-900/80 p-1 backdrop-blur sm:top-5">
-          <Link href="/" title="Naar de hoofdpagina" className="rounded-lg px-3 py-1.5 text-sm font-semibold text-slate-200 hover:bg-white/15">
-            ⌂ Home
+          <Link href="/" title="Naar de hoofdpagina" className="flex items-center gap-2 rounded-lg py-1 pl-1 pr-3 text-sm font-semibold text-slate-200 hover:bg-white/15">
+            <Logo grootte={26} className="rounded-[6px]" />
+            Home
           </Link>
           {vakken.map((v) => {
             const c = v.afkorting.toLowerCase();
