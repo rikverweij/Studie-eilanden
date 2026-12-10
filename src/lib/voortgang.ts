@@ -38,47 +38,71 @@ const seintje = () => window.dispatchEvent(new Event(SEINTJE));
 // ---------- Met klassement: de server is de baas over je gehaalde vakjes ----------
 // "speler"-sleutel = kopie van wat de server weet; "wacht"-sleutel = net gehaald, nog niet gemeld.
 
-const spelerSleutel = (vak: string) => `studie-eilanden:${vak}:speler:v1`;
-const wachtSleutel = (vak: string) => `studie-eilanden:${vak}:wacht:v1`;
-const bezig = new Set<string>(); // vakken waarvan de wachtrij nu verstuurd wordt
+// Twee soorten wat je meldt: gehaalde vakjes (hoe hoog je pion staat) en eerste pogingen (punten per hoofdstuk).
+// Een poging staat in de wachtrij als "vraag-id|deel goed", bijv. "h2-3|0.5"; de server onthoudt alleen het vraag-id.
+type Soort = { naam: string; ophalen: string; melden: string; wachten: number; args: (item: string) => Record<string, unknown> };
+const VAKJES: Soort = { naam: "", ophalen: "mijn_vakjes", melden: "meld_vakje", wachten: 16_000, args: (item) => ({ p_vakje: item }) };
+const POGINGEN: Soort = {
+  naam: "pogingen:",
+  ophalen: "mijn_pogingen",
+  melden: "meld_poging",
+  wachten: 10_000,
+  args: (item) => ({ p_vraag: item.split("|")[0], p_deel: Number(item.split("|")[1]) }),
+};
+const idVan = (item: string) => item.split("|")[0];
+
+const spelerSleutel = (vak: string, s: Soort = VAKJES) => `studie-eilanden:${vak}:${s.naam}speler:v1`;
+const wachtSleutel = (vak: string, s: Soort = VAKJES) => `studie-eilanden:${vak}:${s.naam}wacht:v1`;
+const bezig = new Set<string>(); // wachtrijen die nu verstuurd worden
 
 // Haal je voortgang van de server (bijv. op een andere laptop) en meld wat nog wacht
-async function synchroniseer(vak: string) {
+async function synchroniseer(vak: string, s: Soort) {
   if (!supabase) return;
-  const { data, error } = await supabase.rpc("mijn_vakjes", { p_vak: vak });
+  const { data, error } = await supabase.rpc(s.ophalen, { p_vak: vak });
   if (error || !Array.isArray(data)) return;
-  localStorage.setItem(spelerSleutel(vak), JSON.stringify(data));
+  localStorage.setItem(spelerSleutel(vak, s), JSON.stringify(data));
   seintje();
-  await stuurWachtrij(vak);
+  await stuurWachtrij(vak, s);
 }
 
-// Meld de wachtende vakjes één voor één. De server laat maar één nieuw vakje per 15 seconden toe.
-async function stuurWachtrij(vak: string) {
-  if (!supabase || bezig.has(vak)) return;
-  bezig.add(vak);
+// Meld wat in de wachtrij staat, één voor één. De server laat niet te veel tegelijk toe ("te_snel").
+async function stuurWachtrij(vak: string, s: Soort) {
+  const rij = wachtSleutel(vak, s);
+  if (!supabase || bezig.has(rij)) return;
+  bezig.add(rij);
   try {
     for (;;) {
-      const wacht = lees<string[]>(localStorage.getItem(wachtSleutel(vak)), []);
+      const wacht = lees<string[]>(localStorage.getItem(rij), []);
       if (wacht.length === 0) return;
-      const vakje = wacht[0];
-      const { data, error } = await supabase.rpc("meld_vakje", { p_vak: vak, p_vakje: vakje });
+      const item = wacht[0];
+      const { data, error } = await supabase.rpc(s.melden, { p_vak: vak, ...s.args(item) });
       if (error || data === "geen_speler") return; // later opnieuw (bij het volgende bezoek)
       if (data === "te_snel") {
-        setTimeout(() => stuurWachtrij(vak), 16_000);
+        setTimeout(() => stuurWachtrij(vak, s), s.wachten);
         return;
       }
       // ok / al = de server heeft hem; ongeldig = bestaat niet (meer): weggooien
-      const rest = lees<string[]>(localStorage.getItem(wachtSleutel(vak)), []).filter((v) => v !== vakje);
-      localStorage.setItem(wachtSleutel(vak), JSON.stringify(rest));
+      const rest = lees<string[]>(localStorage.getItem(rij), []).filter((v) => v !== item);
+      localStorage.setItem(rij, JSON.stringify(rest));
       if (data !== "ongeldig") {
-        const server = lees<string[]>(localStorage.getItem(spelerSleutel(vak)), []);
-        if (!server.includes(vakje)) localStorage.setItem(spelerSleutel(vak), JSON.stringify([...server, vakje]));
+        const server = lees<string[]>(localStorage.getItem(spelerSleutel(vak, s)), []);
+        if (!server.includes(idVan(item))) localStorage.setItem(spelerSleutel(vak, s), JSON.stringify([...server, idVan(item)]));
       }
       seintje();
     }
   } finally {
-    bezig.delete(vak);
+    bezig.delete(rij);
   }
+}
+
+// Zet iets in de wachtrij (als de server het nog niet heeft) en stuur hem op
+function zetInRij(vak: string, s: Soort, item: string) {
+  const server = lees<string[]>(localStorage.getItem(spelerSleutel(vak, s)), []);
+  const wacht = lees<string[]>(localStorage.getItem(wachtSleutel(vak, s)), []);
+  if (server.includes(idVan(item)) || wacht.some((w) => idVan(w) === idVan(item))) return;
+  localStorage.setItem(wachtSleutel(vak, s), JSON.stringify([...wacht, item]));
+  seintje();
+  stuurWachtrij(vak, s);
 }
 
 export function useVoortgang(vakCode: string) {
@@ -101,7 +125,9 @@ export function useVoortgang(vakCode: string) {
 
   // Net ingelogd (of de pagina geopend terwijl je ingelogd bent): voortgang ophalen
   useEffect(() => {
-    if (ingelogd) synchroniseer(vakCode);
+    if (!ingelogd) return;
+    synchroniseer(vakCode, VAKJES);
+    synchroniseer(vakCode, POGINGEN);
   }, [ingelogd, vakCode]);
 
   // Vraag goed: vandaag toevoegen aan de goede dagen van die vraag (één keer per dag).
@@ -118,6 +144,15 @@ export function useVoortgang(vakCode: string) {
     [dagenSleutel],
   );
 
+  // Eerste poging bij een vraag: naar de server voor de punten (alleen als je meedoet aan het klassement).
+  // "deel" = hoeveel goed, van 0 tot 1. Had je deze vraag al eens geprobeerd, dan gebeurt er niets.
+  const meldPoging = useCallback(
+    (vraagId: string, deel: number) => {
+      if (ingelogd) zetInRij(vakCode, POGINGEN, `${vraagId}|${Math.round(deel * 100) / 100}`);
+    },
+    [ingelogd, vakCode],
+  );
+
   // Rondje van een vakje af: de pion klimt
   const markeerVakje = useCallback(
     (vakjeId: string) => {
@@ -125,10 +160,7 @@ export function useVoortgang(vakCode: string) {
       if (alle.includes(vakjeId)) return;
       if (ingelogd) {
         // In de wachtrij zetten en naar de server sturen (die telt je score)
-        const wacht = lees<string[]>(localStorage.getItem(wachtSleutel(vakCode)), []);
-        if (!wacht.includes(vakjeId)) localStorage.setItem(wachtSleutel(vakCode), JSON.stringify([...wacht, vakjeId]));
-        seintje();
-        stuurWachtrij(vakCode);
+        zetInRij(vakCode, VAKJES, vakjeId);
         return;
       }
       localStorage.setItem(sleutel, JSON.stringify([...alle, vakjeId]));
@@ -143,5 +175,5 @@ export function useVoortgang(vakCode: string) {
     seintje();
   }, [sleutel, dagenSleutel]);
 
-  return { gehaald, dagen, markeerGoed, markeerVakje, reset, ingelogd };
+  return { gehaald, dagen, markeerGoed, markeerVakje, meldPoging, reset, ingelogd };
 }

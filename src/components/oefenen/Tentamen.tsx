@@ -35,7 +35,7 @@ function leesStand(afkorting: string): Stand | null {
   }
 }
 
-export function Tentamen({ vak, boek, lagen, markeerGoed }: OefenProps) {
+export function Tentamen({ vak, boek, lagen, markeerGoed, meldPoging }: OefenProps) {
   const minuten = vak.tentamen.tijd_minuten ?? 60;
   const [stand, setStand] = useState<Stand | null>(() => leesStand(vak.afkorting));
   const [nu, setNu] = useState(0); // de klok (0 = nog niet gelezen)
@@ -190,6 +190,8 @@ export function Tentamen({ vak, boek, lagen, markeerGoed }: OefenProps) {
     const cijfer = Math.round((1 + (9 * behaald) / totaalPunten) * 10) / 10;
     // Casussen waarvan je genoeg punten had, tellen ook als "goed" voor herhaling op de berg
     for (const c of casussen) if ((stand!.vinkjes[c.vraag.id] ?? []).filter(Boolean).length >= c.vraag.nodig) markeerGoed(c.vraag.id);
+    // Punten voor het klassement: deel van de checklist (telt alleen als je de vraag nog nooit eerder deed)
+    for (const c of casussen) meldPoging(c.vraag.id, (stand!.vinkjes[c.vraag.id] ?? []).filter(Boolean).length / c.vraag.checklist.length);
     zet({ cijfer });
   }
 

@@ -17,6 +17,7 @@ export type VraagProps = {
   onSluit: () => void;
   goedTekst?: string; // tekst bij een goed antwoord (standaard: "je pion klimt een vakje")
   onFout?: () => void; // seintje: dit antwoord was fout (telt dan niet als "gekend" voor herhaling)
+  onPoging?: (deel: number) => void; // seintje: je antwoordde, met hoeveel goed (0 tot 1), voor de punten
   vak?: string; // naam van het vak, voor de AI-hulp
   inline?: boolean; // true = gewoon in de pagina (oefenscherm), anders zwevend boven de berg
   knoppen?: Knoppen; // andere knopteksten, bijv. in de quiz "Volgende vraag" i.p.v. "Verder klimmen"
@@ -32,7 +33,14 @@ export function VraagKaart(props: VraagProps) {
     setFoutBij(v.id);
     props.onFout?.();
   };
-  const kaartProps = { ...props, onFout: meldFout };
+  // Punten: alleen je eerste poging bij deze vraag telt (opnieuw proberen levert niets meer op)
+  const [gemeld, setGemeld] = useState<string | null>(null);
+  const meldPoging = (deel: number) => {
+    if (gemeld === v.id) return;
+    setGemeld(v.id);
+    props.onPoging?.(deel);
+  };
+  const kaartProps = { ...props, onFout: meldFout, onPoging: meldPoging };
   return (
     <div
       className={
@@ -168,7 +176,7 @@ export function Uitslag({
 
 // ---------- Meerkeuze ----------
 
-function Meerkeuze({ vraag, onGoed, onSluit, goedTekst, onFout, knoppen }: VraagProps & { vraag: MeerkeuzeVraag }) {
+function Meerkeuze({ vraag, onGoed, onSluit, goedTekst, onFout, onPoging, knoppen }: VraagProps & { vraag: MeerkeuzeVraag }) {
   const [gekozen, setGekozen] = useState<number | null>(null);
   // De antwoorden in een vaste, gehusselde volgorde tonen, zodat het goede antwoord niet steeds bij A staat
   const [volgorde] = useState(() => hussel(vraag.opties.map((_, i) => i), vraag.id));
@@ -192,6 +200,7 @@ function Meerkeuze({ vraag, onGoed, onSluit, goedTekst, onFout, knoppen }: Vraag
                 if (klaar) return;
                 setGekozen(i);
                 if (i !== vraag.antwoord) onFout?.();
+                onPoging?.(i === vraag.antwoord ? 1 : 0);
               }}
               className={`rounded-xl border-2 px-4 py-3 text-left text-sm text-slate-800 transition ${stijl}`}
             >
@@ -208,7 +217,7 @@ function Meerkeuze({ vraag, onGoed, onSluit, goedTekst, onFout, knoppen }: Vraag
 
 // ---------- Open vraag (casus) met checklist ----------
 
-function Casus({ vraag, onGoed, onSluit, goedTekst, onFout, knoppen }: VraagProps & { vraag: CasusVraag }) {
+function Casus({ vraag, onGoed, onSluit, goedTekst, onFout, onPoging, knoppen }: VraagProps & { vraag: CasusVraag }) {
   const [antwoord, setAntwoord] = useState("");
   const [fout, setFout] = useState("");
   const [toonModel, setToonModel] = useState(false);
@@ -287,6 +296,7 @@ function Casus({ vraag, onGoed, onSluit, goedTekst, onFout, knoppen }: VraagProp
                 onClick={() => {
                   setBeoordeeld(true);
                   if (!gehaald) onFout?.();
+                  onPoging?.(aantal / vraag.checklist.length);
                 }}
                 className={`mt-3 ${knopDonker}`}
               >

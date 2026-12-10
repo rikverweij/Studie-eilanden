@@ -21,13 +21,15 @@ export function hussel<T>(lijst: T[], zaad: string): T[] {
 
 // ---------- Koppelen ----------
 
-export function Koppelen({ vraag, onGoed, onSluit, goedTekst, onFout, knoppen }: VraagProps & { vraag: KoppelVraag }) {
+export function Koppelen({ vraag, onGoed, onSluit, goedTekst, onFout, onPoging, knoppen }: VraagProps & { vraag: KoppelVraag }) {
   const [volgorde] = useState(() => hussel(vraag.items.map((_, i) => i), vraag.id));
   const [keuzes, setKeuzes] = useState<(number | null)[]>(() => vraag.items.map(() => null));
   const [klaar, setKlaar] = useState(false);
   const [fout, setFout] = useState("");
 
   const allesGoed = keuzes.every((k, i) => k === vraag.items[i].groep);
+  // Deel goed (voor de punten): hoeveel items je goed koppelde
+  const deel = keuzes.filter((k, i) => k === vraag.items[i].groep).length / vraag.items.length;
 
   function controleer() {
     if (keuzes.some((k) => k === null)) {
@@ -36,6 +38,7 @@ export function Koppelen({ vraag, onGoed, onSluit, goedTekst, onFout, knoppen }:
     }
     setKlaar(true);
     if (!allesGoed) onFout?.();
+    onPoging?.(deel);
   }
 
   return (
@@ -97,10 +100,12 @@ export function Koppelen({ vraag, onGoed, onSluit, goedTekst, onFout, knoppen }:
 
 // ---------- Volgorde ----------
 
-export function Volgorde({ vraag, onGoed, onSluit, goedTekst, onFout, knoppen }: VraagProps & { vraag: VolgordeVraag }) {
+export function Volgorde({ vraag, onGoed, onSluit, goedTekst, onFout, onPoging, knoppen }: VraagProps & { vraag: VolgordeVraag }) {
   const [lijst, setLijst] = useState(() => hussel(vraag.stappen, vraag.id));
   const [klaar, setKlaar] = useState(false);
   const allesGoed = lijst.every((s, i) => s === vraag.stappen[i]);
+  // Deel goed (voor de punten): hoeveel stappen op de goede plek staan
+  const deel = lijst.filter((s, i) => s === vraag.stappen[i]).length / vraag.stappen.length;
 
   // Slepen: welke stap je vasthoudt. De kaartjes zelf staan in "kaartjes" (om hun plek op het scherm te meten).
   const [sleep, setSleep] = useState<string | null>(null);
@@ -183,6 +188,7 @@ export function Volgorde({ vraag, onGoed, onSluit, goedTekst, onFout, knoppen }:
           onClick={() => {
             setKlaar(true);
             if (!allesGoed) onFout?.();
+            onPoging?.(deel);
           }}
           className={`mt-1 self-start ${knopDonker}`}
         >
@@ -205,12 +211,16 @@ export function Volgorde({ vraag, onGoed, onSluit, goedTekst, onFout, knoppen }:
 
 // ---------- Meerdere goed ----------
 
-export function MeerdereGoed({ vraag, onGoed, onSluit, goedTekst, onFout, knoppen }: VraagProps & { vraag: MeerdereVraag }) {
+export function MeerdereGoed({ vraag, onGoed, onSluit, goedTekst, onFout, onPoging, knoppen }: VraagProps & { vraag: MeerdereVraag }) {
   const [aan, setAan] = useState<boolean[]>(() => vraag.opties.map(() => false));
   const [volgorde] = useState(() => hussel(vraag.opties.map((_, i) => i), vraag.id));
   const [klaar, setKlaar] = useState(false);
   const [fout, setFout] = useState("");
   const allesGoed = aan.every((a, i) => a === vraag.goed.includes(i));
+  // Deel goed (voor de punten): goede keuzes min foute keuzes, gedeeld door het aantal goede (niet onder 0)
+  const goedGekozen = aan.filter((a, i) => a && vraag.goed.includes(i)).length;
+  const foutGekozen = aan.filter((a, i) => a && !vraag.goed.includes(i)).length;
+  const deel = Math.max(0, goedGekozen - foutGekozen) / vraag.goed.length;
 
   function controleer() {
     if (!aan.some(Boolean)) {
@@ -219,6 +229,7 @@ export function MeerdereGoed({ vraag, onGoed, onSluit, goedTekst, onFout, knoppe
     }
     setKlaar(true);
     if (!allesGoed) onFout?.();
+    onPoging?.(deel);
   }
 
   return (

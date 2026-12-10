@@ -38,7 +38,7 @@ export function BergWeergave({ vak, boek }: { vak: Vak; boek?: Boek }) {
   const [oefenen, setOefenen] = useState<{ start: Vorm; zaad: string } | null>(null);
   const openOefenen = (start: Vorm) => setOefenen({ start, zaad: String(Math.random()) });
   const vakCode = vak.afkorting.toLowerCase();
-  const { gehaald, dagen, markeerGoed, markeerVakje, reset, ingelogd } = useVoortgang(vakCode);
+  const { gehaald, dagen, markeerGoed, markeerVakje, meldPoging, reset, ingelogd } = useVoortgang(vakCode);
   const speler = useSpeler();
   // Aanmeldscherm: vanzelf bij het eerste bezoek, of als je op "Doe mee" klikt
   const overgeslagen = useSyncExternalStore(geenAbonnement, () => localStorage.getItem(AANMELD_OVERGESLAGEN) === "1", () => true);
@@ -268,6 +268,7 @@ export function BergWeergave({ vak, boek }: { vak: Vak; boek?: Boek }) {
           }
           onGoed={volgende}
           onFout={() => fout.current.add(huidig.vraag.id)}
+          onPoging={(deel) => meldPoging(huidig.vraag.id, deel)}
           vak={vak.vak}
           onSluit={() => setGekozen(null)}
         />
@@ -290,6 +291,7 @@ export function BergWeergave({ vak, boek }: { vak: Vak; boek?: Boek }) {
           vakCode={vakCode}
           vakNaam={vak.vak}
           totaal={pad.length}
+          hoofdstukken={vak.lagen.map((laag) => ({ id: laag.id, nr: laag.nr, max: laag.vragen.reduce((som, v) => som + (v.niveau ?? 1), 0) }))}
           mijnKlas={speler.status === "in" ? speler.klas : null}
           onSluit={() => setKlassement(false)}
         />
@@ -298,7 +300,7 @@ export function BergWeergave({ vak, boek }: { vak: Vak; boek?: Boek }) {
       {toonAanmelden && <AanmeldScherm onSluit={sluitAanmelden} />}
 
       {oefenen && (
-        <OefenScherm vak={vak} boek={boek} start={oefenen.start} zaad={oefenen.zaad} markeerGoed={markeerGoed} onSluit={() => setOefenen(null)} />
+        <OefenScherm vak={vak} boek={boek} start={oefenen.start} zaad={oefenen.zaad} markeerGoed={markeerGoed} meldPoging={meldPoging} onSluit={() => setOefenen(null)} />
       )}
     </div>
   );

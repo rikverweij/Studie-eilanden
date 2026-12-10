@@ -13,7 +13,7 @@ const AANTAL = 10;
 
 type QuizVraag = { vraag: Vraag; laag: number };
 
-export function Quiz({ vak, lagen, zaad, markeerGoed }: OefenProps) {
+export function Quiz({ vak, lagen, zaad, markeerGoed, meldPoging }: OefenProps) {
   // Alleen gesloten vragen (geen casus): een quiz moet snel gaan
   const pot: QuizVraag[] = lagen.flatMap((l) => vak.lagen[l].vragen.filter((v) => v.type !== "casus").map((vraag) => ({ vraag, laag: l })));
   const trek = (z: string) => hussel(pot, z).slice(0, AANTAL);
@@ -96,6 +96,7 @@ export function Quiz({ vak, lagen, zaad, markeerGoed }: OefenProps) {
         knoppen={{ verder: nr + 1 < vragen.length ? "Volgende vraag" : "Bekijk je score", later: "Sla over" }}
         vak={vak.vak}
         onFout={() => setFoutNu(true)}
+        onPoging={(deel) => meldPoging(nu.vraag.id, deel)}
         onGoed={() => volgende(true)}
         onSluit={() => volgende(false)}
       />

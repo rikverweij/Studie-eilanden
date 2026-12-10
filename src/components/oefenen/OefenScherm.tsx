@@ -23,6 +23,7 @@ export type OefenProps = {
   lagen: number[]; // gekozen hoofdstukken (0 = H1)
   zaad: string; // willekeurig getal van deze keer, om de kaarten te schudden
   markeerGoed: (vraagId: string) => void;
+  meldPoging: (vraagId: string, deel: number) => void; // eerste poging, voor de punten in het klassement
 };
 
 export function OefenScherm(props: {
@@ -31,6 +32,7 @@ export function OefenScherm(props: {
   start: Vorm;
   zaad: string;
   markeerGoed: (vraagId: string) => void;
+  meldPoging: (vraagId: string, deel: number) => void; // eerste poging, voor de punten in het klassement
   onSluit: () => void;
 }) {
   const { vak } = props;
