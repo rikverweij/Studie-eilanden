@@ -53,6 +53,15 @@ export default function Home() {
           <a href="#vakken" className="mt-8 inline-block rounded-full bg-white px-7 py-3.5 text-base font-semibold text-slate-900 shadow-lg hover:bg-slate-100">
             Oefen op de eilanden →
           </a>
+          {/* Promoplaatje (gemaakt in Canva van de foto van het KWA-eiland) */}
+          <Image
+            src="/promo.jpg"
+            alt="Studie-eilanden: het KWA-eiland met vuurtoren bij zonsondergang. Elke vraag brengt je hoger."
+            width={1200}
+            height={630}
+            preload
+            className="mt-12 w-full rounded-2xl border border-white/10 shadow-2xl shadow-black/50"
+          />
         </div>
       </section>
 
