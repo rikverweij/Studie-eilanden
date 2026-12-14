@@ -36,7 +36,7 @@ export default function Home() {
       <section className="relative overflow-hidden bg-gradient-to-b from-sky-900 via-slate-900 to-slate-950">
         <div className="mx-auto max-w-5xl px-5 pb-20 pt-8 sm:pt-10">
           <div className="flex items-center gap-3">
-            <Logo grootte={44} className="shadow-lg shadow-black/40 rounded-[11px]" />
+            <Logo grootte={70} className="shadow-lg shadow-black/40 rounded-[11px]" />
             <span className="text-lg font-semibold tracking-tight text-white">Studie-eilanden</span>
           </div>
           <h1 className="mt-12 max-w-3xl sm:mt-16 text-4xl font-semibold leading-tight text-white sm:text-5xl">Oefen je hbo-tentamens op je eigen eiland</h1>
